@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { CookieBanner } from '@/src/components/CookieBanner';
+import { KenoGuideBot } from '@/src/components/KenoGuideBot';
 import { Logo } from '@/src/components/Logo';
 import { useKeno } from '@/src/context/KenoContext';
 import { PAGE_SEO_CONFIG } from '@/src/lib/seoConfig';
@@ -368,6 +369,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         </div>
       </footer>
 
+      <KenoGuideBot />
       <CookieBanner />
     </div>
   );

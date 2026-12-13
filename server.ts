@@ -1,7 +1,9 @@
+import 'dotenv/config';
 import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { handleGuideAssistantRequest } from './server/guideAssistant.ts';
 import {
   OG_IMAGE_URL,
   PAGE_SEO_CONFIG,
@@ -133,8 +135,9 @@ async function startServer() {
     if (req.method !== 'GET' && req.method !== 'HEAD') return next();
     const pathname = req.path;
 
-    // Ignore static assets / Vite internal paths
+    // Ignore static assets, API routes, or Vite internal paths
     if (
+      pathname.startsWith('/api/') ||
       pathname.startsWith('/assets/') ||
       pathname.startsWith('/src/') ||
       pathname.startsWith('/@') ||
@@ -173,6 +176,12 @@ async function startServer() {
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=3600');
     res.status(200).send(buildRobotsTxt());
+  });
+
+  // 4. Server-side Gemini guide assistant endpoint
+  app.post('/api/guide-assistant', express.json({ limit: '64kb' }), handleGuideAssistantRequest);
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ error: 'Endpoint introuvable.' });
   });
 
   if (!isProduction) {
