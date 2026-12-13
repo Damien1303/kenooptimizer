@@ -1,0 +1,6 @@
+{
+  "name": "Keno Optimizer",
+  "description": "Plateforme mathématique d'aide à la préparation de grilles pour le nouveau Keno : générateur, filtres avancés, réducteur de combinaisons et analyse statistique.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
