@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useDeferredValue, useMemo, useState } from 'react';
 import { AlertTriangle, ArrowRight, CheckCircle2, RotateCcw } from 'lucide-react';
 import { AdSlot } from '@/src/components/AdSlot';
 import { NumberBoard } from '@/src/components/KenoBall';
@@ -24,15 +24,18 @@ export const FiltresPage: React.FC = () => {
   const [selectionMode, setSelectionMode] = useState<SelectionMode>('mandatory');
   const [appliedVersion, setAppliedVersion] = useState<number>(0);
 
+  const deferredFilterConfig = useDeferredValue(filterConfig);
+  const deferredEvalGridSize = useDeferredValue(evalGridSize);
+
   const histCtx = useMemo(
-    () => buildHistoricalFilterContext(allTimeStats, filterConfig),
-    [allTimeStats, filterConfig],
+    () => buildHistoricalFilterContext(allTimeStats, deferredFilterConfig),
+    [allTimeStats, deferredFilterConfig],
   );
 
   const simulation = useMemo(
-    () => estimateFilterPassRate(filterConfig, evalGridSize, histCtx, 2500),
+    () => estimateFilterPassRate(deferredFilterConfig, deferredEvalGridSize, histCtx, 2500),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [filterConfig, evalGridSize, histCtx, appliedVersion],
+    [deferredFilterConfig, deferredEvalGridSize, histCtx, appliedVersion],
   );
 
   const activeDescriptions = useMemo(

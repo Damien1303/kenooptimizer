@@ -1,5 +1,7 @@
-import React from 'react';
+import React, { memo, useMemo } from 'react';
 import { KENO_MAX_NUMBER } from '@/src/lib/kenoMath';
+
+const ALL_KENO_NUMBERS = Array.from({ length: KENO_MAX_NUMBER }, (_, i) => i + 1);
 
 interface KenoBallProps {
   number: number;
@@ -7,7 +9,7 @@ interface KenoBallProps {
   size?: 'sm' | 'md' | 'lg';
 }
 
-export const KenoBall: React.FC<KenoBallProps> = ({
+export const KenoBall: React.FC<KenoBallProps> = memo(({
   number,
   variant = 'teal',
   size = 'md',
@@ -40,7 +42,7 @@ export const KenoBall: React.FC<KenoBallProps> = ({
       <span className="relative z-10">{String(number).padStart(2, '0')}</span>
     </span>
   );
-};
+});
 
 interface NumberBoardProps {
   selected: number[];
@@ -51,7 +53,7 @@ interface NumberBoardProps {
   highlightVariant?: 'teal' | 'gold' | 'danger';
 }
 
-export const NumberBoard: React.FC<NumberBoardProps> = ({
+export const NumberBoard: React.FC<NumberBoardProps> = memo(({
   selected,
   onToggle,
   secondarySelected = [],
@@ -59,9 +61,9 @@ export const NumberBoard: React.FC<NumberBoardProps> = ({
   maxSelectable,
   highlightVariant = 'teal',
 }) => {
-  const selectedSet = new Set(selected);
-  const secondarySet = new Set(secondarySelected);
-  const disabledSet = new Set(disabledNumbers);
+  const selectedSet = useMemo(() => new Set(selected), [selected]);
+  const secondarySet = useMemo(() => new Set(secondarySelected), [secondarySelected]);
+  const disabledSet = useMemo(() => new Set(disabledNumbers), [disabledNumbers]);
 
   const activeStyle =
     highlightVariant === 'gold'
@@ -72,7 +74,7 @@ export const NumberBoard: React.FC<NumberBoardProps> = ({
 
   return (
     <div className="grid grid-cols-7 sm:grid-cols-8 md:grid-cols-14 gap-2 sm:gap-2.5">
-      {Array.from({ length: KENO_MAX_NUMBER }, (_, i) => i + 1).map((num) => {
+      {ALL_KENO_NUMBERS.map((num) => {
         const isSelected = selectedSet.has(num);
         const isSecondary = secondarySet.has(num);
         const isDisabled =
@@ -87,7 +89,7 @@ export const NumberBoard: React.FC<NumberBoardProps> = ({
             disabled={isDisabled && !isSelected}
             aria-pressed={isSelected}
             aria-label={`Numéro ${num}`}
-            className={`relative overflow-hidden min-h-[44px] sm:min-h-[42px] rounded-2xl border font-mono text-sm font-semibold tabular-nums transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#36D6D0] ${
+            className={`relative overflow-hidden min-h-[44px] sm:min-h-[42px] rounded-2xl border font-mono text-sm font-semibold tabular-nums transition-[transform,border-color,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#36D6D0] ${
               isSelected
                 ? `${activeStyle} cursor-pointer active:scale-95`
                 : isSecondary
@@ -110,4 +112,4 @@ export const NumberBoard: React.FC<NumberBoardProps> = ({
       })}
     </div>
   );
-};
+});

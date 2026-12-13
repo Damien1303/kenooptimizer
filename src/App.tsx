@@ -2,6 +2,32 @@ import React, { Suspense, lazy } from 'react';
 import { Layout } from '@/src/components/Layout';
 import { KenoProvider, useKeno } from '@/src/context/KenoContext';
 import { HomePage } from '@/src/pages/HomePage';
+import type { PageSlug } from '@/src/types/keno';
+
+const ROUTE_LOADERS: Partial<Record<PageSlug, () => Promise<unknown>>> = {
+  '/generateur': () => import('@/src/pages/GenerateurPage'),
+  '/filtres': () => import('@/src/pages/FiltresPage'),
+  '/reducteur': () => import('@/src/pages/ReducteurPage'),
+  '/statistiques': () => import('@/src/pages/StatistiquesPage'),
+  '/analyseur': () => import('@/src/pages/AnalyseurPage'),
+  '/probabilites': () => import('@/src/pages/ProbabilitesPage'),
+  '/guide-keno': () => import('@/src/pages/GuideKenoPage'),
+  '/a-propos': () => import('@/src/pages/EditorialPages'),
+  '/contact': () => import('@/src/pages/EditorialPages'),
+  '/mentions-legales': () => import('@/src/pages/EditorialPages'),
+  '/jeu-responsable': () => import('@/src/pages/EditorialPages'),
+  '/confidentialite': () => import('@/src/pages/EditorialPages'),
+};
+
+const prefetchedRoutes = new Set<string>();
+
+export function prefetchRoute(slug: PageSlug): void {
+  if (prefetchedRoutes.has(slug)) return;
+  const loader = ROUTE_LOADERS[slug];
+  if (!loader) return;
+  prefetchedRoutes.add(slug);
+  void loader();
+}
 
 const GenerateurPage = lazy(() =>
   import('@/src/pages/GenerateurPage').then((m) => ({ default: m.GenerateurPage })),

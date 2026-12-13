@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { computePeriodStats } from '@/src/lib/kenoCsv';
 import { DEFAULT_FILTER_CONFIG } from '@/src/lib/kenoFilters';
 import {
@@ -154,7 +154,16 @@ export const KenoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setCookieBannerOpen(true);
   }, []);
 
+  const filtersMountedRef = useRef(false);
+  const drawsMountedRef = useRef(false);
+  const analyzerMountedRef = useRef(false);
+  const reducerMountedRef = useRef(false);
+
   useEffect(() => {
+    if (!filtersMountedRef.current) {
+      filtersMountedRef.current = true;
+      return;
+    }
     try {
       localStorage.setItem(STORAGE_KEYS.FILTERS, JSON.stringify(filterConfig));
     } catch {
@@ -163,6 +172,10 @@ export const KenoProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [filterConfig]);
 
   useEffect(() => {
+    if (!drawsMountedRef.current) {
+      drawsMountedRef.current = true;
+      return;
+    }
     try {
       localStorage.setItem(STORAGE_KEYS.DRAWS, JSON.stringify(historyDraws));
     } catch {
@@ -171,6 +184,10 @@ export const KenoProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [historyDraws]);
 
   useEffect(() => {
+    if (!analyzerMountedRef.current) {
+      analyzerMountedRef.current = true;
+      return;
+    }
     try {
       localStorage.setItem(STORAGE_KEYS.ANALYZER_GRID, JSON.stringify(analyzerGrid));
     } catch {
@@ -179,6 +196,10 @@ export const KenoProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [analyzerGrid]);
 
   useEffect(() => {
+    if (!reducerMountedRef.current) {
+      reducerMountedRef.current = true;
+      return;
+    }
     try {
       localStorage.setItem(STORAGE_KEYS.REDUCER_POOL, JSON.stringify(reducerPool));
     } catch {

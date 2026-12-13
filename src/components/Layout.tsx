@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
+import { prefetchRoute } from '@/src/App';
 import { CookieBanner } from '@/src/components/CookieBanner';
 import { KenoGuideBot } from '@/src/components/KenoGuideBot';
 import { Logo } from '@/src/components/Logo';
@@ -110,6 +111,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 <a
                   key={item.to}
                   href={item.to}
+                  onMouseEnter={() => prefetchRoute(item.to)}
+                  onFocus={() => prefetchRoute(item.to)}
                   onClick={(e) => {
                     e.preventDefault();
                     handleNav(item.to);
@@ -130,6 +133,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           <div className="flex items-center gap-3 shrink-0">
             <a
               href="/probabilites"
+              onMouseEnter={() => prefetchRoute('/probabilites')}
+              onFocus={() => prefetchRoute('/probabilites')}
               onClick={(e) => {
                 e.preventDefault();
                 handleNav('/probabilites');
