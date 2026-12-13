@@ -41,7 +41,7 @@ const ConfidentialitePage = lazy(() =>
 );
 
 const RouteFallback: React.FC = () => (
-  <div className="min-h-[420px] flex items-center justify-center text-sm text-slate-400">
+  <div className="min-h-[420px] flex items-center justify-center text-sm text-slate-600 dark:text-slate-400">
     Chargement de l&apos;outil…
   </div>
 );

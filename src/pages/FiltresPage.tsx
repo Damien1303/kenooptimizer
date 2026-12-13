@@ -114,22 +114,22 @@ export const FiltresPage: React.FC = () => {
     <div className="space-y-8">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-2">
-          <h1 className="text-3xl sm:text-4xl font-display font-bold text-white">
+          <h1 className="text-3xl sm:text-4xl font-display font-bold text-slate-900 dark:text-white">
             Filtres avancés
           </h1>
-          <p className="text-sm sm:text-base text-slate-400 max-w-2xl">
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl">
             Combinez des critères numériques, mathématiques et historiques. Les règles configurées
             sont directement reliées au Générateur et au Réducteur.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-xs text-slate-400">Tester sur grille de :</span>
+          <span className="text-xs text-slate-600 dark:text-slate-400">Tester sur grille de :</span>
           <select
             value={evalGridSize}
             onChange={(e) => setEvalGridSize(Number(e.target.value))}
             aria-label="Taille de grille pour l'estimation des filtres"
-            className="h-10 px-3 rounded-xl bg-slate-900 border border-white/15 text-sm font-mono text-white"
+            className="h-10 px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-white/15 text-sm font-mono text-slate-900 dark:text-white"
           >
             {[4, 5, 6, 7, 8, 9, 10].map((k) => (
               <option key={k} value={k}>
@@ -144,23 +144,27 @@ export const FiltresPage: React.FC = () => {
       <section className="glass-panel rounded-2xl p-5 sm:p-6 space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <p className="text-xs text-slate-400">Espace total C(56, {evalGridSize})</p>
-            <p className="text-lg sm:text-xl font-mono font-bold text-white tabular-nums mt-0.5">
+            <p className="text-xs text-slate-600 dark:text-slate-400">
+              Espace total C(56, {evalGridSize})
+            </p>
+            <p className="text-lg sm:text-xl font-mono font-bold text-slate-900 dark:text-white tabular-nums mt-0.5">
               {formatBigIntFr(simulation.totalPossibleCombinations)}
             </p>
           </div>
           <div>
-            <p className="text-xs text-slate-400">Combinaisons conservées (estimation)</p>
-            <p className="text-lg sm:text-xl font-mono font-bold text-teal-300 tabular-nums mt-0.5">
+            <p className="text-xs text-slate-600 dark:text-slate-400">
+              Combinaisons conservées (estimation)
+            </p>
+            <p className="text-lg sm:text-xl font-mono font-bold text-teal-700 dark:text-teal-300 tabular-nums mt-0.5">
               {formatBigIntFr(simulation.estimatedRetainedCombinations)}{' '}
-              <span className="text-xs text-slate-400 font-normal">
+              <span className="text-xs text-slate-600 dark:text-slate-400 font-normal">
                 ({simulation.passRatePct.toFixed(2)} %)
               </span>
             </p>
           </div>
           <div>
-            <p className="text-xs text-slate-400">Combinaisons éliminées</p>
-            <p className="text-lg sm:text-xl font-mono font-bold text-[#E5C158] tabular-nums mt-0.5">
+            <p className="text-xs text-slate-600 dark:text-slate-400">Combinaisons éliminées</p>
+            <p className="text-lg sm:text-xl font-mono font-bold text-amber-700 dark:text-[#E5C158] tabular-nums mt-0.5">
               {simulation.eliminatedPct.toFixed(2)} %
             </p>
           </div>
@@ -169,23 +173,26 @@ export const FiltresPage: React.FC = () => {
         {simulation.warnings.length > 0 && (
           <div
             role="alert"
-            className="rounded-xl border border-amber-400/35 bg-amber-950/30 p-4 space-y-1.5"
+            className="rounded-xl border border-amber-300 dark:border-amber-400/35 bg-amber-50 dark:bg-amber-950/30 p-4 space-y-1.5"
           >
             {simulation.warnings.map((w) => (
-              <div key={w} className="flex items-start gap-2.5 text-sm text-amber-200">
-                <AlertTriangle className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
+              <div
+                key={w}
+                className="flex items-start gap-2.5 text-sm text-amber-900 dark:text-amber-200"
+              >
+                <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-300 shrink-0 mt-0.5" />
                 <span>{w}</span>
               </div>
             ))}
           </div>
         )}
 
-        <div className="border-t border-white/[0.08] pt-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="border-t border-slate-200 dark:border-white/[0.08] pt-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={handleApply}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-teal-400 to-teal-300 text-slate-950 hover:from-teal-300 hover:to-teal-200 transition-all cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-teal-600 to-teal-500 text-white hover:from-teal-500 hover:to-teal-400 dark:from-teal-400 dark:to-teal-300 dark:text-slate-950 dark:hover:from-teal-300 dark:hover:to-teal-200 transition-all cursor-pointer whitespace-nowrap shrink-0"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Appliquer les filtres</span>
@@ -193,7 +200,7 @@ export const FiltresPage: React.FC = () => {
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium border border-white/12 bg-white/[0.04] text-slate-300 hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium border border-slate-300 dark:border-white/12 bg-white dark:bg-white/[0.04] text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Réinitialiser</span>
@@ -204,7 +211,7 @@ export const FiltresPage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('/generateur')}
-              className="inline-flex items-center gap-1.5 text-teal-300 hover:text-teal-200 font-medium cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-teal-700 hover:text-teal-600 dark:text-teal-300 dark:hover:text-teal-200 font-medium cursor-pointer"
             >
               <span>Utiliser dans le générateur</span>
               <ArrowRight className="w-4 h-4" />
@@ -212,7 +219,7 @@ export const FiltresPage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('/reducteur')}
-              className="inline-flex items-center gap-1.5 text-[#E5C158] hover:text-[#F6DF96] font-medium cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-amber-700 hover:text-amber-600 dark:text-[#E5C158] dark:hover:text-[#F6DF96] font-medium cursor-pointer"
             >
               <span>Utiliser dans le réducteur</span>
               <ArrowRight className="w-4 h-4" />
@@ -224,13 +231,13 @@ export const FiltresPage: React.FC = () => {
       {/* Active filter explanation */}
       {activeDescriptions.length > 0 && (
         <section className="glass-surface rounded-2xl p-5 space-y-2.5">
-          <h2 className="text-sm font-display font-semibold text-white">
+          <h2 className="text-sm font-display font-semibold text-slate-900 dark:text-white">
             Explication des filtres actifs ({activeDescriptions.length})
           </h2>
-          <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-1.5 text-xs sm:text-sm text-slate-300">
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
             {activeDescriptions.map((desc) => (
               <li key={desc} className="flex items-center gap-2">
-                <span className="text-teal-400">·</span>
+                <span className="text-teal-600 dark:text-teal-400">·</span>
                 <span>{desc}</span>
               </li>
             ))}
@@ -240,7 +247,7 @@ export const FiltresPage: React.FC = () => {
 
       {/* Section 1: Répartition numérique */}
       <section className="glass-surface rounded-2xl p-5 sm:p-7 space-y-6">
-        <h2 className="text-xl font-display font-semibold text-white">
+        <h2 className="text-xl font-display font-semibold text-slate-900 dark:text-white">
           1. Répartition numérique
         </h2>
 
@@ -291,7 +298,7 @@ export const FiltresPage: React.FC = () => {
             maxPlaceholder="Moy max (ex: 12)"
           />
           <div className="space-y-2">
-            <label className="block text-xs font-medium text-slate-300">
+            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
               Suites &amp; numéros consécutifs
             </label>
             <div className="grid grid-cols-2 gap-2">
@@ -304,7 +311,7 @@ export const FiltresPage: React.FC = () => {
                   }))
                 }
                 aria-label="Présence de suites"
-                className="h-10 px-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-xs text-slate-200"
+                className="h-10 px-2.5 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-300 dark:border-white/10 text-xs text-slate-800 dark:text-slate-200"
               >
                 <option value="any">Suites : libre</option>
                 <option value="no_sequence">Aucune suite</option>
@@ -322,19 +329,21 @@ export const FiltresPage: React.FC = () => {
                   }))
                 }
                 placeholder="Max suite (ex: 2)"
-                className="h-10 px-3 rounded-xl bg-slate-900/80 border border-white/10 text-xs font-mono text-white"
+                className="h-10 px-3 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-300 dark:border-white/10 text-xs font-mono text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500"
               />
             </div>
           </div>
         </div>
 
         {/* Units & Decades */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 border-t border-white/[0.07] pt-5">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 border-t border-slate-200 dark:border-white/[0.07] pt-5">
           <div className="space-y-3">
-            <h3 className="text-sm font-medium text-slate-200">Répartition par unités (0–9)</h3>
+            <h3 className="text-sm font-medium text-slate-800 dark:text-slate-200">
+              Répartition par unités (0–9)
+            </h3>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs text-slate-400 mb-1">
+                <label className="block text-xs text-slate-600 dark:text-slate-400 mb-1">
                   Max numéros de même unité
                 </label>
                 <input
@@ -349,11 +358,11 @@ export const FiltresPage: React.FC = () => {
                     }))
                   }
                   placeholder="Ex: 2"
-                  className="w-full h-10 px-3 rounded-xl bg-slate-900/80 border border-white/10 text-sm font-mono text-white"
+                  className="w-full h-10 px-3 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-300 dark:border-white/10 text-sm font-mono text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500"
                 />
               </div>
               <div>
-                <label className="block text-xs text-slate-400 mb-1">
+                <label className="block text-xs text-slate-600 dark:text-slate-400 mb-1">
                   Min terminaisons distinctes
                 </label>
                 <input
@@ -368,14 +377,16 @@ export const FiltresPage: React.FC = () => {
                     }))
                   }
                   placeholder="Ex: 4"
-                  className="w-full h-10 px-3 rounded-xl bg-slate-900/80 border border-white/10 text-sm font-mono text-white"
+                  className="w-full h-10 px-3 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-300 dark:border-white/10 text-sm font-mono text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500"
                 />
               </div>
             </div>
           </div>
 
           <div className="space-y-3">
-            <h3 className="text-sm font-medium text-slate-200">Bornes par dizaines</h3>
+            <h3 className="text-sm font-medium text-slate-800 dark:text-slate-200">
+              Bornes par dizaines
+            </h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
               {DECADE_RANGES.map((d) => {
                 const [mn, mx] = filterConfig.decadeLimits[d.key];
@@ -383,9 +394,11 @@ export const FiltresPage: React.FC = () => {
                 return (
                   <div
                     key={d.key}
-                    className="rounded-xl bg-slate-900/60 border border-white/[0.08] p-2.5 space-y-1.5"
+                    className="rounded-xl bg-slate-100 dark:bg-slate-900/60 border border-slate-200 dark:border-white/[0.08] p-2.5 space-y-1.5"
                   >
-                    <span className="block text-[11px] font-mono text-slate-400">{d.label}</span>
+                    <span className="block text-[11px] font-mono text-slate-600 dark:text-slate-400">
+                      {d.label}
+                    </span>
                     <div className="flex items-center gap-1.5">
                       <input
                         type="number"
@@ -403,7 +416,7 @@ export const FiltresPage: React.FC = () => {
                           }));
                         }}
                         aria-label={`Minimum dizaine ${d.label}`}
-                        className="w-full h-8 px-2 rounded-lg bg-slate-950 border border-white/10 text-xs font-mono text-white text-center"
+                        className="w-full h-8 px-2 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-white/10 text-xs font-mono text-slate-900 dark:text-white text-center"
                       />
                       <span className="text-slate-500 text-xs">–</span>
                       <input
@@ -422,7 +435,7 @@ export const FiltresPage: React.FC = () => {
                           }));
                         }}
                         aria-label={`Maximum dizaine ${d.label}`}
-                        className="w-full h-8 px-2 rounded-lg bg-slate-950 border border-white/10 text-xs font-mono text-white text-center"
+                        className="w-full h-8 px-2 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-white/10 text-xs font-mono text-slate-900 dark:text-white text-center"
                       />
                     </div>
                   </div>
@@ -435,7 +448,7 @@ export const FiltresPage: React.FC = () => {
 
       {/* Section 2: Analyse mathématique */}
       <section className="glass-surface rounded-2xl p-5 sm:p-7 space-y-6">
-        <h2 className="text-xl font-display font-semibold text-white">
+        <h2 className="text-xl font-display font-semibold text-slate-900 dark:text-white">
           2. Analyse mathématique
         </h2>
 
@@ -468,7 +481,7 @@ export const FiltresPage: React.FC = () => {
             maxPlaceholder="Max"
           />
           <div className="space-y-2">
-            <label className="block text-xs font-medium text-slate-300">
+            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
               Zones, dispersion &amp; profil
             </label>
             <div className="grid grid-cols-2 gap-2">
@@ -481,7 +494,7 @@ export const FiltresPage: React.FC = () => {
                   setFilterConfig((p) => ({ ...p, minZones: parseOptionalInt(e.target.value) }))
                 }
                 placeholder="Min zones (1-4)"
-                className="h-10 px-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-xs font-mono text-white"
+                className="h-10 px-2.5 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-300 dark:border-white/10 text-xs font-mono text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500"
               />
               <input
                 type="number"
@@ -492,7 +505,7 @@ export const FiltresPage: React.FC = () => {
                   setFilterConfig((p) => ({ ...p, minSpan: parseOptionalInt(e.target.value) }))
                 }
                 placeholder="Dispersion min"
-                className="h-10 px-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-xs font-mono text-white"
+                className="h-10 px-2.5 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-300 dark:border-white/10 text-xs font-mono text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500"
               />
             </div>
             <select
@@ -504,7 +517,7 @@ export const FiltresPage: React.FC = () => {
                 }))
               }
               aria-label="Profil d'équilibre"
-              className="w-full h-9 px-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-xs text-slate-200"
+              className="w-full h-9 px-2.5 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-300 dark:border-white/10 text-xs text-slate-800 dark:text-slate-200"
             >
               <option value="none">Répartition libre (personnalisée)</option>
               <option value="balanced">Répartition équilibrée automatique</option>
@@ -514,9 +527,11 @@ export const FiltresPage: React.FC = () => {
         </div>
 
         {/* Endings 0-9 */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-t border-white/[0.07] pt-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-t border-slate-200 dark:border-white/[0.07] pt-5">
           <div className="space-y-2.5">
-            <p className="text-xs font-medium text-slate-300">Terminaisons obligatoires (0 à 9)</p>
+            <p className="text-xs font-medium text-slate-700 dark:text-slate-300">
+              Terminaisons obligatoires (0 à 9)
+            </p>
             <div className="flex flex-wrap gap-1.5">
               {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => {
                 const active = filterConfig.requiredEndings.includes(d);
@@ -527,8 +542,8 @@ export const FiltresPage: React.FC = () => {
                     onClick={() => toggleEnding(d, 'requiredEndings')}
                     className={`w-10 h-10 rounded-xl font-mono text-sm font-semibold border transition-colors cursor-pointer ${
                       active
-                        ? 'bg-teal-400/20 border-teal-400 text-teal-100'
-                        : 'bg-slate-900/60 border-white/10 text-slate-400 hover:text-white'
+                        ? 'bg-teal-500/15 border-teal-600 text-teal-900 dark:bg-teal-400/20 dark:border-teal-400 dark:text-teal-100'
+                        : 'bg-white border-slate-300 text-slate-600 hover:text-slate-900 dark:bg-slate-900/60 dark:border-white/10 dark:text-slate-400 dark:hover:text-white'
                     }`}
                   >
                     {d}
@@ -539,7 +554,9 @@ export const FiltresPage: React.FC = () => {
           </div>
 
           <div className="space-y-2.5">
-            <p className="text-xs font-medium text-slate-300">Terminaisons interdites (0 à 9)</p>
+            <p className="text-xs font-medium text-slate-700 dark:text-slate-300">
+              Terminaisons interdites (0 à 9)
+            </p>
             <div className="flex flex-wrap gap-1.5">
               {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => {
                 const active = filterConfig.forbiddenEndings.includes(d);
@@ -550,8 +567,8 @@ export const FiltresPage: React.FC = () => {
                     onClick={() => toggleEnding(d, 'forbiddenEndings')}
                     className={`w-10 h-10 rounded-xl font-mono text-sm font-semibold border transition-colors cursor-pointer ${
                       active
-                        ? 'bg-rose-500/20 border-rose-400 text-rose-200'
-                        : 'bg-slate-900/60 border-white/10 text-slate-400 hover:text-white'
+                        ? 'bg-rose-500/15 border-rose-500 text-rose-900 dark:bg-rose-500/20 dark:border-rose-400 dark:text-rose-200'
+                        : 'bg-white border-slate-300 text-slate-600 hover:text-slate-900 dark:bg-slate-900/60 dark:border-white/10 dark:text-slate-400 dark:hover:text-white'
                     }`}
                   >
                     {d}
@@ -567,15 +584,15 @@ export const FiltresPage: React.FC = () => {
       <section className="glass-surface rounded-2xl p-5 sm:p-7 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="text-xl font-display font-semibold text-white">
+            <h2 className="text-xl font-display font-semibold text-slate-900 dark:text-white">
               3. Sélection personnalisée
             </h2>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
               Choisissez une catégorie puis cliquez sur les numéros de la grille.
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-1.5 p-1 rounded-xl bg-slate-950/70 border border-white/[0.08]">
+          <div className="flex flex-wrap gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-950/70 border border-slate-200 dark:border-white/[0.08]">
             {(
               [
                 { key: 'mandatory', label: `Obligatoires (${filterConfig.mandatoryNumbers.length})` },
@@ -590,8 +607,8 @@ export const FiltresPage: React.FC = () => {
                 onClick={() => setSelectionMode(tab.key)}
                 className={`px-3 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   selectionMode === tab.key
-                    ? 'bg-teal-400/20 text-teal-100 border border-teal-400/40'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-white text-teal-900 border border-teal-500/50 shadow-sm dark:bg-teal-400/20 dark:text-teal-100 dark:border-teal-400/40 dark:shadow-none'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                 }`}
               >
                 {tab.label}
@@ -614,7 +631,7 @@ export const FiltresPage: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
           <div>
-            <label className="block text-xs text-slate-400 mb-1">
+            <label className="block text-xs text-slate-600 dark:text-slate-400 mb-1">
               Minimum de numéros favoris requis par grille
             </label>
             <input
@@ -626,11 +643,11 @@ export const FiltresPage: React.FC = () => {
                 setFilterConfig((p) => ({ ...p, minFavorites: parseOptionalInt(e.target.value) }))
               }
               placeholder="Ex: 2"
-              className="w-full h-10 px-3 rounded-xl bg-slate-900/80 border border-white/10 text-sm font-mono text-white"
+              className="w-full h-10 px-3 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-300 dark:border-white/10 text-sm font-mono text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500"
             />
           </div>
           <div>
-            <label className="block text-xs text-slate-400 mb-1">
+            <label className="block text-xs text-slate-600 dark:text-slate-400 mb-1">
               Maximum de numéros à éviter tolérés par grille
             </label>
             <input
@@ -642,7 +659,7 @@ export const FiltresPage: React.FC = () => {
                 setFilterConfig((p) => ({ ...p, maxAvoid: parseOptionalInt(e.target.value) }))
               }
               placeholder="Ex: 1"
-              className="w-full h-10 px-3 rounded-xl bg-slate-900/80 border border-white/10 text-sm font-mono text-white"
+              className="w-full h-10 px-3 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-300 dark:border-white/10 text-sm font-mono text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500"
             />
           </div>
         </div>
@@ -652,15 +669,15 @@ export const FiltresPage: React.FC = () => {
       <section className="glass-surface rounded-2xl p-5 sm:p-7 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-xl font-display font-semibold text-white">
+            <h2 className="text-xl font-display font-semibold text-slate-900 dark:text-white">
               4. Filtres basés sur l&apos;historique importé
             </h2>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
               Ces données décrivent uniquement les tirages passés que vous avez importés. Un numéro
               fréquent ou absent n&apos;a pas plus de chances de sortir au prochain tirage.
             </p>
           </div>
-          <label className="flex items-center gap-2.5 text-sm text-slate-200 cursor-pointer shrink-0">
+          <label className="flex items-center gap-2.5 text-sm text-slate-800 dark:text-slate-200 cursor-pointer shrink-0">
             <input
               type="checkbox"
               disabled={!allTimeStats}
@@ -668,22 +685,22 @@ export const FiltresPage: React.FC = () => {
               onChange={(e) =>
                 setFilterConfig((p) => ({ ...p, useHistoricalFilters: e.target.checked }))
               }
-              className="w-4 h-4 accent-teal-400"
+              className="w-4 h-4 accent-teal-600 dark:accent-teal-400"
             />
             <span>Activer le filtrage historique</span>
           </label>
         </div>
 
         {!allTimeStats ? (
-          <div className="rounded-xl border border-white/[0.07] bg-slate-950/50 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p className="text-sm text-slate-400">
+          <div className="rounded-xl border border-slate-200 dark:border-white/[0.07] bg-slate-50 dark:bg-slate-950/50 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-sm text-slate-600 dark:text-slate-400">
               Aucun tirage CSV n&apos;est encore importé. Importez votre historique pour activer les
               critères sur les fréquences passées et les absences.
             </p>
             <button
               type="button"
               onClick={() => navigate('/statistiques')}
-              className="self-start sm:self-center px-4 py-2 rounded-xl text-xs font-semibold border border-teal-400/35 text-teal-200 hover:bg-teal-400/10 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="self-start sm:self-center px-4 py-2 rounded-xl text-xs font-semibold border border-teal-600/35 text-teal-800 hover:bg-teal-500/10 dark:border-teal-400/35 dark:text-teal-200 dark:hover:bg-teal-400/10 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               Importer un fichier CSV
             </button>
@@ -691,7 +708,7 @@ export const FiltresPage: React.FC = () => {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             <div className="space-y-2.5">
-              <label className="block text-xs font-medium text-slate-300">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                 Top N plus fréquents (N = {filterConfig.topHotWindow})
               </label>
               <input
@@ -705,7 +722,7 @@ export const FiltresPage: React.FC = () => {
                     topHotWindow: Math.max(5, Math.min(30, Number(e.target.value) || 15)),
                   }))
                 }
-                className="w-full h-9 px-3 rounded-xl bg-slate-900/80 border border-white/10 text-xs font-mono text-white"
+                className="w-full h-9 px-3 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-300 dark:border-white/10 text-xs font-mono text-slate-900 dark:text-white"
               />
               <NumberRangeInput
                 label="Présence dans la grille"
@@ -719,7 +736,7 @@ export const FiltresPage: React.FC = () => {
             </div>
 
             <div className="space-y-2.5">
-              <label className="block text-xs font-medium text-slate-300">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                 Top N moins fréquents (N = {filterConfig.topColdWindow})
               </label>
               <input
@@ -733,7 +750,7 @@ export const FiltresPage: React.FC = () => {
                     topColdWindow: Math.max(5, Math.min(30, Number(e.target.value) || 15)),
                   }))
                 }
-                className="w-full h-9 px-3 rounded-xl bg-slate-900/80 border border-white/10 text-xs font-mono text-white"
+                className="w-full h-9 px-3 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-300 dark:border-white/10 text-xs font-mono text-slate-900 dark:text-white"
               />
               <NumberRangeInput
                 label="Présence dans la grille"
@@ -747,7 +764,7 @@ export const FiltresPage: React.FC = () => {
             </div>
 
             <div className="space-y-2.5">
-              <label className="block text-xs font-medium text-slate-300">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                 Absents depuis ≥ {filterConfig.absentThresholdDraws} tirages
               </label>
               <input
@@ -761,7 +778,7 @@ export const FiltresPage: React.FC = () => {
                     absentThresholdDraws: Math.max(1, Math.min(50, Number(e.target.value) || 5)),
                   }))
                 }
-                className="w-full h-9 px-3 rounded-xl bg-slate-900/80 border border-white/10 text-xs font-mono text-white"
+                className="w-full h-9 px-3 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-300 dark:border-white/10 text-xs font-mono text-slate-900 dark:text-white"
               />
               <NumberRangeInput
                 label="Présence dans la grille"
@@ -792,21 +809,21 @@ const NumberRangeInput: React.FC<{
   maxPlaceholder: string;
 }> = ({ label, minVal, maxVal, onMinChange, onMaxChange, minPlaceholder, maxPlaceholder }) => (
   <div className="space-y-2">
-    <label className="block text-xs font-medium text-slate-300">{label}</label>
+    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">{label}</label>
     <div className="grid grid-cols-2 gap-2">
       <input
         type="number"
         value={minVal ?? ''}
         onChange={(e) => onMinChange(parseOptionalInt(e.target.value))}
         placeholder={minPlaceholder}
-        className="h-10 px-3 rounded-xl bg-slate-900/80 border border-white/10 text-xs font-mono text-white placeholder:text-slate-500"
+        className="h-10 px-3 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-300 dark:border-white/10 text-xs font-mono text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500"
       />
       <input
         type="number"
         value={maxVal ?? ''}
         onChange={(e) => onMaxChange(parseOptionalInt(e.target.value))}
         placeholder={maxPlaceholder}
-        className="h-10 px-3 rounded-xl bg-slate-900/80 border border-white/10 text-xs font-mono text-white placeholder:text-slate-500"
+        className="h-10 px-3 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-300 dark:border-white/10 text-xs font-mono text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500"
       />
     </div>
   </div>

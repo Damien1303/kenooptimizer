@@ -14,11 +14,37 @@ const STORAGE_KEYS = {
   DRAWS: 'keno_optimizer_draws_v1',
   ANALYZER_GRID: 'keno_optimizer_analyzer_grid_v1',
   REDUCER_POOL: 'keno_optimizer_reducer_pool_v1',
+  THEME: 'keno_optimizer_theme_v1',
+  COOKIES: 'keno_optimizer_cookie_consent_v1',
+};
+
+export type ThemeMode = 'dark' | 'light';
+
+export interface CookiePreferences {
+  decided: boolean;
+  essential: true;
+  analytics: boolean;
+  partner: boolean;
+  updatedAt: string | null;
+}
+
+const DEFAULT_COOKIE_PREFS: CookiePreferences = {
+  decided: false,
+  essential: true,
+  analytics: false,
+  partner: false,
+  updatedAt: null,
 };
 
 interface KenoContextValue {
   currentPage: PageSlug;
   navigate: (to: PageSlug) => void;
+  theme: ThemeMode;
+  toggleTheme: () => void;
+  cookiePrefs: CookiePreferences;
+  cookieBannerOpen: boolean;
+  saveCookiePrefs: (prefs: { analytics: boolean; partner: boolean }) => void;
+  openCookieBanner: () => void;
   filterConfig: FilterConfig;
   setFilterConfig: React.Dispatch<React.SetStateAction<FilterConfig>>;
   resetFilters: () => void;
@@ -54,6 +80,22 @@ export const KenoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     normalizePageSlug(window.location.pathname),
   );
 
+  const [theme, setTheme] = useState<ThemeMode>(() => {
+    try {
+      return localStorage.getItem(STORAGE_KEYS.THEME) === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
+
+  const [cookiePrefs, setCookiePrefs] = useState<CookiePreferences>(() => ({
+    ...DEFAULT_COOKIE_PREFS,
+    ...loadStorage<Partial<CookiePreferences>>(STORAGE_KEYS.COOKIES, {}),
+    essential: true,
+  }));
+
+  const [cookieBannerOpen, setCookieBannerOpen] = useState<boolean>(() => !cookiePrefs.decided);
+
   const [filterConfig, setFilterConfig] = useState<FilterConfig>(() => ({
     ...DEFAULT_FILTER_CONFIG,
     ...loadStorage<Partial<FilterConfig>>(STORAGE_KEYS.FILTERS, {}),
@@ -72,6 +114,45 @@ export const KenoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35, 38, 41, 45, 49, 52, 55,
     ]),
   );
+
+  // Sync theme class on <html>
+  useEffect(() => {
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+    try {
+      localStorage.setItem(STORAGE_KEYS.THEME, theme);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
+
+  const saveCookiePrefs = useCallback((next: { analytics: boolean; partner: boolean }) => {
+    const updated: CookiePreferences = {
+      decided: true,
+      essential: true,
+      analytics: next.analytics,
+      partner: next.partner,
+      updatedAt: new Date().toISOString(),
+    };
+    setCookiePrefs(updated);
+    setCookieBannerOpen(false);
+    try {
+      localStorage.setItem(STORAGE_KEYS.COOKIES, JSON.stringify(updated));
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
+
+  const openCookieBanner = useCallback(() => {
+    setCookieBannerOpen(true);
+  }, []);
 
   useEffect(() => {
     try {
@@ -171,6 +252,12 @@ export const KenoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       value={{
         currentPage,
         navigate,
+        theme,
+        toggleTheme,
+        cookiePrefs,
+        cookieBannerOpen,
+        saveCookiePrefs,
+        openCookieBanner,
         filterConfig,
         setFilterConfig,
         resetFilters,

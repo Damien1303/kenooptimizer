@@ -95,10 +95,10 @@ export const ReducteurPage: React.FC = () => {
     <div className="space-y-8">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-2">
-          <h1 className="text-3xl sm:text-4xl font-display font-bold text-white">
+          <h1 className="text-3xl sm:text-4xl font-display font-bold text-slate-900 dark:text-white">
             Réducteur de grilles Keno
           </h1>
-          <p className="text-sm sm:text-base text-slate-400 max-w-2xl">
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl">
             Partez d&apos;un ensemble de 4 à 56 numéros et construisez un jeu réduit optimisé par
             heuristique gloutonne pour équilibrer les fréquences et couvrir un maximum de paires.
           </p>
@@ -107,9 +107,9 @@ export const ReducteurPage: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate('/filtres')}
-          className="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/12 bg-white/[0.04] hover:bg-white/[0.08] text-sm font-medium text-slate-200 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          className="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-white/12 bg-white dark:bg-white/[0.04] hover:bg-slate-100 dark:hover:bg-white/[0.08] text-sm font-medium text-slate-800 dark:text-slate-200 transition-colors cursor-pointer whitespace-nowrap shrink-0"
         >
-          <SlidersHorizontal className="w-4 h-4 text-teal-300" />
+          <SlidersHorizontal className="w-4 h-4 text-teal-700 dark:text-teal-300" />
           <span>Paramétrer les filtres</span>
         </button>
       </div>
@@ -118,12 +118,12 @@ export const ReducteurPage: React.FC = () => {
       <section className="glass-panel rounded-2xl p-5 sm:p-7 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-display font-semibold text-white">
+            <h2 className="text-base font-display font-semibold text-slate-900 dark:text-white">
               1. Sélectionnez votre ensemble de numéros ({reducerPool.length} / 56)
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
               Combinaisons théoriques possibles C({reducerPool.length}, {gridSize}) :{' '}
-              <strong className="font-mono tabular-nums text-teal-300">
+              <strong className="font-mono tabular-nums text-teal-700 dark:text-teal-300">
                 {formatBigIntFr(theoreticalTotal)}
               </strong>
             </p>
@@ -136,21 +136,21 @@ export const ReducteurPage: React.FC = () => {
                   Array.from({ length: 18 }, (_, i) => i * 3 + 1).filter((n) => n <= 56),
                 )
               }
-              className="px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.03] text-slate-300 hover:text-white cursor-pointer"
+              className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-white/10 bg-white dark:bg-white/[0.03] text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white cursor-pointer"
             >
               Exemple 18 n°
             </button>
             <button
               type="button"
               onClick={() => setReducerPool(Array.from({ length: 56 }, (_, i) => i + 1))}
-              className="px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.03] text-slate-300 hover:text-white cursor-pointer"
+              className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-white/10 bg-white dark:bg-white/[0.03] text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white cursor-pointer"
             >
               Tout sélectionner (56)
             </button>
             <button
               type="button"
               onClick={() => setReducerPool([])}
-              className="px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.03] text-slate-400 hover:text-white cursor-pointer"
+              className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-white/10 bg-white dark:bg-white/[0.03] text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white cursor-pointer"
             >
               Vider
             </button>
@@ -160,9 +160,9 @@ export const ReducteurPage: React.FC = () => {
         <NumberBoard selected={reducerPool} onToggle={togglePoolNumber} />
 
         {/* Parameters row */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 border-t border-white/[0.08] pt-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 border-t border-slate-200 dark:border-white/[0.08] pt-6">
           <div className="space-y-2">
-            <label className="block text-xs font-medium text-slate-300">
+            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
               Numéros par grille (4 à 10)
             </label>
             <div className="flex flex-wrap gap-1.5">
@@ -176,8 +176,8 @@ export const ReducteurPage: React.FC = () => {
                   }}
                   className={`min-w-[38px] h-10 px-2 rounded-xl font-mono text-xs font-semibold border transition-colors cursor-pointer ${
                     gridSize === size
-                      ? 'bg-teal-400/20 border-teal-400 text-teal-100'
-                      : 'bg-slate-900/60 border-white/10 text-slate-300'
+                      ? 'bg-teal-500/15 border-teal-600 text-teal-900 dark:bg-teal-400/20 dark:border-teal-400 dark:text-teal-100'
+                      : 'bg-white border-slate-300 text-slate-700 dark:bg-slate-900/60 dark:border-white/10 dark:text-slate-300'
                   }`}
                 >
                   {size}
@@ -187,7 +187,7 @@ export const ReducteurPage: React.FC = () => {
           </div>
 
           <div className="space-y-2">
-            <label className="block text-xs font-medium text-slate-300">
+            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
               Nombre de grilles souhaité
             </label>
             <div className="flex flex-wrap items-center gap-1.5">
@@ -201,8 +201,8 @@ export const ReducteurPage: React.FC = () => {
                   }}
                   className={`h-10 px-3 rounded-xl font-mono text-xs font-semibold border transition-colors cursor-pointer ${
                     targetCount === cnt
-                      ? 'bg-[#E5C158]/20 border-[#E5C158] text-[#F7E39E]'
-                      : 'bg-slate-900/60 border-white/10 text-slate-300'
+                      ? 'bg-amber-500/15 border-amber-600 text-amber-900 dark:bg-[#E5C158]/20 dark:border-[#E5C158] dark:text-[#F7E39E]'
+                      : 'bg-white border-slate-300 text-slate-700 dark:bg-slate-900/60 dark:border-white/10 dark:text-slate-300'
                   }`}
                 >
                   {cnt}
@@ -221,20 +221,20 @@ export const ReducteurPage: React.FC = () => {
                   }
                 }}
                 aria-label="Nombre personnalisé de grilles"
-                className="w-16 h-10 px-2 rounded-xl bg-slate-900/80 border border-white/15 text-xs font-mono text-white text-center"
+                className="w-16 h-10 px-2 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-300 dark:border-white/15 text-xs font-mono text-slate-900 dark:text-white text-center"
               />
             </div>
           </div>
 
           <div className="space-y-2">
-            <label className="block text-xs font-medium text-slate-300">
+            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
               Chevauchement max entre 2 grilles
             </label>
             <select
               value={maxOverlap}
               onChange={(e) => setMaxOverlap(Number(e.target.value))}
               aria-label="Chevauchement maximal"
-              className="w-full h-10 px-3 rounded-xl bg-slate-900/80 border border-white/10 text-xs font-mono text-white"
+              className="w-full h-10 px-3 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-300 dark:border-white/10 text-xs font-mono text-slate-900 dark:text-white"
             >
               {Array.from({ length: Math.max(1, gridSize - 1) }, (_, i) => i + 1).map((ov) => (
                 <option key={ov} value={ov}>
@@ -245,20 +245,22 @@ export const ReducteurPage: React.FC = () => {
           </div>
 
           <div className="space-y-2 flex flex-col justify-between">
-            <span className="block text-xs font-medium text-slate-300">Filtrage &amp; Lancement</span>
-            <label className="flex items-center gap-2.5 text-xs text-slate-300 cursor-pointer">
+            <span className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+              Filtrage &amp; Lancement
+            </span>
+            <label className="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
               <input
                 type="checkbox"
                 checked={applyFilters}
                 onChange={(e) => setApplyFilters(e.target.checked)}
-                className="w-4 h-4 accent-teal-400"
+                className="w-4 h-4 accent-teal-600 dark:accent-teal-400"
               />
               <span>Appliquer les filtres avancés</span>
             </label>
             <button
               type="button"
               onClick={handleRun}
-              className="w-full h-11 inline-flex items-center justify-center gap-2 px-4 rounded-xl text-sm font-semibold bg-gradient-to-r from-teal-400 to-teal-300 text-slate-950 hover:from-teal-300 hover:to-teal-200 transition-all cursor-pointer whitespace-nowrap"
+              className="w-full h-11 inline-flex items-center justify-center gap-2 px-4 rounded-xl text-sm font-semibold bg-gradient-to-r from-teal-600 to-teal-500 text-white hover:from-teal-500 hover:to-teal-400 dark:from-teal-400 dark:to-teal-300 dark:text-slate-950 dark:hover:from-teal-300 dark:hover:to-teal-200 transition-all cursor-pointer whitespace-nowrap"
             >
               <Layers className="w-4 h-4" />
               <span>{runs.length > 0 ? "Relancer l'optimisation" : 'Réduire les combinaisons'}</span>
@@ -270,9 +272,9 @@ export const ReducteurPage: React.FC = () => {
       {errorMsg && (
         <div
           role="alert"
-          className="rounded-2xl border border-rose-500/35 bg-rose-950/35 p-4 flex items-start gap-3 text-sm text-rose-200"
+          className="rounded-2xl border border-rose-300 dark:border-rose-500/35 bg-rose-50 dark:bg-rose-950/35 p-4 flex items-start gap-3 text-sm text-rose-900 dark:text-rose-200"
         >
-          <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+          <AlertTriangle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
           <p>{errorMsg}</p>
         </div>
       )}
@@ -281,7 +283,7 @@ export const ReducteurPage: React.FC = () => {
       {runs.length > 1 && (
         <section className="glass-surface rounded-2xl p-4 sm:p-5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-sm font-display font-semibold text-white">
+            <h2 className="text-sm font-display font-semibold text-slate-900 dark:text-white">
               Comparer vos derniers résultats ({runs.length})
             </h2>
             <div className="flex flex-wrap gap-2">
@@ -292,8 +294,8 @@ export const ReducteurPage: React.FC = () => {
                   onClick={() => setActiveRunIdx(idx)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors cursor-pointer ${
                     activeRunIdx === idx
-                      ? 'bg-teal-400/20 border-teal-400 text-teal-100'
-                      : 'bg-slate-900/60 border-white/10 text-slate-400 hover:text-white'
+                      ? 'bg-teal-500/15 border-teal-600 text-teal-900 dark:bg-teal-400/20 dark:border-teal-400 dark:text-teal-100'
+                      : 'bg-white border-slate-300 text-slate-600 hover:text-slate-900 dark:bg-slate-900/60 dark:border-white/10 dark:text-slate-400 dark:hover:text-white'
                   }`}
                 >
                   Essai {runs.length - idx} ({r.timestamp}) · Paires {r.pairCoveragePct.toFixed(1)}%
@@ -310,29 +312,29 @@ export const ReducteurPage: React.FC = () => {
           {/* KPI Grid */}
           <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="glass-surface rounded-2xl p-4 sm:p-5">
-              <p className="text-xs text-slate-400">Combinaisons initiales</p>
-              <p className="text-xl sm:text-2xl font-mono font-bold text-white tabular-nums mt-1">
+              <p className="text-xs text-slate-600 dark:text-slate-400">Combinaisons initiales</p>
+              <p className="text-xl sm:text-2xl font-mono font-bold text-slate-900 dark:text-white tabular-nums mt-1">
                 {activeRun.initialCombinationsStr}
               </p>
             </div>
             <div className="glass-surface rounded-2xl p-4 sm:p-5">
-              <p className="text-xs text-slate-400">Grilles retenues</p>
-              <p className="text-xl sm:text-2xl font-mono font-bold text-teal-300 tabular-nums mt-1">
+              <p className="text-xs text-slate-600 dark:text-slate-400">Grilles retenues</p>
+              <p className="text-xl sm:text-2xl font-mono font-bold text-teal-700 dark:text-teal-300 tabular-nums mt-1">
                 {activeRun.grids.length}
               </p>
             </div>
             <div className="glass-surface rounded-2xl p-4 sm:p-5">
-              <p className="text-xs text-slate-400">Taux de réduction</p>
-              <p className="text-xl sm:text-2xl font-mono font-bold text-[#E5C158] tabular-nums mt-1">
+              <p className="text-xs text-slate-600 dark:text-slate-400">Taux de réduction</p>
+              <p className="text-xl sm:text-2xl font-mono font-bold text-amber-700 dark:text-[#E5C158] tabular-nums mt-1">
                 {activeRun.reductionRatePct.toFixed(2)} %
               </p>
             </div>
             <div className="glass-surface rounded-2xl p-4 sm:p-5">
-              <p className="text-xs text-slate-400">Couverture des paires</p>
-              <p className="text-xl sm:text-2xl font-mono font-bold text-white tabular-nums mt-1">
+              <p className="text-xs text-slate-600 dark:text-slate-400">Couverture des paires</p>
+              <p className="text-xl sm:text-2xl font-mono font-bold text-slate-900 dark:text-white tabular-nums mt-1">
                 {activeRun.pairCoveragePct.toFixed(1)} %
               </p>
-              <p className="text-[11px] font-mono text-slate-400 tabular-nums mt-0.5">
+              <p className="text-[11px] font-mono text-slate-600 dark:text-slate-400 tabular-nums mt-0.5">
                 {activeRun.coveredPairs} / {activeRun.totalPossiblePairs} paires
               </p>
             </div>
@@ -340,37 +342,47 @@ export const ReducteurPage: React.FC = () => {
 
           {/* Rigorous Distinction: Theoretical vs Measured vs Guaranteed */}
           <section className="glass-panel rounded-2xl p-5 sm:p-7 space-y-5">
-            <h2 className="text-lg font-display font-semibold text-white">
+            <h2 className="text-lg font-display font-semibold text-slate-900 dark:text-white">
               Analyse rigoureuse de la couverture et limites
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm">
-              <div className="space-y-1.5 border-b md:border-b-0 md:border-r border-white/[0.08] pb-4 md:pb-0 md:pr-5">
-                <p className="text-xs font-semibold text-slate-400">1. Couverture théorique</p>
-                <p className="text-slate-200 leading-relaxed">{activeRun.theoreticalCoverageLabel}</p>
+              <div className="space-y-1.5 border-b md:border-b-0 md:border-r border-slate-200 dark:border-white/[0.08] pb-4 md:pb-0 md:pr-5">
+                <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                  1. Couverture théorique
+                </p>
+                <p className="text-slate-800 dark:text-slate-200 leading-relaxed">
+                  {activeRun.theoreticalCoverageLabel}
+                </p>
               </div>
-              <div className="space-y-1.5 border-b md:border-b-0 md:border-r border-white/[0.08] pb-4 md:pb-0 md:pr-5">
-                <p className="text-xs font-semibold text-teal-300">2. Couverture réellement mesurée</p>
-                <p className="text-slate-200 leading-relaxed">{activeRun.measuredCoverageLabel}</p>
-                <p className="text-xs font-mono text-slate-400 tabular-nums">
+              <div className="space-y-1.5 border-b md:border-b-0 md:border-r border-slate-200 dark:border-white/[0.08] pb-4 md:pb-0 md:pr-5">
+                <p className="text-xs font-semibold text-teal-700 dark:text-teal-300">
+                  2. Couverture réellement mesurée
+                </p>
+                <p className="text-slate-800 dark:text-slate-200 leading-relaxed">
+                  {activeRun.measuredCoverageLabel}
+                </p>
+                <p className="text-xs font-mono text-slate-600 dark:text-slate-400 tabular-nums">
                   Distance moyenne : {activeRun.avgHammingDistance.toFixed(2)} · Chevauchement max :{' '}
                   {activeRun.maxOverlap} n°
                 </p>
               </div>
               <div className="space-y-1.5">
-                <p className="text-xs font-semibold text-[#E5C158] flex items-center gap-1.5">
+                <p className="text-xs font-semibold text-amber-700 dark:text-[#E5C158] flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4" />
                   <span>3. Couverture garantie (preuve mathématique)</span>
                 </p>
-                <p className="text-slate-200 leading-relaxed">
+                <p className="text-slate-800 dark:text-slate-200 leading-relaxed">
                   {activeRun.guaranteedCoverageLabel}
                 </p>
               </div>
             </div>
 
-            <div className="border-t border-white/[0.08] pt-4 space-y-1.5">
-              <p className="text-xs font-semibold text-slate-400">Limites de la réduction obtenue :</p>
-              <ul className="space-y-1 text-xs text-slate-400">
+            <div className="border-t border-slate-200 dark:border-white/[0.08] pt-4 space-y-1.5">
+              <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                Limites de la réduction obtenue :
+              </p>
+              <ul className="space-y-1 text-xs text-slate-600 dark:text-slate-400">
                 {activeRun.limitations.map((lim) => (
                   <li key={lim}>· {lim}</li>
                 ))}
@@ -381,10 +393,10 @@ export const ReducteurPage: React.FC = () => {
           {/* Number frequencies across reduced grids */}
           <section className="glass-surface rounded-2xl p-5 sm:p-7 space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <h2 className="text-lg font-display font-semibold text-white">
+              <h2 className="text-lg font-display font-semibold text-slate-900 dark:text-white">
                 Équilibrage et fréquence d&apos;apparition par numéro
               </h2>
-              <span className="text-xs font-mono text-slate-400 tabular-nums">
+              <span className="text-xs font-mono text-slate-600 dark:text-slate-400 tabular-nums">
                 {activeRun.coveredNumbers} / {activeRun.totalPoolNumbers} numéros représentés
               </span>
             </div>
@@ -404,14 +416,14 @@ export const ReducteurPage: React.FC = () => {
           {/* Reduced Grids List & Exports */}
           <section className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-lg font-display font-semibold text-white">
+              <h2 className="text-lg font-display font-semibold text-slate-900 dark:text-white">
                 Grilles retenues ({activeRun.grids.length})
               </h2>
               <div className="flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"
                   onClick={handleRun}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium border border-white/12 bg-white/[0.04] text-slate-200 hover:bg-white/[0.09] cursor-pointer"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium border border-slate-300 dark:border-white/12 bg-white dark:bg-white/[0.04] text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.09] cursor-pointer"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   <span>Nouvelle passe</span>
@@ -421,7 +433,7 @@ export const ReducteurPage: React.FC = () => {
                   onClick={() =>
                     exportGridsToCsv(activeRun.grids, 'reduction-keno-optimizer.csv')
                   }
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium border border-white/12 bg-white/[0.04] text-slate-200 hover:bg-white/[0.09] cursor-pointer"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium border border-slate-300 dark:border-white/12 bg-white dark:bg-white/[0.04] text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.09] cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Exporter CSV</span>
@@ -429,7 +441,7 @@ export const ReducteurPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleExportPdf}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium border border-[#E5C158]/40 bg-[#E5C158]/10 text-[#F6DF96] hover:bg-[#E5C158]/20 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium border border-amber-500/40 bg-amber-500/10 text-amber-900 hover:bg-amber-500/20 dark:border-[#E5C158]/40 dark:bg-[#E5C158]/10 dark:text-[#F6DF96] dark:hover:bg-[#E5C158]/20 cursor-pointer"
                 >
                   <FileText className="w-3.5 h-3.5" />
                   <span>Exporter PDF</span>
@@ -444,7 +456,7 @@ export const ReducteurPage: React.FC = () => {
                   className="glass-surface rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 >
                   <div className="flex items-center gap-3 flex-wrap">
-                    <span className="font-mono text-xs text-slate-400 tabular-nums min-w-[44px]">
+                    <span className="font-mono text-xs text-slate-600 dark:text-slate-400 tabular-nums min-w-[44px]">
                       #{String(idx + 1).padStart(2, '0')}
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -456,7 +468,7 @@ export const ReducteurPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => sendGridToAnalyzer(grid)}
-                    className="self-start sm:self-center inline-flex items-center gap-1 text-xs text-teal-300 hover:text-teal-200 cursor-pointer shrink-0"
+                    className="self-start sm:self-center inline-flex items-center gap-1 text-xs text-teal-700 hover:text-teal-600 dark:text-teal-300 dark:hover:text-teal-200 font-medium cursor-pointer shrink-0"
                   >
                     <SearchCheck className="w-3.5 h-3.5" />
                     <span>Analyser</span>
@@ -468,10 +480,10 @@ export const ReducteurPage: React.FC = () => {
         </div>
       ) : (
         <div className="glass-surface rounded-2xl p-8 text-center space-y-2">
-          <p className="text-slate-200 font-medium">
+          <p className="text-slate-800 dark:text-slate-200 font-medium">
             Sélectionnez vos numéros et cliquez sur « Réduire les combinaisons ».
           </p>
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-slate-600 dark:text-slate-400">
             L&apos;algorithme mesurera automatiquement la couverture des paires, l&apos;équilibrage
             des fréquences et la diversité de vos grilles.
           </p>

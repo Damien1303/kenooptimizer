@@ -113,10 +113,10 @@ export const GenerateurPage: React.FC = () => {
     <div className="space-y-8">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-2">
-          <h1 className="text-3xl sm:text-4xl font-display font-bold text-white">
+          <h1 className="text-3xl sm:text-4xl font-display font-bold text-slate-900 dark:text-white">
             Générateur de grilles Keno
           </h1>
-          <p className="text-sm sm:text-base text-slate-400 max-w-2xl">
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl">
             Générez de 1 à 100 grilles aléatoires ou complétez une sélection manuelle parmi les 56
             numéros, avec ou sans filtres mathématiques.
           </p>
@@ -125,9 +125,9 @@ export const GenerateurPage: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate('/filtres')}
-          className="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/12 bg-white/[0.04] hover:bg-white/[0.08] text-sm font-medium text-slate-200 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          className="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-white/12 bg-white dark:bg-white/[0.04] hover:bg-slate-100 dark:hover:bg-white/[0.08] text-sm font-medium text-slate-800 dark:text-slate-200 transition-colors cursor-pointer whitespace-nowrap shrink-0"
         >
-          <SlidersHorizontal className="w-4 h-4 text-teal-300" />
+          <SlidersHorizontal className="w-4 h-4 text-teal-700 dark:text-teal-300" />
           <span>Configurer les filtres ({activeFilterSummaries.length})</span>
         </button>
       </div>
@@ -137,7 +137,7 @@ export const GenerateurPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Grid Size 4..10 */}
           <div className="space-y-2.5">
-            <label className="block text-sm font-medium text-slate-200">
+            <label className="block text-sm font-medium text-slate-800 dark:text-slate-200">
               Numéros par grille (4 à 10)
             </label>
             <div className="flex flex-wrap gap-1.5">
@@ -153,8 +153,8 @@ export const GenerateurPage: React.FC = () => {
                   }}
                   className={`min-w-[44px] h-11 px-3 rounded-xl font-mono text-sm font-semibold tabular-nums border transition-all cursor-pointer ${
                     gridSize === size
-                      ? 'bg-teal-400/20 border-teal-400 text-teal-100'
-                      : 'bg-slate-900/60 border-white/10 text-slate-300 hover:border-white/25'
+                      ? 'bg-teal-500/15 border-teal-600 text-teal-900 dark:bg-teal-400/20 dark:border-teal-400 dark:text-teal-100'
+                      : 'bg-white border-slate-300 text-slate-700 hover:border-slate-400 dark:bg-slate-900/60 dark:border-white/10 dark:text-slate-300 dark:hover:border-white/25'
                   }`}
                 >
                   {size}
@@ -165,7 +165,7 @@ export const GenerateurPage: React.FC = () => {
 
           {/* Count 1..100 */}
           <div className="space-y-2.5">
-            <label className="block text-sm font-medium text-slate-200">
+            <label className="block text-sm font-medium text-slate-800 dark:text-slate-200">
               Nombre de grilles à générer
             </label>
             <div className="flex flex-wrap gap-1.5">
@@ -176,8 +176,8 @@ export const GenerateurPage: React.FC = () => {
                   onClick={() => setGridCount(cnt)}
                   className={`min-w-[48px] h-11 px-3 rounded-xl font-mono text-sm font-semibold tabular-nums border transition-all cursor-pointer ${
                     gridCount === cnt
-                      ? 'bg-[#E5C158]/20 border-[#E5C158] text-[#F7E39E]'
-                      : 'bg-slate-900/60 border-white/10 text-slate-300 hover:border-white/25'
+                      ? 'bg-amber-500/15 border-amber-600 text-amber-900 dark:bg-[#E5C158]/20 dark:border-[#E5C158] dark:text-[#F7E39E]'
+                      : 'bg-white border-slate-300 text-slate-700 hover:border-slate-400 dark:bg-slate-900/60 dark:border-white/10 dark:text-slate-300 dark:hover:border-white/25'
                   }`}
                 >
                   {cnt}
@@ -188,22 +188,24 @@ export const GenerateurPage: React.FC = () => {
 
           {/* Options */}
           <div className="space-y-3">
-            <span className="block text-sm font-medium text-slate-200">Options de génération</span>
-            <label className="flex items-center gap-3 text-sm text-slate-300 cursor-pointer select-none">
+            <span className="block text-sm font-medium text-slate-800 dark:text-slate-200">
+              Options de génération
+            </span>
+            <label className="flex items-center gap-3 text-sm text-slate-700 dark:text-slate-300 cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={uniqueGrids}
                 onChange={(e) => setUniqueGrids(e.target.checked)}
-                className="w-4 h-4 accent-teal-400 rounded"
+                className="w-4 h-4 accent-teal-600 dark:accent-teal-400 rounded"
               />
               <span>Éviter les grilles en doublon</span>
             </label>
-            <label className="flex items-center gap-3 text-sm text-slate-300 cursor-pointer select-none">
+            <label className="flex items-center gap-3 text-sm text-slate-700 dark:text-slate-300 cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={applyFilters}
                 onChange={(e) => handleToggleFilters(e.target.checked)}
-                className="w-4 h-4 accent-teal-400 rounded"
+                className="w-4 h-4 accent-teal-600 dark:accent-teal-400 rounded"
               />
               <span>
                 Appliquer les filtres avancés ({activeFilterSummaries.length} règle
@@ -214,13 +216,13 @@ export const GenerateurPage: React.FC = () => {
         </div>
 
         {/* Manual Selection Board */}
-        <div className="border-t border-white/[0.08] pt-6 space-y-4">
+        <div className="border-t border-slate-200 dark:border-white/[0.08] pt-6 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h2 className="text-base font-display font-semibold text-white">
+              <h2 className="text-base font-display font-semibold text-slate-900 dark:text-white">
                 Sélection manuelle optionnelle ({manualNumbers.length} / {gridSize})
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-600 dark:text-slate-400">
                 Cliquez sur des numéros pour les imposer dans vos grilles ; les emplacements restants
                 seront complétés automatiquement.
               </p>
@@ -229,7 +231,7 @@ export const GenerateurPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setManualNumbers([])}
-                className="self-start text-xs text-slate-400 hover:text-white underline underline-offset-4 cursor-pointer"
+                className="self-start text-xs text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white underline underline-offset-4 cursor-pointer"
               >
                 Effacer la sélection manuelle
               </button>
@@ -245,11 +247,11 @@ export const GenerateurPage: React.FC = () => {
         </div>
 
         {/* Action Buttons */}
-        <div className="border-t border-white/[0.08] pt-5 flex flex-wrap items-center gap-3">
+        <div className="border-t border-slate-200 dark:border-white/[0.08] pt-5 flex flex-wrap items-center gap-3">
           <button
             type="button"
             onClick={handleGenerate}
-            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-teal-400 to-teal-300 text-slate-950 hover:from-teal-300 hover:to-teal-200 transition-all cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-teal-600 to-teal-500 text-white hover:from-teal-500 hover:to-teal-400 dark:from-teal-400 dark:to-teal-300 dark:text-slate-950 dark:hover:from-teal-300 dark:hover:to-teal-200 transition-all cursor-pointer whitespace-nowrap shrink-0"
           >
             <RefreshCw className="w-4 h-4" />
             <span>Nouvelle génération</span>
@@ -259,9 +261,13 @@ export const GenerateurPage: React.FC = () => {
             type="button"
             onClick={handleCopy}
             disabled={generatedGrids.length === 0}
-            className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-medium border border-white/12 bg-white/[0.04] text-slate-200 hover:bg-white/[0.09] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-medium border border-slate-300 dark:border-white/12 bg-white dark:bg-white/[0.04] text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.09] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
-            {copied ? <Check className="w-4 h-4 text-teal-300" /> : <Copy className="w-4 h-4" />}
+            {copied ? (
+              <Check className="w-4 h-4 text-teal-600 dark:text-teal-300" />
+            ) : (
+              <Copy className="w-4 h-4" />
+            )}
             <span>{copied ? 'Copié' : 'Copier les grilles'}</span>
           </button>
 
@@ -269,7 +275,7 @@ export const GenerateurPage: React.FC = () => {
             type="button"
             onClick={() => exportGridsToCsv(generatedGrids)}
             disabled={generatedGrids.length === 0}
-            className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-medium border border-white/12 bg-white/[0.04] text-slate-200 hover:bg-white/[0.09] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-medium border border-slate-300 dark:border-white/12 bg-white dark:bg-white/[0.04] text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.09] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <Download className="w-4 h-4" />
             <span>Exporter en CSV</span>
@@ -278,7 +284,7 @@ export const GenerateurPage: React.FC = () => {
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-medium text-slate-400 hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <RotateCcw className="w-4 h-4" />
             <span>Réinitialiser</span>
@@ -289,9 +295,9 @@ export const GenerateurPage: React.FC = () => {
       {errorMsg && (
         <div
           role="alert"
-          className="rounded-2xl border border-rose-500/35 bg-rose-950/35 p-4 flex items-start gap-3 text-sm text-rose-200"
+          className="rounded-2xl border border-rose-300 dark:border-rose-500/35 bg-rose-50 dark:bg-rose-950/35 p-4 flex items-start gap-3 text-sm text-rose-900 dark:text-rose-200"
         >
-          <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+          <AlertTriangle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
           <p>{errorMsg}</p>
         </div>
       )}
@@ -299,9 +305,9 @@ export const GenerateurPage: React.FC = () => {
       {warningMsg && (
         <div
           role="status"
-          className="rounded-2xl border border-amber-400/35 bg-amber-950/30 p-4 flex items-start gap-3 text-sm text-amber-200"
+          className="rounded-2xl border border-amber-300 dark:border-amber-400/35 bg-amber-50 dark:bg-amber-950/30 p-4 flex items-start gap-3 text-sm text-amber-900 dark:text-amber-200"
         >
-          <AlertTriangle className="w-5 h-5 text-amber-300 shrink-0 mt-0.5" />
+          <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-300 shrink-0 mt-0.5" />
           <p>{warningMsg}</p>
         </div>
       )}
@@ -311,26 +317,28 @@ export const GenerateurPage: React.FC = () => {
         <section className="space-y-6">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <div className="glass-surface rounded-2xl p-4">
-              <p className="text-xs text-slate-400">Grilles générées</p>
-              <p className="text-2xl font-mono font-bold text-white tabular-nums mt-1">
+              <p className="text-xs text-slate-600 dark:text-slate-400">Grilles générées</p>
+              <p className="text-2xl font-mono font-bold text-slate-900 dark:text-white tabular-nums mt-1">
                 {generatedGrids.length}
               </p>
             </div>
             <div className="glass-surface rounded-2xl p-4">
-              <p className="text-xs text-slate-400">Total numéros sélectionnés</p>
-              <p className="text-2xl font-mono font-bold text-teal-300 tabular-nums mt-1">
+              <p className="text-xs text-slate-600 dark:text-slate-400">
+                Total numéros sélectionnés
+              </p>
+              <p className="text-2xl font-mono font-bold text-teal-700 dark:text-teal-300 tabular-nums mt-1">
                 {totalSelectedCount}
               </p>
             </div>
             <div className="glass-surface rounded-2xl p-4">
-              <p className="text-xs text-slate-400">Taille de chaque grille</p>
-              <p className="text-2xl font-mono font-bold text-white tabular-nums mt-1">
+              <p className="text-xs text-slate-600 dark:text-slate-400">Taille de chaque grille</p>
+              <p className="text-2xl font-mono font-bold text-slate-900 dark:text-white tabular-nums mt-1">
                 {gridSize} n°
               </p>
             </div>
             <div className="glass-surface rounded-2xl p-4">
-              <p className="text-xs text-slate-400">Filtrage avancé</p>
-              <p className="text-base font-semibold text-[#E5C158] mt-2">
+              <p className="text-xs text-slate-600 dark:text-slate-400">Filtrage avancé</p>
+              <p className="text-base font-semibold text-amber-700 dark:text-[#E5C158] mt-2">
                 {applyFilters ? 'Actif' : 'Désactivé'}
               </p>
             </div>
@@ -348,7 +356,7 @@ export const GenerateurPage: React.FC = () => {
                   className="glass-surface rounded-2xl p-4 sm:p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                    <span className="font-mono text-xs font-semibold text-slate-400 tabular-nums min-w-[70px]">
+                    <span className="font-mono text-xs font-semibold text-slate-600 dark:text-slate-400 tabular-nums min-w-[70px]">
                       Grille #{String(idx + 1).padStart(2, '0')}
                     </span>
                     <div className="flex flex-wrap gap-2">
@@ -362,21 +370,22 @@ export const GenerateurPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between xl:justify-end gap-x-5 gap-y-2 text-xs text-slate-400 border-t xl:border-t-0 border-white/[0.06] pt-3 xl:pt-0">
+                  <div className="flex flex-wrap items-center justify-between xl:justify-end gap-x-5 gap-y-2 text-xs text-slate-600 dark:text-slate-400 border-t xl:border-t-0 border-slate-200 dark:border-white/[0.06] pt-3 xl:pt-0">
                     <span className="font-mono tabular-nums">
-                      Somme <strong className="text-slate-200">{analysis.sum}</strong>
+                      Somme{' '}
+                      <strong className="text-slate-900 dark:text-slate-200">{analysis.sum}</strong>
                     </span>
                     <span aria-hidden="true">·</span>
                     <span className="font-mono tabular-nums">
                       P/I{' '}
-                      <strong className="text-slate-200">
+                      <strong className="text-slate-900 dark:text-slate-200">
                         {analysis.evenCount}/{analysis.oddCount}
                       </strong>
                     </span>
                     <span aria-hidden="true">·</span>
                     <span className="font-mono tabular-nums">
                       Petits/Grands{' '}
-                      <strong className="text-slate-200">
+                      <strong className="text-slate-900 dark:text-slate-200">
                         {analysis.lowCount}/{analysis.highCount}
                       </strong>
                     </span>
@@ -387,7 +396,7 @@ export const GenerateurPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => sendGridToAnalyzer(grid)}
-                      className="inline-flex items-center gap-1.5 text-teal-300 hover:text-teal-200 font-medium cursor-pointer ml-1"
+                      className="inline-flex items-center gap-1.5 text-teal-700 hover:text-teal-600 dark:text-teal-300 dark:hover:text-teal-200 font-medium cursor-pointer ml-1"
                     >
                       <SearchCheck className="w-3.5 h-3.5" />
                       <span>Analyser</span>
@@ -400,8 +409,10 @@ export const GenerateurPage: React.FC = () => {
         </section>
       ) : (
         <div className="glass-surface rounded-2xl p-8 text-center space-y-3">
-          <p className="text-slate-300 font-medium">Aucune grille générée pour le moment.</p>
-          <p className="text-sm text-slate-400">
+          <p className="text-slate-800 dark:text-slate-300 font-medium">
+            Aucune grille générée pour le moment.
+          </p>
+          <p className="text-sm text-slate-600 dark:text-slate-400">
             Cliquez sur « Nouvelle génération » pour produire vos combinaisons Keno.
           </p>
         </div>

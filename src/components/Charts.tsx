@@ -18,7 +18,7 @@ export const SimpleBarChart: React.FC<{
   return (
     <div className="w-full space-y-2">
       <div
-        className="relative flex items-end gap-2 sm:gap-3 pt-6 pb-2 border-b border-white/[0.08]"
+        className="relative flex items-end gap-2 sm:gap-3 pt-6 pb-2 border-b border-slate-200 dark:border-white/[0.08]"
         style={{ height }}
       >
         {data.map((d, idx) => {
@@ -32,7 +32,7 @@ export const SimpleBarChart: React.FC<{
               className="flex-1 h-full flex flex-col items-center justify-end group relative cursor-default"
             >
               {isHovered && (
-                <div className="absolute -top-1 left-1/2 -translate-x-1/2 z-10 px-2.5 py-1 rounded-lg bg-slate-900 border border-white/15 text-[11px] font-mono tabular-nums text-white whitespace-nowrap shadow-lg pointer-events-none">
+                <div className="absolute -top-1 left-1/2 -translate-x-1/2 z-10 px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-slate-900 border border-slate-700 dark:border-white/15 text-[11px] font-mono tabular-nums text-white whitespace-nowrap shadow-lg pointer-events-none">
                   {d.label} : {d.value.toLocaleString('fr-FR')}
                   {unit}
                   {d.subLabel ? ` (${d.subLabel})` : ''}
@@ -42,11 +42,11 @@ export const SimpleBarChart: React.FC<{
                 className={`w-full max-w-[44px] rounded-t-lg transition-all duration-200 ${
                   accent === 'gold'
                     ? isHovered
-                      ? 'bg-[#E5C158]'
-                      : 'bg-gradient-to-t from-[#B68E28]/55 to-[#E5C158]/85'
+                      ? 'bg-amber-500 dark:bg-[#E5C158]'
+                      : 'bg-gradient-to-t from-amber-600/75 to-amber-400/90 dark:from-[#B68E28]/55 dark:to-[#E5C158]/85'
                     : isHovered
-                      ? 'bg-teal-300'
-                      : 'bg-gradient-to-t from-teal-600/50 to-teal-400/85'
+                      ? 'bg-teal-600 dark:bg-teal-300'
+                      : 'bg-gradient-to-t from-teal-700/80 to-teal-500/85 dark:from-teal-600/50 dark:to-teal-400/85'
                 }`}
                 style={{ height: `${pct}%` }}
               />
@@ -58,7 +58,7 @@ export const SimpleBarChart: React.FC<{
         {data.map((d) => (
           <div
             key={d.label}
-            className="flex-1 text-center text-[11px] font-mono tabular-nums text-slate-400 truncate"
+            className="flex-1 text-center text-[11px] font-mono tabular-nums text-slate-600 dark:text-slate-400 truncate"
           >
             {d.label}
           </div>
@@ -115,8 +115,8 @@ export const InteractiveLineChart: React.FC<{
           .join(' L ')} L ${coords[coords.length - 1].x},${height - padY} Z`
       : '';
 
-  const strokeColor = accent === 'gold' ? '#E5C158' : '#2DD4BF';
-  const fillStop = accent === 'gold' ? 'rgba(229,193,88,0.22)' : 'rgba(45,212,191,0.22)';
+  const strokeColor = accent === 'gold' ? '#D97706' : '#0D9488';
+  const fillStop = accent === 'gold' ? 'rgba(217,119,6,0.20)' : 'rgba(13,148,136,0.20)';
 
   const activePoint = hoverIdx !== null ? coords[hoverIdx] : null;
 
@@ -136,7 +136,6 @@ export const InteractiveLineChart: React.FC<{
             </linearGradient>
           </defs>
 
-          {/* Horizontal reference grid */}
           {[0, 0.5, 1].map((t) => {
             const y = height - padY - t * (height - padY * 2);
             const labelVal = Math.round(minVal + t * span);
@@ -147,7 +146,8 @@ export const InteractiveLineChart: React.FC<{
                   y1={y}
                   x2={width - padX}
                   y2={y}
-                  stroke="rgba(255,255,255,0.07)"
+                  stroke="currentColor"
+                  className="text-slate-300 dark:text-white/10"
                   strokeDasharray="4 4"
                 />
                 <text
@@ -198,9 +198,9 @@ export const InteractiveLineChart: React.FC<{
         </svg>
 
         {activePoint && (
-          <div className="mt-1 flex items-center justify-between text-xs font-mono tabular-nums text-slate-300 bg-slate-900/80 border border-white/10 rounded-lg px-3 py-1.5">
+          <div className="mt-1 flex items-center justify-between text-xs font-mono tabular-nums text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 rounded-lg px-3 py-1.5">
             <span>Date : {activePoint.label}</span>
-            <span className="text-teal-300 font-semibold">
+            <span className="text-teal-700 dark:text-teal-300 font-semibold">
               {valueLabel} : {activePoint.value.toLocaleString('fr-FR')}
             </span>
           </div>
