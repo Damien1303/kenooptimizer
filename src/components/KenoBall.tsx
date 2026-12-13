@@ -21,18 +21,23 @@ export const KenoBall: React.FC<KenoBallProps> = ({
 
   const variantClasses =
     variant === 'gold'
-      ? 'bg-gradient-to-b from-amber-100 to-amber-50 dark:from-[#E5C158]/25 dark:to-[#B68E28]/15 border-amber-500/60 dark:border-[#E5C158]/50 text-amber-900 dark:text-[#F6DF96]'
+      ? 'bg-gradient-to-br from-amber-100 via-amber-50 to-amber-200/75 dark:from-[#D8BD83]/45 dark:via-[#D8BD83]/18 dark:to-[#17263A]/85 border-amber-500/55 dark:border-[#D8BD83]/60 text-amber-950 dark:text-[#F7E8C3] shadow-[0_6px_14px_-6px_rgba(216,189,131,0.45),inset_0_2px_4px_rgba(255,255,255,0.75)] dark:shadow-[0_8px_18px_-6px_rgba(216,189,131,0.35),inset_0_1.5px_3px_rgba(255,255,255,0.45)]'
       : variant === 'teal'
-        ? 'bg-gradient-to-b from-teal-50 to-teal-100/70 dark:from-teal-400/20 dark:to-teal-500/10 border-teal-500/50 dark:border-teal-400/45 text-teal-900 dark:text-teal-200'
+        ? 'bg-gradient-to-br from-teal-50 via-white to-teal-200/75 dark:from-[#36D6D0]/45 dark:via-[#36D6D0]/16 dark:to-[#17263A]/85 border-teal-500/50 dark:border-[#36D6D0]/60 text-teal-950 dark:text-[#E6FFFE] shadow-[0_6px_14px_-6px_rgba(13,148,136,0.38),inset_0_2px_4px_rgba(255,255,255,0.8)] dark:shadow-[0_8px_18px_-6px_rgba(54,214,208,0.38),inset_0_1.5px_3px_rgba(255,255,255,0.45)]'
         : variant === 'danger'
-          ? 'bg-rose-50 dark:bg-rose-500/15 border-rose-400/50 dark:border-rose-400/40 text-rose-800 dark:text-rose-200'
-          : 'bg-slate-100 dark:bg-slate-800/75 border-slate-300 dark:border-white/10 text-slate-800 dark:text-slate-200';
+          ? 'bg-gradient-to-br from-rose-50 to-rose-100/80 dark:from-rose-500/35 dark:to-[#17263A]/80 border-rose-400/55 dark:border-rose-400/45 text-rose-900 dark:text-rose-100 shadow-[inset_0_1.5px_3px_rgba(255,255,255,0.6)] dark:shadow-[inset_0_1.5px_3px_rgba(255,255,255,0.28)]'
+          : 'bg-gradient-to-br from-white to-slate-200/80 dark:from-[#17263A]/90 dark:to-[#080B12]/90 border-slate-300 dark:border-white/18 text-slate-800 dark:text-[#F4F7FA] shadow-[inset_0_1.5px_3px_rgba(255,255,255,0.85)] dark:shadow-[0_6px_14px_-6px_rgba(0,0,0,0.6),inset_0_1.5px_3px_rgba(255,255,255,0.22)]';
 
   return (
     <span
-      className={`inline-flex items-center justify-center rounded-full border font-mono font-semibold tabular-nums select-none shadow-sm ${sizeClasses} ${variantClasses}`}
+      className={`relative overflow-hidden inline-flex items-center justify-center rounded-full border font-mono font-semibold tabular-nums select-none ${sizeClasses} ${variantClasses}`}
     >
-      {String(number).padStart(2, '0')}
+      {/* Top-left spherical glass specular sheen */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0.5 left-1.5 right-1.5 h-[42%] rounded-full bg-gradient-to-b from-white/55 to-transparent dark:from-white/30 dark:to-transparent"
+      />
+      <span className="relative z-10">{String(number).padStart(2, '0')}</span>
     </span>
   );
 };
@@ -60,13 +65,13 @@ export const NumberBoard: React.FC<NumberBoardProps> = ({
 
   const activeStyle =
     highlightVariant === 'gold'
-      ? 'bg-amber-100 dark:bg-[#D4AF37]/20 border-amber-500 dark:border-[#E5C158]/70 text-amber-950 dark:text-[#F7E39E] shadow-sm dark:shadow-[0_0_16px_-4px_rgba(229,193,88,0.45)]'
+      ? 'animate-ball-pop bg-gradient-to-br from-amber-100 via-amber-50 to-amber-200/85 dark:from-[#D8BD83]/42 dark:via-[#D8BD83]/18 dark:to-[#17263A]/90 border-amber-500/75 dark:border-[#D8BD83]/75 text-amber-950 dark:text-[#FAF0D7] shadow-[0_6px_18px_-6px_rgba(217,119,6,0.4),inset_0_1.5px_2px_rgba(255,255,255,0.8)] dark:shadow-[0_8px_22px_-6px_rgba(216,189,131,0.45),inset_0_1px_2px_rgba(255,255,255,0.45)]'
       : highlightVariant === 'danger'
-        ? 'bg-rose-100 dark:bg-rose-500/20 border-rose-500 dark:border-rose-400/70 text-rose-900 dark:text-rose-200'
-        : 'bg-teal-100 dark:bg-teal-400/20 border-teal-600 dark:border-teal-400/70 text-teal-950 dark:text-teal-100 shadow-sm dark:shadow-[0_0_16px_-4px_rgba(45,212,191,0.45)]';
+        ? 'animate-ball-pop bg-gradient-to-br from-rose-100 to-rose-200/70 dark:from-rose-500/35 dark:to-[#17263A]/85 border-rose-500/70 dark:border-rose-400/65 text-rose-950 dark:text-rose-100 shadow-[inset_0_1px_2px_rgba(255,255,255,0.6)] dark:shadow-[0_8px_20px_-6px_rgba(244,63,94,0.3),inset_0_1px_2px_rgba(255,255,255,0.3)]'
+        : 'animate-ball-pop bg-gradient-to-br from-teal-50 via-white to-teal-200/85 dark:from-[#36D6D0]/42 dark:via-[#36D6D0]/18 dark:to-[#17263A]/90 border-teal-600/70 dark:border-[#36D6D0]/75 text-teal-950 dark:text-[#EEFFFE] shadow-[0_6px_18px_-6px_rgba(13,148,136,0.38),inset_0_1.5px_2px_rgba(255,255,255,0.85)] dark:shadow-[0_8px_22px_-6px_rgba(54,214,208,0.48),inset_0_1px_2px_rgba(255,255,255,0.48)]';
 
   return (
-    <div className="grid grid-cols-7 sm:grid-cols-8 md:grid-cols-14 gap-1.5 sm:gap-2">
+    <div className="grid grid-cols-7 sm:grid-cols-8 md:grid-cols-14 gap-2 sm:gap-2.5">
       {Array.from({ length: KENO_MAX_NUMBER }, (_, i) => i + 1).map((num) => {
         const isSelected = selectedSet.has(num);
         const isSecondary = secondarySet.has(num);
@@ -82,17 +87,24 @@ export const NumberBoard: React.FC<NumberBoardProps> = ({
             disabled={isDisabled && !isSelected}
             aria-pressed={isSelected}
             aria-label={`Numéro ${num}`}
-            className={`min-h-[44px] sm:min-h-[42px] rounded-xl border font-mono text-sm font-medium tabular-nums transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
+            className={`relative overflow-hidden min-h-[44px] sm:min-h-[42px] rounded-2xl border font-mono text-sm font-semibold tabular-nums transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#36D6D0] ${
               isSelected
-                ? activeStyle
+                ? `${activeStyle} cursor-pointer active:scale-95`
                 : isSecondary
-                  ? 'bg-amber-50 dark:bg-amber-400/10 border-amber-400/60 dark:border-amber-400/35 text-amber-900 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-400/20'
+                  ? 'bg-amber-50/90 dark:bg-[#D8BD83]/14 border-amber-400/60 dark:border-[#D8BD83]/40 text-amber-900 dark:text-[#F4E3BC] hover:bg-amber-100 dark:hover:bg-[#D8BD83]/22 cursor-pointer active:scale-95'
                   : isDisabled
-                    ? 'bg-slate-100/70 dark:bg-slate-900/30 border-slate-200/70 dark:border-white/[0.04] text-slate-400 dark:text-slate-600 cursor-not-allowed'
-                    : 'bg-white dark:bg-slate-900/55 border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 hover:border-slate-400 dark:hover:border-white/25 hover:bg-slate-50 dark:hover:bg-slate-800/70 hover:text-slate-950 dark:hover:text-white active:scale-95'
+                    ? 'bg-slate-100/50 dark:bg-[#101827]/35 border-slate-200/60 dark:border-white/[0.04] text-slate-400/80 dark:text-[#9AA8B8]/35 opacity-55 cursor-not-allowed'
+                    : 'bg-gradient-to-b from-white/90 to-slate-100/75 dark:from-[#17263A]/65 dark:to-[#101827]/75 border-slate-300/80 dark:border-white/[0.11] text-slate-800 dark:text-[#F4F7FA]/90 shadow-[0_2px_8px_-4px_rgba(15,23,42,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-[0_4px_12px_-6px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.12)] hover:border-teal-600/45 dark:hover:border-[#36D6D0]/45 hover:text-slate-950 dark:hover:text-white active:scale-95 cursor-pointer'
             }`}
           >
-            {String(num).padStart(2, '0')}
+            {/* Subtle glass dome highlight */}
+            {!isDisabled && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0.5 left-1.5 right-1.5 h-[36%] rounded-full bg-gradient-to-b from-white/50 to-transparent dark:from-white/15 dark:to-transparent"
+              />
+            )}
+            <span className="relative z-10">{String(num).padStart(2, '0')}</span>
           </button>
         );
       })}

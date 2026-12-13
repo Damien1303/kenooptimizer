@@ -16,13 +16,13 @@ export const CookieBanner: React.FC = () => {
       aria-label="Gestion du consentement aux cookies"
       className="fixed bottom-3 inset-x-3 sm:bottom-5 sm:inset-x-6 z-50 pointer-events-none"
     >
-      <div className="max-w-4xl mx-auto glass-panel rounded-2xl p-4 sm:p-5 pointer-events-auto shadow-2xl">
+      <div className="max-w-4xl mx-auto glass-panel rounded-[22px] p-4 sm:p-5 pointer-events-auto animate-page-enter">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1.5 max-w-2xl">
-            <p className="text-sm font-display font-semibold text-slate-900 dark:text-white">
+            <p className="text-sm font-display font-semibold text-slate-900 dark:text-[#F4F7FA]">
               Préférences de confidentialité et cookies
             </p>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="text-xs text-slate-600 dark:text-[#9AA8B8] leading-relaxed">
               Keno Optimizer utilise le stockage local nécessaire au fonctionnement des outils
               (sauvegarde de vos filtres, thème jour/nuit et historique CSV). Vous pouvez accepter
               ou refuser les cookies optionnels à tout moment.{' '}
@@ -32,7 +32,7 @@ export const CookieBanner: React.FC = () => {
                   e.preventDefault();
                   navigate('/confidentialite');
                 }}
-                className="text-teal-700 dark:text-teal-300 underline underline-offset-4 hover:text-teal-600 dark:hover:text-teal-200"
+                className="text-teal-700 dark:text-[#36D6D0] underline underline-offset-4 hover:text-teal-600 dark:hover:text-[#6EE7E2]"
               >
                 Politique de confidentialité
               </a>
@@ -43,7 +43,7 @@ export const CookieBanner: React.FC = () => {
             <button
               type="button"
               onClick={() => setCustomizeOpen((v) => !v)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium border border-slate-300 dark:border-white/15 bg-slate-100 dark:bg-white/[0.04] text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/[0.09] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="glass-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium cursor-pointer whitespace-nowrap shrink-0"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               <span>Personnaliser</span>
@@ -51,14 +51,14 @@ export const CookieBanner: React.FC = () => {
             <button
               type="button"
               onClick={() => saveCookiePrefs({ analytics: false, partner: false })}
-              className="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-white/15 bg-white dark:bg-slate-900/70 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="glass-btn-secondary px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0"
             >
               Tout refuser
             </button>
             <button
               type="button"
               onClick={() => saveCookiePrefs({ analytics: true, partner: true })}
-              className="px-4 py-2 rounded-xl text-xs font-semibold bg-teal-600 dark:bg-teal-400 text-white dark:text-slate-950 hover:bg-teal-500 dark:hover:bg-teal-300 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="glass-btn-primary px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0"
             >
               Tout accepter
             </button>
@@ -66,49 +66,49 @@ export const CookieBanner: React.FC = () => {
         </div>
 
         {customizeOpen && (
-          <div className="mt-4 pt-4 border-t border-slate-200 dark:border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <div className="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-950/50 p-3 space-y-1">
+          <div className="mt-4 pt-4 border-t border-slate-200/80 dark:border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div className="glass-surface rounded-xl p-3 space-y-1">
               <div className="flex items-center justify-between">
-                <span className="font-semibold text-slate-900 dark:text-white">
+                <span className="font-semibold text-slate-900 dark:text-[#F4F7FA]">
                   Stockage essentiel
                 </span>
-                <span className="text-teal-700 dark:text-teal-300 font-medium">Toujours actif</span>
+                <span className="text-teal-700 dark:text-[#36D6D0] font-medium">Toujours actif</span>
               </div>
-              <p className="text-slate-600 dark:text-slate-400">
+              <p className="text-slate-600 dark:text-[#9AA8B8]">
                 Préférences d&apos;affichage, filtres et données CSV importées localement.
               </p>
             </div>
 
-            <label className="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-950/50 p-3 space-y-1 cursor-pointer">
+            <label className="glass-surface rounded-xl p-3 space-y-1 cursor-pointer">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-semibold text-slate-900 dark:text-white">
+                <span className="font-semibold text-slate-900 dark:text-[#F4F7FA]">
                   Mesure d&apos;audience
                 </span>
                 <input
                   type="checkbox"
                   checked={analytics}
                   onChange={(e) => setAnalytics(e.target.checked)}
-                  className="w-4 h-4 accent-teal-600 dark:accent-teal-400"
+                  className="w-4 h-4 accent-teal-600 dark:accent-[#36D6D0]"
                 />
               </div>
-              <p className="text-slate-600 dark:text-slate-400">
+              <p className="text-slate-600 dark:text-[#9AA8B8]">
                 Statistiques anonymes de fréquentation des outils.
               </p>
             </label>
 
-            <label className="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-950/50 p-3 space-y-1 cursor-pointer">
+            <label className="glass-surface rounded-xl p-3 space-y-1 cursor-pointer">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-semibold text-slate-900 dark:text-white">
+                <span className="font-semibold text-slate-900 dark:text-[#F4F7FA]">
                   Emplacements partenaires
                 </span>
                 <input
                   type="checkbox"
                   checked={partner}
                   onChange={(e) => setPartner(e.target.checked)}
-                  className="w-4 h-4 accent-teal-600 dark:accent-teal-400"
+                  className="w-4 h-4 accent-teal-600 dark:accent-[#36D6D0]"
                 />
               </div>
-              <p className="text-slate-600 dark:text-slate-400">
+              <p className="text-slate-600 dark:text-[#9AA8B8]">
                 Adaptation des futurs emplacements partenaires non intrusifs.
               </p>
             </label>
@@ -117,7 +117,7 @@ export const CookieBanner: React.FC = () => {
               <button
                 type="button"
                 onClick={() => saveCookiePrefs({ analytics, partner })}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors cursor-pointer"
+                className="glass-btn-primary px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer"
               >
                 Enregistrer mes choix
               </button>
