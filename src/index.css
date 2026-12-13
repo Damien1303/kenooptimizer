@@ -190,6 +190,20 @@
 .glass-btn-secondary:active:not(:disabled) {
   transform: scale(0.98);
 }
+
+.glass-chat-window {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(241, 246, 252, 0.84) 100%);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 24px 60px -16px rgba(15, 23, 42, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.dark .glass-chat-window {
+  background: linear-gradient(180deg, rgba(16, 24, 39, 0.84) 0%, rgba(10, 16, 28, 0.9) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
 }
 
 /* Mobile & Fallback Performance Optimizations */
@@ -210,7 +224,8 @@
 
 @supports not (backdrop-filter: blur(1px)) {
   .glass-header,
-  .glass-panel {
+  .glass-panel,
+  .glass-chat-window {
     background: var(--panel-fallback);
   }
   .glass-surface {
@@ -245,6 +260,37 @@
   }
 }
 
+@keyframes guideHaloPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  85%, 100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+@keyframes guideOrbSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes guideDrawerScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 .animate-page-enter {
   animation: pageEnter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -253,11 +299,29 @@
   animation: ballPop 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.animate-guide-halo {
+  animation: guideHaloPulse 3s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+
+.animate-guide-spin {
+  animation: guideOrbSpin 16s linear infinite;
+}
+
+.animate-guide-drawer {
+  transform-origin: bottom right;
+  animation: guideDrawerScale 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .animate-guide-halo,
+  .animate-guide-spin,
+  .animate-guide-drawer {
+    animation: none !important;
   }
 }

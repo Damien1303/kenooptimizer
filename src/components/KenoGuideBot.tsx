@@ -1,16 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  ArrowRight,
-  Compass,
-  RotateCcw,
-  Send,
-  Sparkles,
-  Square,
-  X,
-} from 'lucide-react';
+import { ArrowRight, RotateCcw, Send, Sparkles, Square, X } from 'lucide-react';
 import { useKeno } from '@/src/context/KenoContext';
 import { DEFAULT_FILTER_CONFIG } from '@/src/lib/kenoFilters';
-import { PAGE_SEO_CONFIG, VALID_PAGE_SLUGS } from '@/src/lib/seoConfig';
+import { VALID_PAGE_SLUGS } from '@/src/lib/seoConfig';
 import type { FilterConfig, PageSlug } from '@/src/types/keno';
 
 interface ChatMessage {
@@ -24,53 +16,12 @@ interface RouteAction {
   label: string;
 }
 
-const CONTEXTUAL_SUGGESTIONS: Partial<Record<PageSlug, string[]>> = {
-  '/': [
-    'Comment bien débuter sur Keno Optimizer ?',
-    'Explique les règles du nouveau Keno à 56 numéros',
-    'Quelle différence entre Générateur, Filtres et Réducteur ?',
-  ],
-  '/generateur': [
-    'Comment générer des grilles avec mes numéros favoris ?',
-    'Comment fonctionnent le multiplicateur et le calcul de mise ?',
-    'Comment exporter mes grilles en PDF ou CSV ?',
-  ],
-  '/filtres': [
-    'Quels filtres équilibrés choisir sans trop restreindre ?',
-    'Les filtres augmentent-ils la probabilité de gain ?',
-    'Comment activer les filtres historiques avec un CSV ?',
-  ],
-  '/reducteur': [
-    'À quoi sert le réducteur de combinaisons ?',
-    'Comment régler le chevauchement maximal entre grilles ?',
-    'Que signifie la couverture de paires affichée ?',
-  ],
-  '/statistiques': [
-    'Où télécharger le fichier CSV officiel des tirages FDJ ?',
-    'Comment lire la fréquence, l’écart actuel et l’écart max ?',
-    'Les numéros chauds sortent-ils plus souvent ensuite ?',
-  ],
-  '/analyseur': [
-    'Comment interpréter la somme, la parité et les dizaines ?',
-    'Que représente la dispersion ou l’écart moyen ?',
-    'Comment comparer ma grille avec mon historique CSV ?',
-  ],
-  '/probabilites': [
-    'Pourquoi y a-t-il C(56, 16) tirages possibles ?',
-    'Quelle est la chance qu’un numéro sorte à 20 h ?',
-    'Explique simplement la loi hypergéométrique du Keno',
-  ],
-  '/guide-keno': [
-    'Quelles sont les mises possibles et le Multiplicateur ?',
-    'Combien de numéros sont tirés chaque soir ?',
-    'Keno Optimizer permet-il de valider une grille ?',
-  ],
-};
+const TEASER_SESSION_KEY = 'keno_guide_teaser_seen_v1';
 
-const DEFAULT_SUGGESTIONS = [
-  'Comment utiliser les outils de Keno Optimizer ?',
-  'Rappelle-moi les règles du Keno à 56 numéros',
-  'Comment importer mon fichier CSV historique ?',
+const INITIAL_SUGGESTIONS = [
+  'Comment fonctionne le réducteur ?',
+  'Probabilités pour 8 numéros',
+  'Que font les filtres avancés ?',
 ];
 
 function countActiveFilters(cfg: FilterConfig): number {
@@ -110,7 +61,7 @@ function parseInlineBold(line: string): React.ReactNode[] {
   return parts.map((part, idx) => {
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
       return (
-        <strong key={idx} className="font-semibold text-slate-950 dark:text-white">
+        <strong key={idx} className="font-semibold text-white">
           {part.slice(2, -2)}
         </strong>
       );
@@ -158,7 +109,7 @@ const AssistantMessageContent: React.FC<{
           return (
             <div key={idx} className="flex items-start gap-2 pl-0.5">
               <span
-                className="mt-2 w-1.5 h-1.5 rounded-full bg-teal-600 dark:bg-[#36D6D0] shrink-0"
+                className="mt-2 w-1.5 h-1.5 rounded-full bg-[#2dd4bf] shrink-0"
                 aria-hidden="true"
               />
               <span>{parseInlineBold(bulletMatch[1])}</span>
@@ -170,7 +121,7 @@ const AssistantMessageContent: React.FC<{
         if (numMatch) {
           return (
             <div key={idx} className="flex items-start gap-2 pl-0.5">
-              <span className="font-mono text-xs font-semibold text-teal-700 dark:text-[#36D6D0] mt-0.5 shrink-0">
+              <span className="font-mono text-xs font-semibold text-[#5eead4] mt-0.5 shrink-0">
                 {numMatch[1]}
               </span>
               <span>{parseInlineBold(numMatch[2])}</span>
@@ -188,7 +139,7 @@ const AssistantMessageContent: React.FC<{
               key={act.to}
               type="button"
               onClick={() => onNavigate(act.to)}
-              className="glass-btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-teal-800 dark:text-[#36D6D0] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/15 border border-white/15 text-[#5eead4] transition-colors cursor-pointer"
             >
               <span>{act.label}</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -197,6 +148,36 @@ const AssistantMessageContent: React.FC<{
         </div>
       )}
     </div>
+  );
+};
+
+const KenoOrbAvatar: React.FC<{ size?: 'sm' | 'lg'; animated?: boolean }> = ({
+  size = 'lg',
+  animated = false,
+}) => {
+  const isLg = size === 'lg';
+  return (
+    <span
+      className={`relative inline-flex items-center justify-center rounded-full shrink-0 bg-gradient-to-br from-[#2dd4bf] to-[#22d3ee] shadow-[inset_0_-3px_6px_rgba(8,47,73,0.28),inset_0_2px_4px_rgba(255,255,255,0.65)] ${
+        isLg ? 'w-16 h-16' : 'w-10 h-10'
+      }`}
+    >
+      {/* White top-left specular Keno ball highlight */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-full"
+        style={{
+          background:
+            'radial-gradient(circle at 28% 24%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.28) 28%, transparent 58%)',
+        }}
+      />
+      <Sparkles
+        aria-hidden="true"
+        className={`relative text-[#082f49] ${isLg ? 'w-6 h-6' : 'w-4 h-4'} ${
+          animated ? 'animate-guide-spin motion-reduce:animate-none' : ''
+        }`}
+      />
+    </span>
   );
 };
 
@@ -212,6 +193,7 @@ export const KenoGuideBot: React.FC = () => {
   } = useKeno();
 
   const [isOpen, setIsOpen] = useState(false);
+  const [teaserVisible, setTeaserVisible] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [isStreaming, setIsStreaming] = useState(false);
@@ -224,11 +206,34 @@ export const KenoGuideBot: React.FC = () => {
   const msgRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const anchorIdRef = useRef<string | null>(null);
   const userScrolledRef = useRef(false);
+  const isOpenRef = useRef(false);
+  isOpenRef.current = isOpen;
 
-  const suggestions = CONTEXTUAL_SUGGESTIONS[currentPage] ?? DEFAULT_SUGGESTIONS;
-  const currentPageLabel = PAGE_SEO_CONFIG[currentPage].breadcrumbName;
   const activeFilterCount = useMemo(() => countActiveFilters(filterConfig), [filterConfig]);
 
+  // Show teaser bubble once per session, 4s after arrival
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem(TEASER_SESSION_KEY) === '1') return;
+    } catch {
+      return;
+    }
+
+    const timerId = window.setTimeout(() => {
+      if (isOpenRef.current) return;
+      try {
+        if (sessionStorage.getItem(TEASER_SESSION_KEY) === '1') return;
+        sessionStorage.setItem(TEASER_SESSION_KEY, '1');
+      } catch {
+        // Ignore storage errors
+      }
+      setTeaserVisible(true);
+    }, 4000);
+
+    return () => window.clearTimeout(timerId);
+  }, []);
+
+  // Anchor scroll to top of current turn so user always reads from the start of the response
   useEffect(() => {
     if (!isOpen || !scrollRef.current || !anchorIdRef.current || userScrolledRef.current) return;
     const container = scrollRef.current;
@@ -248,7 +253,8 @@ export const KenoGuideBot: React.FC = () => {
 
   useEffect(() => {
     if (isOpen) {
-      const id = window.setTimeout(() => inputRef.current?.focus(), 120);
+      setTeaserVisible(false);
+      const id = window.setTimeout(() => inputRef.current?.focus(), 140);
       return () => window.clearTimeout(id);
     }
   }, [isOpen]);
@@ -258,6 +264,20 @@ export const KenoGuideBot: React.FC = () => {
       abortRef.current?.abort();
     };
   }, []);
+
+  const dismissTeaser = () => {
+    setTeaserVisible(false);
+    try {
+      sessionStorage.setItem(TEASER_SESSION_KEY, '1');
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  const openChat = () => {
+    dismissTeaser();
+    setIsOpen(true);
+  };
 
   const handleRouteFromBot = (to: PageSlug) => {
     navigate(to);
@@ -371,9 +391,7 @@ export const KenoGuideBot: React.FC = () => {
         buffer = events.pop() ?? '';
 
         for (const evt of events) {
-          const line = evt
-            .split('\n')
-            .find((l) => l.startsWith('data: '));
+          const line = evt.split('\n').find((l) => l.startsWith('data: '));
           if (!line) continue;
           try {
             const payload = JSON.parse(line.slice(6)) as {
@@ -433,229 +451,282 @@ export const KenoGuideBot: React.FC = () => {
     }
   };
 
+  const floatingBottomStyle: React.CSSProperties = {
+    bottom: cookieBannerOpen
+      ? 'calc(120px + env(safe-area-inset-bottom, 0px))'
+      : 'calc(24px + env(safe-area-inset-bottom, 0px))',
+    right: '24px',
+  };
+
+  const desktopDrawerBottomClass = cookieBannerOpen ? 'sm:bottom-28' : 'sm:bottom-6';
+
   return (
     <>
-      {/* Floating Liquid Glass Launcher */}
+      {/* Floating Keno Orb Launcher */}
       {!isOpen && (
         <div
-          className={`fixed right-4 sm:right-6 z-40 transition-all duration-200 ${
-            cookieBannerOpen ? 'bottom-32 sm:bottom-28' : 'bottom-4 sm:bottom-6'
-          }`}
+          style={floatingBottomStyle}
+          className="fixed z-40 flex flex-col items-end transition-[bottom] duration-200 motion-reduce:transition-none"
         >
-          <button
-            type="button"
-            onClick={() => setIsOpen(true)}
-            aria-label="Ouvrir l’assistant guide Keno Optimizer"
-            className="glass-panel group inline-flex items-center gap-2.5 pl-2.5 pr-2.5 sm:pr-4 py-2 rounded-full cursor-pointer hover:border-teal-600/45 dark:hover:border-[#36D6D0]/50 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#36D6D0]"
-          >
-            <span className="relative inline-flex items-center justify-center w-9 h-9 rounded-full bg-gradient-to-br from-teal-600 to-teal-700 dark:from-[#36D6D0] dark:to-[#1CA8A3] text-white dark:text-[#080B12] shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.55),0_4px_12px_rgba(54,214,208,0.28)]">
-              <Compass className="w-4 h-4 transition-transform duration-200 group-hover:rotate-12" aria-hidden="true" />
-            </span>
-            <span className="hidden sm:flex flex-col items-start text-left pr-0.5">
-              <span className="text-xs font-display font-bold text-slate-900 dark:text-[#F4F7FA] leading-tight">
-                Guide Assistant
+          {/* One-time-per-session Teaser Bubble after 4s */}
+          {teaserVisible && (
+            <div
+              role="status"
+              className="mb-3 max-w-[260px] glass-chat-window rounded-2xl px-3.5 py-2.5 shadow-xl flex items-start gap-2.5 animate-guide-drawer motion-reduce:animate-none"
+            >
+              <button
+                type="button"
+                onClick={openChat}
+                className="text-left text-xs font-medium leading-snug text-slate-800 dark:text-[#F4F7FA] hover:text-teal-700 dark:hover:text-[#5eead4] transition-colors cursor-pointer"
+              >
+                Une question sur les grilles ou le réducteur ?
+              </button>
+              <button
+                type="button"
+                onClick={dismissTeaser}
+                aria-label="Fermer l’info-bulle"
+                className="shrink-0 inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 dark:text-[#9AA8B8] hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          )}
+
+          {/* 64px Keno Ball Button expanding into pill on hover */}
+          <div className="relative">
+            {/* Slow pulsing turquoise halo every 3s */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-full border-2 border-[#2dd4bf]/75 animate-guide-halo motion-reduce:animate-none"
+            />
+
+            <button
+              type="button"
+              onClick={openChat}
+              aria-label="Ouvrir l'assistant"
+              className="group relative inline-flex items-center h-16 min-w-16 rounded-full bg-gradient-to-br from-[#2dd4bf] to-[#22d3ee] border border-white/50 shadow-[0_14px_34px_-6px_rgba(45,212,191,0.6),0_0_24px_rgba(34,211,238,0.34),inset_0_2px_4px_rgba(255,255,255,0.6)] transition-all duration-300 ease-out hover:-translate-y-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2dd4bf] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent motion-reduce:transition-none motion-reduce:hover:translate-y-0 cursor-pointer"
+            >
+              <KenoOrbAvatar size="lg" animated />
+
+              <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 group-hover:max-w-[160px] group-hover:opacity-100 group-hover:pr-5 group-focus-visible:max-w-[160px] group-focus-visible:opacity-100 group-focus-visible:pr-5 transition-all duration-300 ease-out motion-reduce:transition-none">
+                <span className="pl-2 text-sm font-display font-bold text-[#082f49]">
+                  Guide Assistant
+                </span>
               </span>
-              <span className="text-[11px] text-slate-600 dark:text-[#9AA8B8] leading-tight">
-                Aide &amp; explications
-              </span>
-            </span>
-          </button>
+
+              {/* Online green status dot on edge */}
+              <span
+                aria-hidden="true"
+                className="absolute top-0.5 right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-white dark:border-[#080B12] shadow-[0_0_8px_rgba(52,211,153,0.9)]"
+              />
+            </button>
+          </div>
         </div>
       )}
 
-      {/* Floating Liquid Glass Assistant Drawer */}
+      {/* Chat Window */}
       {isOpen && (
         <div
-          className={`fixed left-3 right-3 sm:left-auto sm:right-6 z-50 sm:w-[420px] max-w-[calc(100vw-1.5rem)] ${
-            cookieBannerOpen ? 'bottom-32 sm:bottom-28' : 'bottom-3 sm:bottom-6'
-          }`}
+          className={`fixed inset-0 sm:inset-auto sm:right-6 ${desktopDrawerBottomClass} z-50 sm:w-[420px] sm:max-w-[calc(100vw-3rem)]`}
         >
           <section
             role="dialog"
-            aria-label="Assistant guide Keno Optimizer"
-            className="w-full h-[min(78vh,620px)] flex flex-col glass-panel rounded-[24px] overflow-hidden animate-page-enter"
+            aria-label="Guide Assistant"
+            className="w-full h-dvh sm:h-[min(78vh,620px)] flex flex-col glass-chat-window rounded-none sm:rounded-[20px] overflow-hidden animate-guide-drawer motion-reduce:animate-none"
           >
-          {/* Header */}
-          <header className="px-4 py-3.5 border-b border-slate-200/80 dark:border-white/[0.08] bg-white/55 dark:bg-white/[0.03] flex items-center justify-between gap-3 shrink-0">
-            <div className="flex items-center gap-3 min-w-0">
-              <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-teal-500/12 dark:bg-[#36D6D0]/15 border border-teal-600/25 dark:border-[#36D6D0]/30 text-teal-700 dark:text-[#36D6D0] shrink-0">
-                <Sparkles className="w-4 h-4" aria-hidden="true" />
-              </span>
-              <div className="min-w-0">
-                <h2 className="text-sm font-display font-bold text-slate-900 dark:text-[#F4F7FA] truncate">
-                  Guide Keno Optimizer
-                </h2>
-                <p className="text-[11px] text-slate-600 dark:text-[#9AA8B8] truncate">
-                  Contexte : {currentPageLabel}
-                </p>
-              </div>
-            </div>
+            {/* Header */}
+            <header className="px-4 pt-[max(0.875rem,env(safe-area-inset-top))] pb-3 border-b border-slate-900/10 dark:border-white/10 shrink-0">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="relative shrink-0">
+                    <KenoOrbAvatar size="sm" />
+                    <span
+                      aria-hidden="true"
+                      className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-white dark:border-[#101827]"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <h2 className="text-sm font-display font-bold text-slate-900 dark:text-[#F4F7FA] truncate">
+                      Guide Assistant
+                    </h2>
+                    <p className="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                      <span>En ligne</span>
+                    </p>
+                  </div>
+                </div>
 
-            <div className="flex items-center gap-1.5 shrink-0">
-              {messages.length > 0 && (
-                <button
-                  type="button"
-                  onClick={resetConversation}
-                  title="Nouvelle discussion"
-                  aria-label="Réinitialiser la conversation"
-                  className="glass-btn-secondary inline-flex items-center justify-center w-9 h-9 rounded-xl cursor-pointer"
-                >
-                  <RotateCcw className="w-4 h-4" aria-hidden="true" />
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => setIsOpen(false)}
-                title="Fermer l’assistant"
-                aria-label="Fermer l’assistant"
-                className="glass-btn-secondary inline-flex items-center justify-center w-9 h-9 rounded-xl cursor-pointer"
-              >
-                <X className="w-4 h-4" aria-hidden="true" />
-              </button>
-            </div>
-          </header>
-
-          {/* Messages */}
-          <div
-            ref={scrollRef}
-            onWheel={() => {
-              userScrolledRef.current = true;
-            }}
-            onTouchMove={() => {
-              userScrolledRef.current = true;
-            }}
-            onPointerDown={() => {
-              userScrolledRef.current = true;
-            }}
-            className="relative flex-1 overflow-y-auto px-4 py-4 space-y-3.5"
-          >
-            {/* Initial guide intro */}
-            <div className="glass-surface rounded-2xl rounded-bl-sm p-3.5 space-y-2.5 text-sm text-slate-800 dark:text-[#F4F7FA]/95">
-              <p className="leading-relaxed">
-                Bonjour ! Je suis le guide interactif de <strong className="font-semibold text-slate-950 dark:text-white">Keno Optimizer</strong>. Je peux vous expliquer comment configurer chaque outil, importer l’historique CSV officiel ou comprendre les règles du Keno à 56 numéros.
-              </p>
-
-              <div className="pt-1 space-y-1.5">
-                <p className="text-[11px] font-semibold text-slate-500 dark:text-[#9AA8B8]">
-                  Questions rapides sur cette page :
-                </p>
-                <div className="flex flex-col gap-1.5">
-                  {suggestions.map((q) => (
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {messages.length > 0 && (
                     <button
-                      key={q}
                       type="button"
-                      disabled={isStreaming}
-                      onClick={() => void sendPrompt(q)}
-                      className="glass-surface-interactive text-left px-3 py-2 rounded-xl text-xs font-medium text-slate-800 dark:text-[#F4F7FA] hover:text-teal-800 dark:hover:text-[#36D6D0] cursor-pointer disabled:opacity-50"
+                      onClick={resetConversation}
+                      title="Nouvelle discussion"
+                      aria-label="Réinitialiser la conversation"
+                      className="glass-btn-secondary inline-flex items-center justify-center w-10 h-10 rounded-xl cursor-pointer"
                     >
-                      {q}
+                      <RotateCcw className="w-4 h-4" aria-hidden="true" />
                     </button>
-                  ))}
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setIsOpen(false)}
+                    title="Fermer l’assistant"
+                    aria-label="Fermer l’assistant"
+                    className="glass-btn-secondary inline-flex items-center justify-center w-10 h-10 rounded-xl cursor-pointer"
+                  >
+                    <X className="w-5 h-5" aria-hidden="true" />
+                  </button>
                 </div>
               </div>
-            </div>
 
-            {/* Conversation turns */}
-            {messages.map((msg) => {
-              if (msg.role === 'user') {
+              <p className="mt-2 text-[11px] text-slate-600 dark:text-[#9AA8B8]">
+                Outil d&apos;information · Aucun gain garanti · 18+
+              </p>
+            </header>
+
+            {/* Conversation body */}
+            <div
+              ref={scrollRef}
+              onWheel={() => {
+                userScrolledRef.current = true;
+              }}
+              onTouchMove={() => {
+                userScrolledRef.current = true;
+              }}
+              onPointerDown={() => {
+                userScrolledRef.current = true;
+              }}
+              className="relative flex-1 overflow-y-auto px-4 py-4 space-y-3.5"
+            >
+              {/* Initial welcome dark bubble + clickable suggestions */}
+              <div className="rounded-2xl rounded-bl-sm p-3.5 space-y-3 text-sm bg-slate-900/92 text-slate-100 border border-slate-700/60 dark:bg-[#0B1220]/85 dark:text-[#F4F7FA] dark:border-white/10 shadow-md">
+                <p className="leading-relaxed">
+                  Bonjour ! Je suis votre guide pour{' '}
+                  <strong className="font-semibold text-white">Keno Optimizer</strong>. Posez-moi
+                  vos questions sur les grilles, les filtres, le réducteur ou les probabilités.
+                </p>
+
+                <div className="space-y-1.5">
+                  <p className="text-[11px] font-medium text-slate-300 dark:text-[#9AA8B8]">
+                    Suggestions rapides :
+                  </p>
+                  <div className="flex flex-col gap-1.5">
+                    {INITIAL_SUGGESTIONS.map((q) => (
+                      <button
+                        key={q}
+                        type="button"
+                        disabled={isStreaming}
+                        onClick={() => void sendPrompt(q)}
+                        className="text-left px-3 py-2 rounded-xl text-xs font-medium bg-white/8 hover:bg-white/14 border border-white/12 text-slate-100 hover:text-[#5eead4] transition-colors cursor-pointer disabled:opacity-50"
+                      >
+                        {q}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Conversation turns */}
+              {messages.map((msg) => {
+                if (msg.role === 'user') {
+                  return (
+                    <div
+                      key={msg.id}
+                      ref={(el) => {
+                        msgRefs.current[msg.id] = el;
+                      }}
+                      className="flex justify-end"
+                    >
+                      <div className="max-w-[85%] rounded-2xl rounded-br-sm px-3.5 py-2.5 text-sm leading-relaxed font-medium bg-gradient-to-br from-[#2dd4bf] to-[#22d3ee] text-[#082f49] shadow-[0_8px_20px_-6px_rgba(45,212,191,0.45)] whitespace-pre-wrap">
+                        {msg.text}
+                      </div>
+                    </div>
+                  );
+                }
+
+                const isPendingEmpty = isStreaming && msg.text.length === 0;
                 return (
                   <div
                     key={msg.id}
                     ref={(el) => {
                       msgRefs.current[msg.id] = el;
                     }}
-                    className="flex justify-end"
+                    className="flex justify-start"
                   >
-                    <div className="max-w-[85%] rounded-2xl rounded-br-sm px-3.5 py-2.5 text-sm leading-relaxed bg-teal-700 text-white dark:bg-[#36D6D0]/20 dark:text-[#F4F7FA] border border-teal-800/20 dark:border-[#36D6D0]/35 shadow-sm whitespace-pre-wrap">
-                      {msg.text}
+                    <div className="max-w-[92%] rounded-2xl rounded-bl-sm px-3.5 py-3 text-sm bg-slate-900/92 text-slate-100 border border-slate-700/60 dark:bg-[#0B1220]/85 dark:text-[#F4F7FA] dark:border-white/10 shadow-md">
+                      {isPendingEmpty ? (
+                        <div className="flex items-center gap-2 py-0.5" aria-label="Saisie en cours">
+                          <span className="inline-flex gap-1.5" aria-hidden="true">
+                            <span className="w-2 h-2 rounded-full bg-[#2dd4bf] animate-pulse motion-reduce:animate-none" />
+                            <span className="w-2 h-2 rounded-full bg-[#2dd4bf] animate-pulse [animation-delay:160ms] motion-reduce:animate-none" />
+                            <span className="w-2 h-2 rounded-full bg-[#2dd4bf] animate-pulse [animation-delay:320ms] motion-reduce:animate-none" />
+                          </span>
+                        </div>
+                      ) : (
+                        <AssistantMessageContent text={msg.text} onNavigate={handleRouteFromBot} />
+                      )}
                     </div>
                   </div>
                 );
-              }
+              })}
 
-              const isPendingEmpty = isStreaming && msg.text.length === 0;
-              return (
-                <div
-                  key={msg.id}
-                  ref={(el) => {
-                    msgRefs.current[msg.id] = el;
-                  }}
-                  className="flex justify-start"
-                >
-                  <div className="max-w-[92%] glass-surface rounded-2xl rounded-bl-sm px-3.5 py-3 text-sm text-slate-800 dark:text-[#F4F7FA]/95">
-                    {isPendingEmpty ? (
-                      <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-[#9AA8B8]">
-                        <span className="inline-flex gap-1" aria-hidden="true">
-                          <span className="w-1.5 h-1.5 rounded-full bg-teal-600 dark:bg-[#36D6D0] animate-pulse" />
-                          <span className="w-1.5 h-1.5 rounded-full bg-teal-600 dark:bg-[#36D6D0] animate-pulse [animation-delay:150ms]" />
-                          <span className="w-1.5 h-1.5 rounded-full bg-teal-600 dark:bg-[#36D6D0] animate-pulse [animation-delay:300ms]" />
-                        </span>
-                        <span>Rédaction en cours…</span>
-                      </div>
-                    ) : (
-                      <AssistantMessageContent text={msg.text} onNavigate={handleRouteFromBot} />
-                    )}
-                  </div>
+              {errorMsg && (
+                <div className="rounded-xl p-3 text-xs bg-rose-500/15 border border-rose-400/35 text-rose-900 dark:text-rose-200 space-y-2">
+                  <p>{errorMsg}</p>
+                  {lastFailedPrompt && (
+                    <button
+                      type="button"
+                      onClick={() => void sendPrompt(lastFailedPrompt, true)}
+                      className="glass-btn-secondary px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer"
+                    >
+                      Réessayer
+                    </button>
+                  )}
                 </div>
-              );
-            })}
+              )}
+            </div>
 
-            {errorMsg && (
-              <div className="rounded-xl p-3 text-xs bg-rose-500/10 border border-rose-500/30 text-rose-800 dark:text-rose-200 space-y-2">
-                <p>{errorMsg}</p>
-                {lastFailedPrompt && (
+            {/* Composer */}
+            <form
+              onSubmit={handleSubmit}
+              className="px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] border-t border-slate-900/10 dark:border-white/10 space-y-1.5 shrink-0"
+            >
+              <div className="flex items-end gap-2">
+                <textarea
+                  ref={inputRef}
+                  rows={1}
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  onKeyDown={handleKeyDown}
+                  placeholder="Posez votre question…"
+                  maxLength={1500}
+                  className="flex-1 min-h-[44px] max-h-28 resize-none rounded-xl px-3.5 py-2.5 text-sm bg-white/85 dark:bg-white/[0.07] border border-slate-300/80 dark:border-white/15 text-slate-900 dark:text-[#F4F7FA] placeholder:text-slate-500 dark:placeholder:text-[#9AA8B8]/80 focus:outline-none focus:ring-2 focus:ring-[#2dd4bf]/60"
+                />
+                {isStreaming ? (
                   <button
                     type="button"
-                    onClick={() => void sendPrompt(lastFailedPrompt, true)}
-                    className="glass-btn-secondary px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer"
+                    onClick={stopStreaming}
+                    aria-label="Arrêter la réponse"
+                    className="glass-btn-secondary inline-flex items-center justify-center w-11 h-11 rounded-xl cursor-pointer shrink-0"
                   >
-                    Réessayer
+                    <Square className="w-4 h-4 fill-current" aria-hidden="true" />
+                  </button>
+                ) : (
+                  <button
+                    type="submit"
+                    disabled={!input.trim()}
+                    aria-label="Envoyer la question"
+                    className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-gradient-to-br from-[#2dd4bf] to-[#22d3ee] text-[#082f49] border border-white/40 shadow-[0_8px_18px_-6px_rgba(45,212,191,0.5)] hover:brightness-105 active:scale-95 transition-all cursor-pointer shrink-0 disabled:opacity-45 disabled:cursor-not-allowed motion-reduce:transition-none"
+                  >
+                    <Send className="w-4 h-4" aria-hidden="true" />
                   </button>
                 )}
               </div>
-            )}
-          </div>
-
-          {/* Input composer */}
-          <form
-            onSubmit={handleSubmit}
-            className="p-3 border-t border-slate-200/80 dark:border-white/[0.08] bg-white/50 dark:bg-white/[0.02] space-y-2 shrink-0"
-          >
-            <div className="flex items-end gap-2">
-              <textarea
-                ref={inputRef}
-                rows={1}
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={handleKeyDown}
-                placeholder="Posez votre question sur Keno Optimizer…"
-                maxLength={1500}
-                className="flex-1 min-h-[44px] max-h-28 resize-none rounded-xl px-3.5 py-2.5 text-sm bg-white/80 dark:bg-white/[0.06] border border-slate-300/80 dark:border-white/15 text-slate-900 dark:text-[#F4F7FA] placeholder:text-slate-500 dark:placeholder:text-[#9AA8B8]/75 focus:outline-none focus:ring-2 focus:ring-teal-600/45 dark:focus:ring-[#36D6D0]/50"
-              />
-              {isStreaming ? (
-                <button
-                  type="button"
-                  onClick={stopStreaming}
-                  aria-label="Arrêter la réponse"
-                  className="glass-btn-secondary inline-flex items-center justify-center w-11 h-11 rounded-xl cursor-pointer shrink-0"
-                >
-                  <Square className="w-4 h-4 fill-current" aria-hidden="true" />
-                </button>
-              ) : (
-                <button
-                  type="submit"
-                  disabled={!input.trim()}
-                  aria-label="Envoyer la question"
-                  className="glass-btn-primary inline-flex items-center justify-center w-11 h-11 rounded-xl cursor-pointer shrink-0 disabled:opacity-45 disabled:cursor-not-allowed"
-                >
-                  <Send className="w-4 h-4" aria-hidden="true" />
-                </button>
-              )}
-            </div>
-            <p className="text-[11px] text-center text-slate-500 dark:text-[#9AA8B8]/85">
-              Guide pédagogique · Aucune prédiction de tirage (18+)
-            </p>
-          </form>
+              <p className="text-[11px] text-center text-slate-500 dark:text-[#9AA8B8]/85">
+                Entrée pour envoyer · Maj+Entrée pour nouvelle ligne
+              </p>
+            </form>
           </section>
         </div>
       )}
