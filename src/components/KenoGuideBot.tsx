@@ -465,13 +465,16 @@ export const KenoGuideBot: React.FC = () => {
 
       {/* Floating Liquid Glass Assistant Drawer */}
       {isOpen && (
-        <section
-          role="dialog"
-          aria-label="Assistant guide Keno Optimizer"
-          className={`fixed inset-x-3 sm:inset-x-auto sm:right-6 z-50 sm:w-[420px] h-[min(78vh,620px)] flex flex-col glass-panel rounded-[24px] overflow-hidden animate-page-enter ${
+        <div
+          className={`fixed left-3 right-3 sm:left-auto sm:right-6 z-50 sm:w-[420px] max-w-[calc(100vw-1.5rem)] ${
             cookieBannerOpen ? 'bottom-32 sm:bottom-28' : 'bottom-3 sm:bottom-6'
           }`}
         >
+          <section
+            role="dialog"
+            aria-label="Assistant guide Keno Optimizer"
+            className="w-full h-[min(78vh,620px)] flex flex-col glass-panel rounded-[24px] overflow-hidden animate-page-enter"
+          >
           {/* Header */}
           <header className="px-4 py-3.5 border-b border-slate-200/80 dark:border-white/[0.08] bg-white/55 dark:bg-white/[0.03] flex items-center justify-between gap-3 shrink-0">
             <div className="flex items-center gap-3 min-w-0">
@@ -653,7 +656,8 @@ export const KenoGuideBot: React.FC = () => {
               Guide pédagogique · Aucune prédiction de tirage (18+)
             </p>
           </form>
-        </section>
+          </section>
+        </div>
       )}
     </>
   );

@@ -85,6 +85,7 @@
   font-variant-numeric: tabular-nums;
 }
 
+@layer components {
 /* Floating Liquid Glass Header */
 .glass-header {
   background: var(--header-bg);
@@ -188,6 +189,7 @@
 
 .glass-btn-secondary:active:not(:disabled) {
   transform: scale(0.98);
+}
 }
 
 /* Mobile & Fallback Performance Optimizations */
