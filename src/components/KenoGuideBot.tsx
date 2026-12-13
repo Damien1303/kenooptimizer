@@ -194,6 +194,7 @@ export const KenoGuideBot: React.FC = () => {
 
   const [isOpen, setIsOpen] = useState(false);
   const [teaserVisible, setTeaserVisible] = useState(false);
+  const [cookieBannerHeight, setCookieBannerHeight] = useState(0);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [isStreaming, setIsStreaming] = useState(false);
@@ -210,6 +211,43 @@ export const KenoGuideBot: React.FC = () => {
   isOpenRef.current = isOpen;
 
   const activeFilterCount = useMemo(() => countActiveFilters(filterConfig), [filterConfig]);
+
+  // Track real rendered height of CookieBanner so mobile launcher is never obscured behind it
+  useEffect(() => {
+    if (!cookieBannerOpen) {
+      setCookieBannerHeight(0);
+      return;
+    }
+
+    const measure = () => {
+      const dialogEl = document.querySelector<HTMLElement>(
+        '[aria-label="Gestion du consentement aux cookies"]',
+      );
+      if (!dialogEl) {
+        setCookieBannerHeight(0);
+        return;
+      }
+      const rect = dialogEl.getBoundingClientRect();
+      const distanceFromViewportBottom = Math.max(0, window.innerHeight - rect.top);
+      setCookieBannerHeight(Math.ceil(distanceFromViewportBottom));
+    };
+
+    measure();
+    const rafId = window.requestAnimationFrame(measure);
+    const dialogEl = document.querySelector<HTMLElement>(
+      '[aria-label="Gestion du consentement aux cookies"]',
+    );
+    const observer =
+      typeof ResizeObserver !== 'undefined' && dialogEl ? new ResizeObserver(measure) : null;
+    if (observer && dialogEl) observer.observe(dialogEl);
+    window.addEventListener('resize', measure);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      observer?.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, [cookieBannerOpen]);
 
   // Show teaser bubble once per session, 4s after arrival
   useEffect(() => {
@@ -453,8 +491,8 @@ export const KenoGuideBot: React.FC = () => {
 
   const floatingBottomStyle: React.CSSProperties = {
     bottom: cookieBannerOpen
-      ? 'calc(120px + env(safe-area-inset-bottom, 0px))'
-      : 'calc(24px + env(safe-area-inset-bottom, 0px))',
+      ? `calc(${cookieBannerHeight > 0 ? cookieBannerHeight + 14 : 220}px + env(safe-area-inset-bottom, 0px))`
+      : 'calc(28px + env(safe-area-inset-bottom, 0px))',
     right: '24px',
   };
 
@@ -466,7 +504,7 @@ export const KenoGuideBot: React.FC = () => {
       {!isOpen && (
         <div
           style={floatingBottomStyle}
-          className="fixed z-40 flex flex-col items-end transition-[bottom] duration-200 motion-reduce:transition-none"
+          className="fixed z-[45] flex flex-col items-end transition-[bottom] duration-200 motion-reduce:transition-none"
         >
           {/* One-time-per-session Teaser Bubble after 4s */}
           {teaserVisible && (
