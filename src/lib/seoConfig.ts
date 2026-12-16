@@ -37,12 +37,16 @@ export const HOME_FAQS: FaqEntry[] = [
     q: 'D’où proviennent les statistiques Keno affichées sur Keno Optimizer ?',
     a: 'Aucune donnée fictive n’est générée. Les tableaux et graphiques statistiques reposent exclusivement sur les tirages historiques réels que vous importez manuellement via un fichier CSV conforme (format FDJ 56 numéros).',
   },
+  {
+    q: 'Peut-on simuler un tirage à 20 h ou sauvegarder ses grilles ?',
+    a: 'Oui. Le Studio Flash de l’accueil permet de simuler un tirage de 16 boules avec Multiplicateur, le Carnet sauvegarde jusqu’à 30 grilles localement avec export Ticket PNG, CSV ou PDF, et l’Analyseur propose un simulateur Monte-Carlo sur 1 000 à 10 000 tirages.',
+  },
 ];
 
 export const PROBABILITES_FAQS: FaqEntry[] = [
   {
     q: 'Combien existe-t-il de tirages possibles au nouveau Keno à 56 numéros ?',
-    a: 'Comme 16 numéros sont tirés sans remise parmi 56, il existe exactement C(56, 16) = 41 648 951 840 265 tirages possibles équiprobables.',
+    a: 'Comme 16 numéros sont tirés sans remise parmi 56, il existe exactement C(56, 16) = 32 746 274 938 440 tirages possibles équiprobables.',
   },
   {
     q: 'Quelle est la probabilité qu’un numéro sorte lors d’un tirage Keno ?',
@@ -61,16 +65,16 @@ export const GUIDE_FAQS: FaqEntry[] = [
   },
   {
     q: 'Keno Optimizer permet-il de valider ou payer des grilles en ligne ?',
-    a: 'Non. Keno Optimizer est un outil mathématique indépendant et non affilié à la Française des Jeux. Il sert uniquement à préparer, filtrer, réduire et analyser vos grilles avant export CSV ou PDF.',
+    a: 'Non. Keno Optimizer est un outil mathématique indépendant et non affilié à la Française des Jeux. Il sert uniquement à préparer, filtrer, réduire et analyser vos grilles avant export Ticket PNG, CSV ou PDF.',
   },
 ];
 
 export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
   '/': {
     slug: '/',
-    title: 'Keno Optimizer – Générateur et Réducteur de Grilles Keno',
+    title: 'Keno Optimizer – Générateur & Réducteur de Grilles Keno',
     description:
-      'Générez, filtrez et optimisez vos grilles Keno avec des outils gratuits : générateur, réducteur de combinaisons, statistiques et analyse mathématique.',
+      'Préparez vos grilles pour le nouveau Keno à 56 numéros : générateur, réducteur de combinaisons, filtres, simulateur 20 h, stats CSV et export PNG/PDF.',
     canonical: `${SITE_ORIGIN}/`,
     breadcrumbName: 'Accueil',
     isSoftwareTool: true,
@@ -79,9 +83,9 @@ export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
   },
   '/generateur': {
     slug: '/generateur',
-    title: 'Générateur Keno Gratuit – Créer des Grilles de 4 à 10 Numéros',
+    title: 'Générateur Keno Gratuit – Grilles de 4 à 10 Numéros',
     description:
-      'Générez vos grilles Keno personnalisées avec notre générateur gratuit. Sélection aléatoire, numéros personnalisés et création de plusieurs grilles.',
+      'Générez de 1 à 100 grilles Keno parmi 56 numéros avec sélection manuelle, filtres mathématiques, sauvegarde dans votre carnet et export CSV ou Ticket PNG.',
     canonical: `${SITE_ORIGIN}/generateur`,
     breadcrumbName: 'Générateur de grilles',
     isSoftwareTool: true,
@@ -89,9 +93,9 @@ export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
   },
   '/filtres': {
     slug: '/filtres',
-    title: 'Filtres Keno – Filtrer et Analyser les Combinaisons',
+    title: 'Filtres Avancés Keno – Parité, Somme, Dizaines & Écarts',
     description:
-      'Utilisez des filtres avancés pour analyser les combinaisons Keno : sommes, pairs, impairs, dizaines, nombres premiers et numéros consécutifs.',
+      'Configurez vos filtres Keno sur mesure : somme, pairs/impairs, dizaines, nombres premiers, séquences consécutives et critères issus de vos tirages CSV.',
     canonical: `${SITE_ORIGIN}/filtres`,
     breadcrumbName: 'Filtres avancés',
     isSoftwareTool: true,
@@ -99,9 +103,9 @@ export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
   },
   '/reducteur': {
     slug: '/reducteur',
-    title: 'Réducteur Keno – Réduire vos Combinaisons de Grilles',
+    title: 'Réducteur de Grilles Keno – Couverture & Budget Optimisé',
     description:
-      'Réduisez vos combinaisons Keno grâce à un outil mathématique de sélection, de diversité et d’analyse de couverture.',
+      'Réduisez un ensemble de 4 à 56 numéros en un jeu optimisé pour couvrir un maximum de paires tout en maîtrisant votre budget. Export CSV, PDF et PNG.',
     canonical: `${SITE_ORIGIN}/reducteur`,
     breadcrumbName: 'Réducteur de grilles',
     isSoftwareTool: true,
@@ -109,9 +113,9 @@ export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
   },
   '/statistiques': {
     slug: '/statistiques',
-    title: 'Statistiques Keno – Historique et Fréquences des Numéros',
+    title: 'Statistiques Keno CSV – Carte Thermique & Fréquences 1–56',
     description:
-      'Consultez les statistiques Keno calculées à partir des tirages historiques importés : fréquences, répartitions, évolutions et paires.',
+      'Importez l’historique officiel FDJ au format CSV : carte thermique des 56 numéros, fréquences, écarts, paires fréquentes et courbes chronologiques.',
     canonical: `${SITE_ORIGIN}/statistiques`,
     breadcrumbName: 'Statistiques et historique',
     isSoftwareTool: true,
@@ -119,9 +123,9 @@ export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
   },
   '/analyseur': {
     slug: '/analyseur',
-    title: 'Analyseur de Grille Keno – Analyse Mathématique',
+    title: 'Analyseur de Grille Keno – Monte-Carlo & Backtest CSV',
     description:
-      'Analysez vos grilles Keno : sommes, pairs, impairs, dizaines, écarts, nombres premiers et statistiques historiques.',
+      'Auditez une grille Keno de 4 à 10 numéros : indice d’équilibre, probabilités hypergéométriques exactes, simulation sur 10 000 tirages et backtest CSV.',
     canonical: `${SITE_ORIGIN}/analyseur`,
     breadcrumbName: 'Analyseur de grille',
     isSoftwareTool: true,
@@ -129,9 +133,9 @@ export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
   },
   '/probabilites': {
     slug: '/probabilites',
-    title: 'Probabilités Keno – Comprendre les Combinaisons et les Chances',
+    title: 'Probabilités Keno – Calculs Combinatoires & Loi Exacte',
     description:
-      'Découvrez les probabilités du Keno, les combinaisons mathématiques et le fonctionnement du nouveau jeu avec notre guide pédagogique.',
+      'Explorez les probabilités exactes du nouveau Keno (16 numéros parmi 56) : loi hypergéométrique, dénombrement C(56,k) et limites des systèmes réducteurs.',
     canonical: `${SITE_ORIGIN}/probabilites`,
     breadcrumbName: 'Probabilités et mathématiques',
     isSoftwareTool: false,
@@ -140,9 +144,9 @@ export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
   },
   '/guide-keno': {
     slug: '/guide-keno',
-    title: 'Guide du Nouveau Keno FDJ – Règles, Mises et Multiplicateur',
+    title: 'Guide Nouveau Keno FDJ – Règles, Mises & Multiplicateur',
     description:
-      'Découvrez les règles du nouveau Keno à 56 numéros : 16 numéros tirés à 20 h, grilles de 4 à 10 numéros, mises et option Multiplicateur.',
+      'Toutes les règles du nouveau Keno à 56 numéros : 16 boules tirées chaque soir à 20 h, grilles de 4 à 10 numéros, mises de 1 à 10 € et Multiplicateur.',
     canonical: `${SITE_ORIGIN}/guide-keno`,
     breadcrumbName: 'Guide du nouveau Keno',
     isSoftwareTool: false,
@@ -151,9 +155,9 @@ export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
   },
   '/a-propos': {
     slug: '/a-propos',
-    title: 'À Propos de Keno Optimizer – Méthodologie et Transparence',
+    title: 'À Propos de Keno Optimizer – Méthodologie & Transparence',
     description:
-      'Découvrez l’approche mathématique indépendante de Keno Optimizer : outils combinatoires pour le nouveau Keno sans prédictions ni fausses promesses.',
+      'Découvrez la démarche indépendante et mathématique de Keno Optimizer pour préparer et analyser vos grilles sans prédictions ni promesses irréalistes.',
     canonical: `${SITE_ORIGIN}/a-propos`,
     breadcrumbName: 'À propos',
     isSoftwareTool: false,
@@ -161,9 +165,9 @@ export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
   },
   '/contact': {
     slug: '/contact',
-    title: 'Contact – Keno Optimizer',
+    title: 'Contact Keno Optimizer – Assistance & Suggestions',
     description:
-      'Contactez Keno Optimizer pour toute question sur le générateur, les filtres Keno, le réducteur de combinaisons ou l’import CSV.',
+      'Contactez l’équipe Keno Optimizer pour toute question technique sur le générateur, les filtres avancés, le réducteur ou l’import de fichiers CSV FDJ.',
     canonical: `${SITE_ORIGIN}/contact`,
     breadcrumbName: 'Contact',
     isSoftwareTool: false,
@@ -171,9 +175,9 @@ export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
   },
   '/jeu-responsable': {
     slug: '/jeu-responsable',
-    title: 'Jeu Responsable et Indépendance – Keno Optimizer',
+    title: 'Jeu Responsable (18+) & Indépendance – Keno Optimizer',
     description:
-      'Keno Optimizer est un outil indépendant non affilié à la FDJ. Rappel sur le hasard des tirages et les ressources d’aide pour un jeu responsable.',
+      'Keno Optimizer est un atelier indépendant non affilié à la FDJ. Rappels sur l’aléa des tirages et ressources d’aide Joueurs Info Service (09 74 75 13 13).',
     canonical: `${SITE_ORIGIN}/jeu-responsable`,
     breadcrumbName: 'Jeu responsable',
     isSoftwareTool: false,
@@ -183,7 +187,7 @@ export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
     slug: '/mentions-legales',
     title: 'Mentions Légales – Keno Optimizer',
     description:
-      'Mentions légales de Keno Optimizer : outil d’analyse mathématique indépendant, sans prise de jeu ni affiliation à la Française des Jeux.',
+      'Consultez les mentions légales de Keno Optimizer : plateforme mathématique indépendante, sans validation de mise ni affiliation à la Française des Jeux.',
     canonical: `${SITE_ORIGIN}/mentions-legales`,
     breadcrumbName: 'Mentions légales',
     isSoftwareTool: false,
@@ -193,7 +197,7 @@ export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
     slug: '/confidentialite',
     title: 'Politique de Confidentialité – Keno Optimizer',
     description:
-      'Politique de confidentialité de Keno Optimizer : traitement local dans le navigateur sans transfert serveur de vos fichiers CSV ou sélections.',
+      'Politique de confidentialité de Keno Optimizer : calculs et import CSV exécutés localement dans votre navigateur sans stockage serveur de vos grilles.',
     canonical: `${SITE_ORIGIN}/confidentialite`,
     breadcrumbName: 'Politique de confidentialité',
     isSoftwareTool: false,
@@ -292,13 +296,52 @@ export function buildSchemaGraphJsonLd(slug: PageSlug): string {
       inLanguage: 'fr-FR',
       isAccessibleForFree: true,
       description:
-        'Outil mathématique en ligne de préparation, filtrage, réduction et analyse statistique de grilles pour le nouveau Keno à 56 numéros.',
+        'Suite mathématique en ligne de préparation, filtrage, réduction, simulation Monte-Carlo et analyse statistique CSV de grilles pour le nouveau Keno à 56 numéros.',
+      featureList: [
+        'Studio Flash interactif avec simulation de tirage à 20 h boule par boule',
+        'Générateur de 1 à 100 grilles Keno de 4 à 10 numéros',
+        'Filtres mathématiques avancés (somme, parité, dizaines, écarts, nombres premiers)',
+        'Réducteur combinatoire glouton avec mesure de couverture des paires',
+        'Simulateur Monte-Carlo 10 000 tirages et backtest historique CSV',
+        'Carte thermique des 56 numéros et export Ticket PNG HD, CSV et PDF',
+      ],
       offers: {
         '@type': 'Offer',
         price: '0',
         priceCurrency: 'EUR',
       },
       publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+    });
+  }
+
+  if (slug === '/reducteur') {
+    graph.push({
+      '@type': 'HowTo',
+      '@id': `${meta.canonical}#howto`,
+      name: 'Comment réduire vos combinaisons Keno en grilles optimisées',
+      description:
+        'Préparez un ensemble de numéros favoris et générez un nombre maîtrisé de grilles Keno optimisées pour la couverture des paires.',
+      inLanguage: 'fr-FR',
+      step: [
+        {
+          '@type': 'HowToStep',
+          position: 1,
+          name: 'Sélectionner votre ensemble de numéros',
+          text: 'Choisissez entre 4 et 56 numéros sur le tableau interactif (par exemple 16 ou 20 numéros favoris).',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 2,
+          name: 'Régler la taille et le budget de grilles',
+          text: 'Définissez le nombre de numéros par grille (4 à 10), la quantité de grilles souhaitées et le chevauchement maximal.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 3,
+          name: 'Lancer la réduction et exporter vos grilles',
+          text: 'Analysez la couverture des paires obtenue puis exportez vos grilles au format CSV, PDF ou Ticket PNG.',
+        },
+      ],
     });
   }
 
@@ -321,4 +364,90 @@ export function buildSchemaGraphJsonLd(slug: PageSlug): string {
     '@context': 'https://schema.org',
     '@graph': graph,
   });
+}
+
+function escapeAttr(val: string): string {
+  return val
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function escapeHtmlText(val: string): string {
+  return val.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+export function injectRouteSeoIntoHtml(html: string, slug: PageSlug, isNotFound = false): string {
+  const meta = PAGE_SEO_CONFIG[slug];
+  const jsonLd = buildSchemaGraphJsonLd(slug);
+  const robotsValue = isNotFound ? 'noindex, follow' : 'index, follow';
+
+  let out = html;
+  out = out.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtmlText(meta.title)}</title>`);
+  out = out.replace(
+    /<meta\s+name="description"[\s\S]*?\/?>/i,
+    `<meta name="description" content="${escapeAttr(meta.description)}" />`,
+  );
+  out = out.replace(
+    /<meta\s+name="robots"[\s\S]*?\/?>/i,
+    `<meta name="robots" content="${robotsValue}" />`,
+  );
+  out = out.replace(
+    /<link\s+rel="canonical"[\s\S]*?\/?>/i,
+    `<link rel="canonical" href="${escapeAttr(meta.canonical)}" />`,
+  );
+  out = out.replace(
+    /<link\s+rel="alternate"\s+hreflang="fr"[\s\S]*?\/?>/i,
+    `<link rel="alternate" hreflang="fr" href="${escapeAttr(meta.canonical)}" />`,
+  );
+  out = out.replace(
+    /<meta\s+property="og:url"[\s\S]*?\/?>/i,
+    `<meta property="og:url" content="${escapeAttr(meta.canonical)}" />`,
+  );
+  out = out.replace(
+    /<meta\s+property="og:title"[\s\S]*?\/?>/i,
+    `<meta property="og:title" content="${escapeAttr(meta.title)}" />`,
+  );
+  out = out.replace(
+    /<meta\s+property="og:description"[\s\S]*?\/?>/i,
+    `<meta property="og:description" content="${escapeAttr(meta.description)}" />`,
+  );
+  out = out.replace(
+    /<meta\s+property="og:image"[\s\S]*?\/?>/i,
+    `<meta property="og:image" content="${escapeAttr(OG_IMAGE_URL)}" />`,
+  );
+  out = out.replace(
+    /<meta\s+name="twitter:url"[\s\S]*?\/?>/i,
+    `<meta name="twitter:url" content="${escapeAttr(meta.canonical)}" />`,
+  );
+  out = out.replace(
+    /<meta\s+name="twitter:title"[\s\S]*?\/?>/i,
+    `<meta name="twitter:title" content="${escapeAttr(meta.title)}" />`,
+  );
+  out = out.replace(
+    /<meta\s+name="twitter:description"[\s\S]*?\/?>/i,
+    `<meta name="twitter:description" content="${escapeAttr(meta.description)}" />`,
+  );
+  out = out.replace(
+    /<meta\s+name="twitter:image"[\s\S]*?\/?>/i,
+    `<meta name="twitter:image" content="${escapeAttr(OG_IMAGE_URL)}" />`,
+  );
+  out = out.replace(
+    /<script\s+type="application\/ld\+json"\s+id="keno-seo-jsonld">[\s\S]*?<\/script>/i,
+    `<script type="application/ld+json" id="keno-seo-jsonld">${jsonLd}</script>`,
+  );
+
+  return out;
+}
+
+export function buildSitemapXml(lastmod = new Date().toISOString().slice(0, 10)): string {
+  const urls = Object.values(PAGE_SEO_CONFIG)
+    .map(
+      (meta) =>
+        `  <url>\n    <loc>${meta.canonical}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${Number(meta.sitemapPriority) >= 0.8 ? 'weekly' : 'monthly'}</changefreq>\n    <priority>${meta.sitemapPriority}</priority>\n  </url>`,
+    )
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }

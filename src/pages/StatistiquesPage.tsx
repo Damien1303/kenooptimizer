@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { AdSlot } from '@/src/components/AdSlot';
 import { InteractiveLineChart, SimpleBarChart } from '@/src/components/Charts';
+import { Heatmap56Board } from '@/src/components/Heatmap56Board';
 import { KenoBall } from '@/src/components/KenoBall';
 import { useKeno } from '@/src/context/KenoContext';
 import {
@@ -505,6 +506,9 @@ export const StatistiquesPage: React.FC = () => {
                   />
                 </div>
               </section>
+
+              {/* Interactive 56-number Heatmap */}
+              <Heatmap56Board numberStats={stats.numberStats} />
 
               {/* Frequency of 56 numbers */}
               <section className="glass-surface rounded-[22px] p-5 sm:p-6 space-y-4">

@@ -5,11 +5,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { handleGuideAssistantRequest } from './server/guideAssistant.ts';
 import {
-  OG_IMAGE_URL,
-  PAGE_SEO_CONFIG,
   SITE_ORIGIN,
   VALID_PAGE_SLUGS,
-  buildSchemaGraphJsonLd,
+  buildSitemapXml,
+  injectRouteSeoIntoHtml,
 } from './src/lib/seoConfig.ts';
 import type { PageSlug } from './src/types/keno.ts';
 
@@ -18,89 +17,11 @@ const __dirname = path.dirname(__filename);
 const isProduction = process.env.NODE_ENV === 'production';
 const PORT = Number(process.env.PORT) || 3000;
 
-function escapeAttr(val: string): string {
-  return val
-    .replace(/&/g, '&amp;')
-    .replace(/"/g, '&quot;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
-}
-
-function escapeHtmlText(val: string): string {
-  return val.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
-
-function injectRouteSeoIntoHtml(html: string, slug: PageSlug, isNotFound: boolean): string {
-  const meta = PAGE_SEO_CONFIG[slug];
-  const jsonLd = buildSchemaGraphJsonLd(slug);
-  const robotsValue = isNotFound ? 'noindex, follow' : 'index, follow';
-
-  let out = html;
-  out = out.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtmlText(meta.title)}</title>`);
-  out = out.replace(
-    /<meta\s+name="description"[\s\S]*?\/?>/i,
-    `<meta name="description" content="${escapeAttr(meta.description)}" />`,
-  );
-  out = out.replace(
-    /<meta\s+name="robots"[\s\S]*?\/?>/i,
-    `<meta name="robots" content="${robotsValue}" />`,
-  );
-  out = out.replace(
-    /<link\s+rel="canonical"[\s\S]*?\/?>/i,
-    `<link rel="canonical" href="${escapeAttr(meta.canonical)}" />`,
-  );
-  out = out.replace(
-    /<meta\s+property="og:url"[\s\S]*?\/?>/i,
-    `<meta property="og:url" content="${escapeAttr(meta.canonical)}" />`,
-  );
-  out = out.replace(
-    /<meta\s+property="og:title"[\s\S]*?\/?>/i,
-    `<meta property="og:title" content="${escapeAttr(meta.title)}" />`,
-  );
-  out = out.replace(
-    /<meta\s+property="og:description"[\s\S]*?\/?>/i,
-    `<meta property="og:description" content="${escapeAttr(meta.description)}" />`,
-  );
-  out = out.replace(
-    /<meta\s+property="og:image"[\s\S]*?\/?>/i,
-    `<meta property="og:image" content="${escapeAttr(OG_IMAGE_URL)}" />`,
-  );
-  out = out.replace(
-    /<meta\s+name="twitter:title"[\s\S]*?\/?>/i,
-    `<meta name="twitter:title" content="${escapeAttr(meta.title)}" />`,
-  );
-  out = out.replace(
-    /<meta\s+name="twitter:description"[\s\S]*?\/?>/i,
-    `<meta name="twitter:description" content="${escapeAttr(meta.description)}" />`,
-  );
-  out = out.replace(
-    /<meta\s+name="twitter:image"[\s\S]*?\/?>/i,
-    `<meta name="twitter:image" content="${escapeAttr(OG_IMAGE_URL)}" />`,
-  );
-  out = out.replace(
-    /<script\s+type="application\/ld\+json"\s+id="keno-seo-jsonld">[\s\S]*?<\/script>/i,
-    `<script type="application/ld+json" id="keno-seo-jsonld">${jsonLd}</script>`,
-  );
-
-  return out;
-}
-
-function buildSitemapXml(): string {
-  const today = new Date().toISOString().slice(0, 10);
-  const urls = Object.values(PAGE_SEO_CONFIG)
-    .map(
-      (meta) =>
-        `  <url>\n    <loc>${meta.canonical}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${meta.sitemapPriority}</priority>\n  </url>`,
-    )
-    .join('\n');
-
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
-}
-
 function buildRobotsTxt(): string {
   return [
     'User-agent: *',
     'Allow: /',
+    'Disallow: /api/',
     '',
     `Sitemap: ${SITE_ORIGIN}/sitemap.xml`,
     '',

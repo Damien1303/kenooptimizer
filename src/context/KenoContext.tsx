@@ -7,15 +7,17 @@ import {
   buildSchemaGraphJsonLd,
   normalizePageSlug,
 } from '@/src/lib/seoConfig';
-import type { FilterConfig, KenoDraw, PageSlug, PeriodStats } from '@/src/types/keno';
+import type { FilterConfig, KenoDraw, PageSlug, PeriodStats, SavedGrid } from '@/src/types/keno';
 
 const STORAGE_KEYS = {
   FILTERS: 'keno_optimizer_filters_v1',
   DRAWS: 'keno_optimizer_draws_v1',
   ANALYZER_GRID: 'keno_optimizer_analyzer_grid_v1',
   REDUCER_POOL: 'keno_optimizer_reducer_pool_v1',
+  SAVED_GRIDS: 'keno_optimizer_saved_grids_v1',
   THEME: 'keno_optimizer_theme_v1',
   COOKIES: 'keno_optimizer_cookie_consent_v1',
+  SOUND: 'keno_optimizer_sound_v1',
 };
 
 export type ThemeMode = 'dark' | 'light';
@@ -56,6 +58,16 @@ interface KenoContextValue {
   sendGridToAnalyzer: (grid: number[]) => void;
   reducerPool: number[];
   setReducerPool: React.Dispatch<React.SetStateAction<number[]>>;
+  savedGrids: SavedGrid[];
+  saveGrid: (numbers: number[], source: SavedGrid['source'], label?: string) => boolean;
+  saveManyGrids: (grids: number[][], source: SavedGrid['source']) => number;
+  removeSavedGrid: (id: string) => void;
+  clearSavedGrids: () => void;
+  isGridSaved: (numbers: number[]) => boolean;
+  vaultOpen: boolean;
+  setVaultOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  soundEnabled: boolean;
+  setSoundEnabled: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 const KenoContext = createContext<KenoContextValue | null>(null);
@@ -114,6 +126,21 @@ export const KenoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35, 38, 41, 45, 49, 52, 55,
     ]),
   );
+
+  const [savedGrids, setSavedGrids] = useState<SavedGrid[]>(() =>
+    loadStorage<SavedGrid[]>(STORAGE_KEYS.SAVED_GRIDS, []),
+  );
+
+  const [vaultOpen, setVaultOpen] = useState<boolean>(false);
+
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(() => {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEYS.SOUND);
+      return stored === null ? true : stored === 'true';
+    } catch {
+      return true;
+    }
+  });
 
   // Sync theme class on <html>
   useEffect(() => {
@@ -207,6 +234,27 @@ export const KenoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, [reducerPool]);
 
+  const savedGridsMountedRef = useRef(false);
+  useEffect(() => {
+    if (!savedGridsMountedRef.current) {
+      savedGridsMountedRef.current = true;
+      return;
+    }
+    try {
+      localStorage.setItem(STORAGE_KEYS.SAVED_GRIDS, JSON.stringify(savedGrids));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [savedGrids]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.SOUND, String(soundEnabled));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [soundEnabled]);
+
   // Synchronize document title, meta description, unique absolute canonical, OG/Twitter, and JSON-LD
   useEffect(() => {
     const meta = PAGE_SEO_CONFIG[currentPage];
@@ -217,6 +265,7 @@ export const KenoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setMetaContent('meta[property="og:description"]', meta.description);
     setMetaContent('meta[property="og:url"]', meta.canonical);
     setMetaContent('meta[property="og:image"]', OG_IMAGE_URL);
+    setMetaContent('meta[name="twitter:url"]', meta.canonical);
     setMetaContent('meta[name="twitter:title"]', meta.title);
     setMetaContent('meta[name="twitter:description"]', meta.description);
     setMetaContent('meta[name="twitter:image"]', OG_IMAGE_URL);
@@ -228,6 +277,11 @@ export const KenoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       document.head.appendChild(canonicalEl);
     }
     canonicalEl.setAttribute('href', meta.canonical);
+
+    const hreflangEl = document.querySelector('link[rel="alternate"][hreflang="fr"]');
+    if (hreflangEl) {
+      hreflangEl.setAttribute('href', meta.canonical);
+    }
 
     const jsonLdEl = document.getElementById('keno-seo-jsonld');
     if (jsonLdEl) {
@@ -268,6 +322,71 @@ export const KenoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     [navigate],
   );
 
+  const isGridSaved = useCallback(
+    (numbers: number[]) => {
+      const key = [...numbers].sort((a, b) => a - b).join('-');
+      return savedGrids.some((g) => g.numbers.join('-') === key);
+    },
+    [savedGrids],
+  );
+
+  const saveGrid = useCallback(
+    (numbers: number[], source: SavedGrid['source'], label?: string): boolean => {
+      const sorted = [...new Set(numbers)].filter((n) => n >= 1 && n <= 56).sort((a, b) => a - b);
+      if (sorted.length < 4 || sorted.length > 10) return false;
+      const key = sorted.join('-');
+      let added = false;
+      setSavedGrids((prev) => {
+        if (prev.some((g) => g.numbers.join('-') === key)) return prev;
+        added = true;
+        const entry: SavedGrid = {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          numbers: sorted,
+          label: label || `Grille ${sorted.length} numéros`,
+          source,
+          createdAt: new Date().toISOString(),
+        };
+        return [entry, ...prev].slice(0, 30);
+      });
+      return added;
+    },
+    [],
+  );
+
+  const saveManyGrids = useCallback((grids: number[][], source: SavedGrid['source']): number => {
+    let addedCount = 0;
+    setSavedGrids((prev) => {
+      const existingKeys = new Set(prev.map((g) => g.numbers.join('-')));
+      const nextEntries: SavedGrid[] = [];
+      for (const raw of grids) {
+        if (prev.length + nextEntries.length >= 30) break;
+        const sorted = [...new Set(raw)].filter((n) => n >= 1 && n <= 56).sort((a, b) => a - b);
+        if (sorted.length < 4 || sorted.length > 10) continue;
+        const key = sorted.join('-');
+        if (existingKeys.has(key)) continue;
+        existingKeys.add(key);
+        addedCount++;
+        nextEntries.push({
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}-${addedCount}`,
+          numbers: sorted,
+          label: `Grille ${sorted.length} numéros`,
+          source,
+          createdAt: new Date().toISOString(),
+        });
+      }
+      return [...nextEntries, ...prev].slice(0, 30);
+    });
+    return addedCount;
+  }, []);
+
+  const removeSavedGrid = useCallback((id: string) => {
+    setSavedGrids((prev) => prev.filter((g) => g.id !== id));
+  }, []);
+
+  const clearSavedGrids = useCallback(() => {
+    setSavedGrids([]);
+  }, []);
+
   return (
     <KenoContext.Provider
       value={{
@@ -290,6 +409,16 @@ export const KenoProvider: React.FC<{ children: React.ReactNode }> = ({ children
         sendGridToAnalyzer,
         reducerPool,
         setReducerPool,
+        savedGrids,
+        saveGrid,
+        saveManyGrids,
+        removeSavedGrid,
+        clearSavedGrids,
+        isGridSaved,
+        vaultOpen,
+        setVaultOpen,
+        soundEnabled,
+        setSoundEnabled,
       }}
     >
       {children}

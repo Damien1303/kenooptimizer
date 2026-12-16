@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { Bookmark, Menu, Moon, Sun, X } from 'lucide-react';
 import { prefetchRoute } from '@/src/App';
 import { CookieBanner } from '@/src/components/CookieBanner';
 import { KenoGuideBot } from '@/src/components/KenoGuideBot';
 import { Logo } from '@/src/components/Logo';
+import { SavedGridsDrawer } from '@/src/components/SavedGridsDrawer';
 import { useKeno } from '@/src/context/KenoContext';
 import { PAGE_SEO_CONFIG } from '@/src/lib/seoConfig';
 import type { PageSlug } from '@/src/types/keno';
@@ -48,7 +49,15 @@ const MOBILE_ALL_PAGES: { group: string; links: { label: string; to: PageSlug }[
 ];
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { currentPage, navigate, theme, toggleTheme, openCookieBanner } = useKeno();
+  const {
+    currentPage,
+    navigate,
+    theme,
+    toggleTheme,
+    openCookieBanner,
+    savedGrids,
+    setVaultOpen,
+  } = useKeno();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleNav = (to: PageSlug) => {
@@ -64,24 +73,35 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           <p className="font-medium text-slate-700 dark:text-[#9AA8B8]">
             Site réservé aux personnes majeures (18+)
           </p>
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={theme === 'dark' ? 'Passer en mode jour' : 'Passer en mode nuit'}
-            className="glass-btn-secondary inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap shrink-0"
-          >
-            {theme === 'dark' ? (
-              <>
-                <Sun className="w-3.5 h-3.5 text-[#D8BD83]" aria-hidden="true" />
-                <span>Mode Jour</span>
-              </>
-            ) : (
-              <>
-                <Moon className="w-3.5 h-3.5 text-slate-700" aria-hidden="true" />
-                <span>Mode Nuit</span>
-              </>
-            )}
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setVaultOpen(true)}
+              aria-label={`Ouvrir mon carnet de grilles (${savedGrids.length})`}
+              className="glass-btn-secondary inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0"
+            >
+              <Bookmark className="w-3.5 h-3.5 text-teal-700 dark:text-[#36D6D0]" aria-hidden="true" />
+              <span>Carnet ({savedGrids.length})</span>
+            </button>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Passer en mode jour' : 'Passer en mode nuit'}
+              className="glass-btn-secondary inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap shrink-0"
+            >
+              {theme === 'dark' ? (
+                <>
+                  <Sun className="w-3.5 h-3.5 text-[#D8BD83]" aria-hidden="true" />
+                  <span>Mode Jour</span>
+                </>
+              ) : (
+                <>
+                  <Moon className="w-3.5 h-3.5 text-slate-700" aria-hidden="true" />
+                  <span>Mode Nuit</span>
+                </>
+              )}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -374,6 +394,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         </div>
       </footer>
 
+      <SavedGridsDrawer />
       <KenoGuideBot />
       <CookieBanner />
     </div>

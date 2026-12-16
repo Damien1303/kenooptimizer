@@ -1,9 +1,12 @@
 import React, { useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  Bookmark,
+  BookmarkCheck,
   Check,
   Copy,
   Download,
+  Image as ImageIcon,
   RefreshCw,
   RotateCcw,
   SearchCheck,
@@ -15,6 +18,7 @@ import { useKeno } from '@/src/context/KenoContext';
 import { describeActiveFilters } from '@/src/lib/kenoFilters';
 import { generateKenoGrids } from '@/src/lib/kenoGenerator';
 import { analyzeGrid, exportGridsToCsv } from '@/src/lib/kenoMath';
+import { downloadTicketImage } from '@/src/lib/ticketImage';
 
 const GRID_COUNTS = [1, 5, 10, 20, 50, 100];
 
@@ -25,6 +29,10 @@ export const GenerateurPage: React.FC = () => {
     allTimeStats,
     sendGridToAnalyzer,
     navigate,
+    saveGrid,
+    saveManyGrids,
+    isGridSaved,
+    setVaultOpen,
   } = useKeno();
 
   const [gridSize, setGridSize] = useState<number>(7);
@@ -283,6 +291,35 @@ export const GenerateurPage: React.FC = () => {
 
           <button
             type="button"
+            onClick={() =>
+              downloadTicketImage(
+                generatedGrids,
+                `Générateur · ${generatedGrids.length} grille(s)`,
+                'tickets-generateur-keno.png',
+              )
+            }
+            disabled={generatedGrids.length === 0}
+            className="glass-btn-secondary inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <ImageIcon className="w-4 h-4 text-amber-700 dark:text-[#D8BD83]" />
+            <span>Ticket PNG</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              saveManyGrids(generatedGrids.slice(0, 10), 'generateur');
+              setVaultOpen(true);
+            }}
+            disabled={generatedGrids.length === 0}
+            className="glass-btn-secondary inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <Bookmark className="w-4 h-4 text-teal-700 dark:text-[#36D6D0]" />
+            <span>Sauver au Carnet</span>
+          </button>
+
+          <button
+            type="button"
             onClick={handleReset}
             className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-[#9AA8B8] dark:hover:text-[#F4F7FA] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
@@ -395,6 +432,25 @@ export const GenerateurPage: React.FC = () => {
                     <span className="font-mono tabular-nums hidden sm:inline">
                       Dizaines ({decadesText})
                     </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (isGridSaved(grid)) setVaultOpen(true);
+                        else saveGrid(grid, 'generateur', `Générateur #${idx + 1}`);
+                      }}
+                      className={`inline-flex items-center gap-1 font-medium cursor-pointer ml-1 ${
+                        isGridSaved(grid)
+                          ? 'text-amber-700 dark:text-[#D8BD83]'
+                          : 'text-slate-600 hover:text-teal-700 dark:text-[#9AA8B8] dark:hover:text-[#36D6D0]'
+                      }`}
+                    >
+                      {isGridSaved(grid) ? (
+                        <BookmarkCheck className="w-3.5 h-3.5" />
+                      ) : (
+                        <Bookmark className="w-3.5 h-3.5" />
+                      )}
+                      <span>{isGridSaved(grid) ? 'Sauvée' : 'Sauver'}</span>
+                    </button>
                     <button
                       type="button"
                       onClick={() => sendGridToAnalyzer(grid)}

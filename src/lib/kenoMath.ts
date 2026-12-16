@@ -174,6 +174,38 @@ export function analyzeGrid(rawNumbers: number[]): GridAnalysis {
   };
 }
 
+export interface GridBalanceScore {
+  score: number;
+  label: 'Très équilibrée' | 'Équilibrée' | 'Contrastée' | 'Concentrée';
+}
+
+export function computeGridBalanceScore(numbers: number[]): GridBalanceScore {
+  const analysis = analyzeGrid(numbers);
+  const k = analysis.count;
+  if (k === 0) return { score: 0, label: 'Concentrée' };
+
+  const half = k / 2;
+  const parityScore = Math.max(0, 25 - Math.abs(analysis.evenCount - half) * (25 / Math.max(1, half)));
+  const lowHighScore = Math.max(0, 25 - Math.abs(analysis.lowCount - half) * (25 / Math.max(1, half)));
+
+  const activeDecades = analysis.decades.filter((d) => d.count > 0).length;
+  const idealDecades = Math.min(6, Math.max(3, Math.ceil(k * 0.7)));
+  const decadeScore = Math.min(25, (activeDecades / idealDecades) * 25);
+
+  const consecPenalty = analysis.consecutivePairs * 5;
+  const spanRatio = Math.min(1, analysis.span / 40);
+  const structureScore = Math.max(0, 15 - consecPenalty) + spanRatio * 10;
+
+  const score = Math.round(Math.min(100, Math.max(0, parityScore + lowHighScore + decadeScore + structureScore)));
+
+  let label: GridBalanceScore['label'] = 'Concentrée';
+  if (score >= 85) label = 'Très équilibrée';
+  else if (score >= 65) label = 'Équilibrée';
+  else if (score >= 45) label = 'Contrastée';
+
+  return { score, label };
+}
+
 export function downloadCsvFile(filename: string, headers: string[], rows: (string | number)[][]): void {
   const escapeCell = (val: string | number) => {
     const str = String(val);

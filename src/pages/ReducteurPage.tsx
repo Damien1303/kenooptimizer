@@ -1,8 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  Bookmark,
+  BookmarkCheck,
   Download,
   FileText,
+  Image as ImageIcon,
   Layers,
   RefreshCw,
   SearchCheck,
@@ -20,6 +23,7 @@ import {
   formatBigIntFr,
 } from '@/src/lib/kenoMath';
 import { runKenoReducer } from '@/src/lib/kenoReducer';
+import { downloadTicketImage } from '@/src/lib/ticketImage';
 import type { ReducerRunResult } from '@/src/types/keno';
 
 const PRESET_COUNTS = [10, 20, 50, 100];
@@ -32,6 +36,10 @@ export const ReducteurPage: React.FC = () => {
     allTimeStats,
     sendGridToAnalyzer,
     navigate,
+    saveGrid,
+    saveManyGrids,
+    isGridSaved,
+    setVaultOpen,
   } = useKeno();
 
   const [gridSize, setGridSize] = useState<number>(8);
@@ -446,6 +454,31 @@ export const ReducteurPage: React.FC = () => {
                   <FileText className="w-3.5 h-3.5" />
                   <span>Exporter PDF</span>
                 </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    downloadTicketImage(
+                      activeRun.grids,
+                      `Réducteur · ${activeRun.totalPoolNumbers}→${activeRun.grids.length} grilles`,
+                      'ticket-reducteur-keno.png',
+                    )
+                  }
+                  className="glass-btn-secondary inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium cursor-pointer"
+                >
+                  <ImageIcon className="w-3.5 h-3.5 text-amber-700 dark:text-[#D8BD83]" />
+                  <span>Ticket PNG</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    saveManyGrids(activeRun.grids.slice(0, 12), 'reducteur');
+                    setVaultOpen(true);
+                  }}
+                  className="glass-btn-secondary inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium cursor-pointer"
+                >
+                  <Bookmark className="w-3.5 h-3.5 text-teal-700 dark:text-[#36D6D0]" />
+                  <span>Sauver au Carnet</span>
+                </button>
               </div>
             </div>
 
@@ -465,14 +498,35 @@ export const ReducteurPage: React.FC = () => {
                       ))}
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => sendGridToAnalyzer(grid)}
-                    className="self-start sm:self-center inline-flex items-center gap-1 text-xs text-teal-700 hover:text-teal-600 dark:text-[#36D6D0] dark:hover:text-[#6EE7E2] font-medium cursor-pointer shrink-0"
-                  >
-                    <SearchCheck className="w-3.5 h-3.5" />
-                    <span>Analyser</span>
-                  </button>
+                  <div className="flex items-center gap-3 self-start sm:self-center shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (isGridSaved(grid)) setVaultOpen(true);
+                        else saveGrid(grid, 'reducteur', `Réducteur #${idx + 1}`);
+                      }}
+                      className={`inline-flex items-center gap-1 text-xs font-medium cursor-pointer ${
+                        isGridSaved(grid)
+                          ? 'text-amber-700 dark:text-[#D8BD83]'
+                          : 'text-slate-600 hover:text-teal-700 dark:text-[#9AA8B8] dark:hover:text-[#36D6D0]'
+                      }`}
+                    >
+                      {isGridSaved(grid) ? (
+                        <BookmarkCheck className="w-3.5 h-3.5" />
+                      ) : (
+                        <Bookmark className="w-3.5 h-3.5" />
+                      )}
+                      <span>{isGridSaved(grid) ? 'Sauvée' : 'Sauver'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => sendGridToAnalyzer(grid)}
+                      className="inline-flex items-center gap-1 text-xs text-teal-700 hover:text-teal-600 dark:text-[#36D6D0] dark:hover:text-[#6EE7E2] font-medium cursor-pointer"
+                    >
+                      <SearchCheck className="w-3.5 h-3.5" />
+                      <span>Analyser</span>
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>

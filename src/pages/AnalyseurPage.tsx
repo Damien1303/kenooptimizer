@@ -1,13 +1,28 @@
 import React, { useMemo } from 'react';
+import { Bookmark, BookmarkCheck, Image as ImageIcon } from 'lucide-react';
 import { AdSlot } from '@/src/components/AdSlot';
 import { AnalyzerBacktestSection } from '@/src/components/AnalyzerBacktestSection';
 import { SimpleBarChart } from '@/src/components/Charts';
 import { KenoBall, NumberBoard } from '@/src/components/KenoBall';
 import { useKeno } from '@/src/context/KenoContext';
-import { analyzeGrid, formatNumberFr, getMatchProbabilities } from '@/src/lib/kenoMath';
+import {
+  analyzeGrid,
+  computeGridBalanceScore,
+  formatNumberFr,
+  getMatchProbabilities,
+} from '@/src/lib/kenoMath';
+import { downloadTicketImage } from '@/src/lib/ticketImage';
 
 export const AnalyseurPage: React.FC = () => {
-  const { analyzerGrid, setAnalyzerGrid, allTimeStats, navigate } = useKeno();
+  const {
+    analyzerGrid,
+    setAnalyzerGrid,
+    allTimeStats,
+    navigate,
+    saveGrid,
+    isGridSaved,
+    setVaultOpen,
+  } = useKeno();
 
   const toggleNumber = (num: number) => {
     setAnalyzerGrid((prev) => {
@@ -19,6 +34,8 @@ export const AnalyseurPage: React.FC = () => {
 
   const isValidGrid = analyzerGrid.length >= 4 && analyzerGrid.length <= 10;
   const analysis = useMemo(() => analyzeGrid(analyzerGrid), [analyzerGrid]);
+  const balance = useMemo(() => computeGridBalanceScore(analyzerGrid), [analyzerGrid]);
+  const alreadySaved = isGridSaved(analyzerGrid);
   const probabilities = useMemo(
     () => (isValidGrid ? getMatchProbabilities(analyzerGrid.length) : []),
     [analyzerGrid.length, isValidGrid],
@@ -62,13 +79,53 @@ export const AnalyseurPage: React.FC = () => {
             )}
           </div>
           {analyzerGrid.length > 0 && (
-            <button
-              type="button"
-              onClick={() => setAnalyzerGrid([])}
-              className="self-start sm:self-center text-xs text-slate-600 hover:text-slate-900 dark:text-[#9AA8B8] dark:hover:text-[#F4F7FA] underline underline-offset-4 cursor-pointer"
-            >
-              Effacer la grille
-            </button>
+            <div className="flex flex-wrap items-center gap-3 self-start sm:self-center">
+              {isValidGrid && (
+                <>
+                  <span className="text-xs font-mono text-teal-700 dark:text-[#36D6D0] tabular-nums">
+                    Équilibre : {balance.score}/100 ({balance.label})
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (alreadySaved) setVaultOpen(true);
+                      else saveGrid(analyzerGrid, 'analyseur', `Analyse ${analyzerGrid.length} n°`);
+                    }}
+                    className={`glass-btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer ${
+                      alreadySaved ? 'text-amber-700 dark:text-[#D8BD83]' : ''
+                    }`}
+                  >
+                    {alreadySaved ? (
+                      <BookmarkCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                    ) : (
+                      <Bookmark className="w-3.5 h-3.5" aria-hidden="true" />
+                    )}
+                    <span>{alreadySaved ? 'Dans le carnet' : 'Sauvegarder'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      downloadTicketImage(
+                        [analyzerGrid],
+                        `Analyseur · ${analyzerGrid.length} numéros`,
+                        'ticket-analyseur-keno.png',
+                      )
+                    }
+                    className="glass-btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer"
+                  >
+                    <ImageIcon className="w-3.5 h-3.5 text-amber-700 dark:text-[#D8BD83]" aria-hidden="true" />
+                    <span>Ticket PNG</span>
+                  </button>
+                </>
+              )}
+              <button
+                type="button"
+                onClick={() => setAnalyzerGrid([])}
+                className="text-xs text-slate-600 hover:text-slate-900 dark:text-[#9AA8B8] dark:hover:text-[#F4F7FA] underline underline-offset-4 cursor-pointer"
+              >
+                Effacer la grille
+              </button>
+            </div>
           )}
         </div>
 

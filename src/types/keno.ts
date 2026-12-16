@@ -189,3 +189,12 @@ export interface ReducerRunResult {
   hasMathematicalGuarantee: boolean;
   limitations: string[];
 }
+
+export interface SavedGrid {
+  id: string;
+  numbers: number[];
+  label: string;
+  source: 'hero' | 'generateur' | 'analyseur' | 'reducteur';
+  createdAt: string;
+}
+
