@@ -5,12 +5,13 @@ import {
   CheckCircle2,
   Grid3X3,
   Layers,
-  Scale,
   SearchCheck,
   SlidersHorizontal,
 } from 'lucide-react';
+import { prefetchRoute } from '@/src/App';
 import { AdSlot } from '@/src/components/AdSlot';
-import { KenoBall } from '@/src/components/KenoBall';
+import { HeroInteractiveStudio } from '@/src/components/HeroInteractiveStudio';
+import { HomeReducerShowcase } from '@/src/components/HomeReducerShowcase';
 import { useKeno } from '@/src/context/KenoContext';
 import { TOTAL_KENO_DRAWS, formatBigIntFr } from '@/src/lib/kenoMath';
 import { HOME_FAQS } from '@/src/lib/seoConfig';
@@ -64,16 +65,6 @@ const KENO_SPECS = [
   { value: '1 tirage quotidien', detail: 'Tous les jours à 20 h · Mises de 1 € à 10 €' },
 ];
 
-const PREVIEW_BALLS: { n: number; variant: 'teal' | 'gold' }[] = [
-  { n: 4, variant: 'teal' },
-  { n: 11, variant: 'teal' },
-  { n: 18, variant: 'gold' },
-  { n: 27, variant: 'teal' },
-  { n: 34, variant: 'gold' },
-  { n: 43, variant: 'teal' },
-  { n: 52, variant: 'teal' },
-];
-
 export const HomePage: React.FC = () => {
   const { navigate } = useKeno();
 
@@ -81,7 +72,7 @@ export const HomePage: React.FC = () => {
     <div className="space-y-20">
       {/* Hero Section */}
       <section className="relative pt-4 sm:pt-8 pb-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
             <p className="text-xs sm:text-sm font-medium text-teal-700 dark:text-[#36D6D0]">
               Outil indépendant d&apos;analyse combinatoire · Nouveau Keno 56 numéros
@@ -91,11 +82,13 @@ export const HomePage: React.FC = () => {
             </h1>
             <p className="text-base sm:text-lg text-slate-700 dark:text-[#9AA8B8] leading-relaxed max-w-2xl">
               Générez, filtrez et optimisez vos combinaisons grâce à des outils mathématiques
-              avancés.
+              avancés. Testez directement le studio express à côté avant d&apos;exporter vos grilles.
             </p>
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <button
                 type="button"
+                onMouseEnter={() => prefetchRoute('/generateur')}
+                onFocus={() => prefetchRoute('/generateur')}
                 onClick={() => navigate('/generateur')}
                 className="glass-btn-primary inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold cursor-pointer whitespace-nowrap shrink-0"
               >
@@ -104,70 +97,32 @@ export const HomePage: React.FC = () => {
               </button>
               <button
                 type="button"
+                onMouseEnter={() => prefetchRoute('/reducteur')}
+                onFocus={() => prefetchRoute('/reducteur')}
                 onClick={() => navigate('/reducteur')}
                 className="glass-btn-secondary inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold cursor-pointer whitespace-nowrap shrink-0"
               >
                 <span>Découvrir le réducteur</span>
               </button>
             </div>
+            <p className="text-xs text-slate-600 dark:text-[#9AA8B8] pt-1">
+              Univers mathématique :{' '}
+              <span className="font-mono tabular-nums font-medium text-slate-900 dark:text-[#F4F7FA]">
+                {formatBigIntFr(TOTAL_KENO_DRAWS)}
+              </span>{' '}
+              tirages possibles C(56, 16) · Aucune prédiction
+            </p>
           </div>
 
-          {/* Right visual crystalline preview panel */}
-          <div className="lg:col-span-5 glass-panel rounded-[24px] p-6 sm:p-7 flex flex-col justify-between space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-white/[0.09] pb-4">
-              <div>
-                <h2 className="text-base font-display font-semibold text-slate-900 dark:text-[#F4F7FA]">
-                  Paramètres du nouveau Keno
-                </h2>
-                <p className="text-xs text-slate-600 dark:text-[#9AA8B8] mt-0.5">
-                  Règles mathématiques exactes intégrées aux calculs
-                </p>
-              </div>
-              <Scale className="w-5 h-5 text-amber-600 dark:text-[#D8BD83]" aria-hidden="true" />
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2" aria-hidden="true">
-              {PREVIEW_BALLS.map((b) => (
-                <KenoBall key={b.n} number={b.n} size="sm" variant={b.variant} />
-              ))}
-            </div>
-
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-5 text-sm">
-              <div>
-                <dt className="text-slate-600 dark:text-[#9AA8B8] text-xs">Univers de tirage</dt>
-                <dd className="text-slate-900 dark:text-[#F4F7FA] font-mono font-semibold text-lg tabular-nums mt-0.5">
-                  1 à 56
-                </dd>
-              </div>
-              <div>
-                <dt className="text-slate-600 dark:text-[#9AA8B8] text-xs">Numéros gagnants</dt>
-                <dd className="text-teal-700 dark:text-[#36D6D0] font-mono font-semibold text-lg tabular-nums mt-0.5">
-                  16 tirés
-                </dd>
-              </div>
-              <div>
-                <dt className="text-slate-600 dark:text-[#9AA8B8] text-xs">Grille jouable</dt>
-                <dd className="text-slate-900 dark:text-[#F4F7FA] font-mono font-semibold text-lg tabular-nums mt-0.5">
-                  4 à 10 n°
-                </dd>
-              </div>
-              <div>
-                <dt className="text-slate-600 dark:text-[#9AA8B8] text-xs">Option Multiplicateur</dt>
-                <dd className="text-amber-700 dark:text-[#D8BD83] font-mono font-semibold text-lg tabular-nums mt-0.5">
-                  x2 · x3 · x5
-                </dd>
-              </div>
-            </dl>
-
-            <div className="border-t border-slate-200/80 dark:border-white/[0.09] pt-4 flex items-center justify-between gap-3 text-xs text-slate-600 dark:text-[#9AA8B8]">
-              <span>Tirages possibles C(56, 16)</span>
-              <span className="font-mono tabular-nums text-slate-900 dark:text-[#F4F7FA]">
-                {formatBigIntFr(TOTAL_KENO_DRAWS)}
-              </span>
-            </div>
+          {/* Interactive Hero Studio & Live 20h Draw Simulator */}
+          <div className="lg:col-span-5">
+            <HeroInteractiveStudio />
           </div>
         </div>
       </section>
+
+      {/* Interactive Integral vs Reducer Budget Comparator */}
+      <HomeReducerShowcase />
 
       {/* 4 Main Tools */}
       <section className="space-y-8">
@@ -183,6 +138,8 @@ export const HomePage: React.FC = () => {
           </div>
           <button
             type="button"
+            onMouseEnter={() => prefetchRoute('/analyseur')}
+            onFocus={() => prefetchRoute('/analyseur')}
             onClick={() => navigate('/analyseur')}
             className="self-start sm:self-auto inline-flex items-center gap-2 text-sm font-medium text-teal-700 hover:text-teal-600 dark:text-[#36D6D0] dark:hover:text-[#6EE7E2] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
@@ -197,6 +154,7 @@ export const HomePage: React.FC = () => {
             return (
               <div
                 key={tool.to}
+                onMouseEnter={() => prefetchRoute(tool.to)}
                 className="glass-surface glass-surface-interactive rounded-[22px] p-6 sm:p-7 flex flex-col justify-between gap-6"
               >
                 <div className="space-y-3">
@@ -216,6 +174,7 @@ export const HomePage: React.FC = () => {
                 <div>
                   <button
                     type="button"
+                    onFocus={() => prefetchRoute(tool.to)}
                     onClick={() => navigate(tool.to)}
                     className="inline-flex items-center gap-2 text-sm font-semibold text-amber-700 hover:text-amber-600 dark:text-[#D8BD83] dark:hover:text-[#E9D3A3] transition-colors cursor-pointer"
                   >

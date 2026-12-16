@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { AdSlot } from '@/src/components/AdSlot';
+import { AnalyzerBacktestSection } from '@/src/components/AnalyzerBacktestSection';
 import { SimpleBarChart } from '@/src/components/Charts';
 import { KenoBall, NumberBoard } from '@/src/components/KenoBall';
 import { useKeno } from '@/src/context/KenoContext';
@@ -297,6 +298,8 @@ export const AnalyseurPage: React.FC = () => {
               </div>
             )}
           </section>
+
+          <AnalyzerBacktestSection grid={analyzerGrid} />
         </div>
       )}
 
