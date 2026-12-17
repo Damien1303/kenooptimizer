@@ -1,8 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Bookmark,
+  Check,
+  CheckSquare,
   Download,
   Image as ImageIcon,
+  Pencil,
   Play,
   SearchCheck,
   Trash2,
@@ -18,6 +21,8 @@ import {
   analyzeGrid,
   computeGridBalanceScore,
   exportGridsToCsv,
+  formatNumberFr,
+  getMatchProbabilities,
 } from '@/src/lib/kenoMath';
 import { downloadTicketImage } from '@/src/lib/ticketImage';
 
@@ -28,7 +33,7 @@ const SOURCE_LABELS: Record<string, string> = {
   reducteur: 'Réducteur',
 };
 
-function drawRandom16(): { drawn: number[]; multiplier: number } {
+function drawRandom16(): { drawn: number[]; multiplier: number; title: string } {
   const pool = Array.from({ length: KENO_MAX_NUMBER }, (_, i) => i + 1);
   for (let i = 0; i < KENO_DRAW_SIZE; i++) {
     const j = i + Math.floor(Math.random() * (pool.length - i));
@@ -39,7 +44,27 @@ function drawRandom16(): { drawn: number[]; multiplier: number } {
   return {
     drawn: pool.slice(0, KENO_DRAW_SIZE).sort((a, b) => a - b),
     multiplier: KENO_MULTIPLIERS[Math.floor(Math.random() * KENO_MULTIPLIERS.length)],
+    title: 'Tirage simulé 20 h',
   };
+}
+
+function parse16Numbers(raw: string): number[] | null {
+  const tokens = raw
+    .trim()
+    .split(/[\s,;.\-/|]+/)
+    .filter(Boolean);
+  const nums: number[] = [];
+  const seen = new Set<number>();
+  for (const tok of tokens) {
+    const val = Number(tok);
+    if (!Number.isInteger(val) || val < 1 || val > KENO_MAX_NUMBER || seen.has(val)) {
+      return null;
+    }
+    seen.add(val);
+    nums.push(val);
+  }
+  if (nums.length !== KENO_DRAW_SIZE) return null;
+  return nums.sort((a, b) => a - b);
 }
 
 export const SavedGridsDrawer: React.FC = () => {
@@ -47,14 +72,22 @@ export const SavedGridsDrawer: React.FC = () => {
     vaultOpen,
     setVaultOpen,
     savedGrids,
+    renameSavedGrid,
     removeSavedGrid,
     clearSavedGrids,
     sendGridToAnalyzer,
     navigate,
     soundEnabled,
+    historyDraws,
+    vaultCheckDraw,
+    setVaultCheckDraw,
   } = useKeno();
 
-  const [simDraw, setSimDraw] = useState<{ drawn: number[]; multiplier: number } | null>(null);
+  const [manualCheckerOpen, setManualCheckerOpen] = useState<boolean>(false);
+  const [manualDrawInput, setManualDrawInput] = useState<string>('');
+  const [manualError, setManualError] = useState<string | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editingValue, setEditingValue] = useState<string>('');
 
   useEffect(() => {
     if (!vaultOpen) return;
@@ -65,24 +98,53 @@ export const SavedGridsDrawer: React.FC = () => {
     return () => window.removeEventListener('keydown', onKey);
   }, [vaultOpen, setVaultOpen]);
 
-  const drawnSet = useMemo(() => new Set(simDraw?.drawn ?? []), [simDraw]);
+  const drawnSet = useMemo(() => new Set(vaultCheckDraw?.drawn ?? []), [vaultCheckDraw]);
 
   const bestScore = useMemo(() => {
-    if (!simDraw || savedGrids.length === 0) return 0;
+    if (!vaultCheckDraw || savedGrids.length === 0) return 0;
     return Math.max(...savedGrids.map((g) => g.numbers.filter((n) => drawnSet.has(n)).length));
-  }, [simDraw, savedGrids, drawnSet]);
+  }, [vaultCheckDraw, savedGrids, drawnSet]);
 
   if (!vaultOpen) return null;
 
   const handleSimulateAll = () => {
     const next = drawRandom16();
-    setSimDraw(next);
+    setVaultCheckDraw(next);
+    setManualError(null);
     if (soundEnabled) {
       const nextSet = new Set(next.drawn);
       const anyGoodHit = savedGrids.some((g) => g.numbers.filter((n) => nextSet.has(n)).length >= 4);
       if (anyGoodHit) playMatchChime();
       else playFinishChord();
     }
+  };
+
+  const handleManualCheck = (e: React.FormEvent) => {
+    e.preventDefault();
+    const parsed = parse16Numbers(manualDrawInput);
+    if (!parsed) {
+      setManualError('Saisissez exactement 16 numéros distincts compris entre 1 et 56.');
+      return;
+    }
+    setManualError(null);
+    setVaultCheckDraw({
+      drawn: parsed,
+      multiplier: 1,
+      title: 'Tirage vérifié manuellement',
+    });
+    if (soundEnabled) playMatchChime();
+  };
+
+  const handleSelectCsvDraw = (drawId: string) => {
+    const found = historyDraws.find((d) => d.id === drawId);
+    if (!found) return;
+    setManualError(null);
+    setVaultCheckDraw({
+      drawn: found.numbers,
+      multiplier: found.multiplier,
+      title: `Tirage du ${found.date} (${found.drawLabel})`,
+    });
+    if (soundEnabled) playFinishChord();
   };
 
   return (
@@ -116,7 +178,7 @@ export const SavedGridsDrawer: React.FC = () => {
                 Mon Carnet de Grilles ({savedGrids.length}/30)
               </h2>
               <p className="text-xs text-slate-600 dark:text-[#9AA8B8]">
-                Sauvegarde locale · Export ticket PNG &amp; test multi-grilles
+                Sauvegarde locale · Vérificateur 16 numéros &amp; Ticket PNG
               </p>
             </div>
           </div>
@@ -141,7 +203,17 @@ export const SavedGridsDrawer: React.FC = () => {
                 className="glass-btn-primary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
-                <span>Tester sur 1 tirage 20 h</span>
+                <span>Simuler 20 h</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setManualCheckerOpen((v) => !v)}
+                aria-expanded={manualCheckerOpen}
+                className="glass-btn-secondary inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer"
+              >
+                <CheckSquare className="w-3.5 h-3.5 text-teal-700 dark:text-[#36D6D0]" aria-hidden="true" />
+                <span>Vérifier un tirage</span>
               </button>
 
               <button
@@ -155,7 +227,7 @@ export const SavedGridsDrawer: React.FC = () => {
                 className="glass-btn-secondary inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer"
               >
                 <ImageIcon className="w-3.5 h-3.5 text-amber-700 dark:text-[#D8BD83]" aria-hidden="true" />
-                <span>Ticket PNG</span>
+                <span>PNG</span>
               </button>
 
               <button
@@ -176,7 +248,7 @@ export const SavedGridsDrawer: React.FC = () => {
                 type="button"
                 onClick={() => {
                   clearSavedGrids();
-                  setSimDraw(null);
+                  setVaultCheckDraw(null);
                 }}
                 className="ml-auto inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs font-medium text-rose-700 dark:text-rose-300 hover:bg-rose-500/10 cursor-pointer"
               >
@@ -185,21 +257,84 @@ export const SavedGridsDrawer: React.FC = () => {
               </button>
             </div>
 
-            {simDraw && (
+            {manualCheckerOpen && (
+              <div className="glass-surface rounded-xl p-3 space-y-2.5">
+                {historyDraws.length > 0 && (
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+                    <label
+                      htmlFor="vault-csv-draw-select"
+                      className="text-[11px] font-medium text-slate-600 dark:text-[#9AA8B8] shrink-0"
+                    >
+                      Depuis votre CSV :
+                    </label>
+                    <select
+                      id="vault-csv-draw-select"
+                      defaultValue=""
+                      onChange={(e) => {
+                        if (e.target.value) handleSelectCsvDraw(e.target.value);
+                      }}
+                      className="flex-1 h-8 px-2.5 rounded-lg bg-white/90 dark:bg-[#101827] border border-slate-300/80 dark:border-white/15 text-xs font-mono text-slate-900 dark:text-[#F4F7FA]"
+                    >
+                      <option value="">Choisir un tirage importé…</option>
+                      {historyDraws.slice(0, 20).map((d) => (
+                        <option key={d.id} value={d.id}>
+                          {d.date} · {d.drawLabel} (Mult. x{d.multiplier})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+
+                <form onSubmit={handleManualCheck} className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="text"
+                    value={manualDrawInput}
+                    onChange={(e) => setManualDrawInput(e.target.value)}
+                    placeholder="Collez 16 numéros (ex: 2 5 9 11 14 ... 55)"
+                    aria-label="16 numéros du tirage à vérifier"
+                    className="flex-1 h-9 px-3 rounded-lg bg-white/90 dark:bg-[#101827] border border-slate-300/80 dark:border-white/15 text-xs font-mono text-slate-900 dark:text-[#F4F7FA] placeholder:text-slate-400 dark:placeholder:text-[#9AA8B8]/55"
+                  />
+                  <button
+                    type="submit"
+                    className="glass-btn-primary px-3.5 h-9 rounded-lg text-xs font-semibold cursor-pointer shrink-0"
+                  >
+                    Vérifier
+                  </button>
+                </form>
+
+                {manualError && (
+                  <p className="text-[11px] text-rose-700 dark:text-rose-300">{manualError}</p>
+                )}
+              </div>
+            )}
+
+            {vaultCheckDraw && (
               <div className="rounded-xl border border-amber-500/30 dark:border-[#D8BD83]/30 bg-amber-500/10 dark:bg-[#D8BD83]/10 p-3 space-y-2">
-                <div className="flex items-center justify-between text-xs">
+                <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="font-semibold text-slate-900 dark:text-[#F4F7FA]">
-                    Tirage simulé · Meilleure grille :{' '}
+                    {vaultCheckDraw.title ?? 'Tirage vérifié'} · Meilleure :{' '}
                     <span className="font-mono text-amber-700 dark:text-[#D8BD83]">
-                      {bestScore} numéros
+                      {bestScore} bon{bestScore > 1 ? 's' : ''}
                     </span>
                   </span>
-                  <span className="font-mono font-bold text-amber-800 dark:text-[#D8BD83]">
-                    Mult. x{simDraw.multiplier}
-                  </span>
+                  <div className="flex items-center gap-2 shrink-0">
+                    {vaultCheckDraw.multiplier > 1 && (
+                      <span className="font-mono font-bold text-amber-800 dark:text-[#D8BD83]">
+                        Mult. x{vaultCheckDraw.multiplier}
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setVaultCheckDraw(null)}
+                      aria-label="Effacer la vérification"
+                      className="text-slate-500 hover:text-slate-900 dark:text-[#9AA8B8] dark:hover:text-white cursor-pointer"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 </div>
                 <div className="flex flex-wrap gap-1">
-                  {simDraw.drawn.map((n) => (
+                  {vaultCheckDraw.drawn.map((n) => (
                     <span
                       key={n}
                       className="inline-flex items-center justify-center w-6 h-6 rounded-full font-mono text-[10px] font-semibold bg-white/80 dark:bg-[#17263A] border border-slate-300/70 dark:border-white/15 text-slate-800 dark:text-[#F4F7FA]"
@@ -223,7 +358,7 @@ export const SavedGridsDrawer: React.FC = () => {
               <p className="text-xs sm:text-sm text-slate-600 dark:text-[#9AA8B8] leading-relaxed">
                 Cliquez sur l&apos;icône signet (« Sauvegarder ») dans le Studio Flash, le
                 Générateur, le Réducteur ou l&apos;Analyseur pour conserver vos grilles préférées,
-                les tester ensemble et exporter un ticket PNG.
+                vérifier vos résultats face aux 16 numéros du soir et exporter un ticket PNG.
               </p>
               <button
                 type="button"
@@ -240,27 +375,79 @@ export const SavedGridsDrawer: React.FC = () => {
             savedGrids.map((item, idx) => {
               const info = analyzeGrid(item.numbers);
               const balance = computeGridBalanceScore(item.numbers);
-              const hits = simDraw ? item.numbers.filter((n) => drawnSet.has(n)).length : 0;
+              const hits = vaultCheckDraw
+                ? item.numbers.filter((n) => drawnSet.has(n)).length
+                : 0;
+              const matchRow =
+                vaultCheckDraw !== null
+                  ? getMatchProbabilities(item.numbers.length).find((r) => r.matches === hits)
+                  : undefined;
+              const isEditing = editingId === item.id;
 
               return (
                 <div
                   key={item.id}
-                  className="glass-surface rounded-2xl p-4 space-y-3"
+                  className={`glass-surface rounded-2xl p-4 space-y-3 ${
+                    vaultCheckDraw && hits === bestScore && hits >= 3
+                      ? 'border-amber-500/50 dark:border-[#D8BD83]/50'
+                      : ''
+                  }`}
                 >
                   <div className="flex items-center justify-between gap-2 text-xs">
-                    <div className="flex items-center gap-2 min-w-0">
+                    <div className="flex items-center gap-2 min-w-0 flex-1">
                       <span className="font-mono font-bold text-slate-500 dark:text-[#9AA8B8]">
                         #{String(idx + 1).padStart(2, '0')}
                       </span>
-                      <span className="font-semibold text-slate-900 dark:text-[#F4F7FA] truncate">
-                        {item.label}
-                      </span>
-                      <span className="text-[11px] text-slate-500 dark:text-[#9AA8B8]">
-                        · {SOURCE_LABELS[item.source] ?? item.source}
-                      </span>
+
+                      {isEditing ? (
+                        <form
+                          onSubmit={(e) => {
+                            e.preventDefault();
+                            renameSavedGrid(item.id, editingValue);
+                            setEditingId(null);
+                          }}
+                          className="flex items-center gap-1.5 flex-1 min-w-0"
+                        >
+                          <input
+                            type="text"
+                            value={editingValue}
+                            onChange={(e) => setEditingValue(e.target.value)}
+                            maxLength={40}
+                            autoFocus
+                            className="flex-1 min-w-0 h-7 px-2 rounded-lg bg-white dark:bg-[#101827] border border-teal-500/50 text-xs text-slate-900 dark:text-[#F4F7FA]"
+                          />
+                          <button
+                            type="submit"
+                            aria-label="Valider le nom"
+                            className="text-teal-700 dark:text-[#36D6D0] cursor-pointer"
+                          >
+                            <Check className="w-3.5 h-3.5" />
+                          </button>
+                        </form>
+                      ) : (
+                        <>
+                          <span className="font-semibold text-slate-900 dark:text-[#F4F7FA] truncate">
+                            {item.label}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setEditingId(item.id);
+                              setEditingValue(item.label);
+                            }}
+                            aria-label={`Renommer ${item.label}`}
+                            className="text-slate-400 hover:text-slate-700 dark:text-[#9AA8B8]/70 dark:hover:text-[#F4F7FA] cursor-pointer shrink-0"
+                          >
+                            <Pencil className="w-3 h-3" />
+                          </button>
+                          <span className="text-[11px] text-slate-500 dark:text-[#9AA8B8] hidden sm:inline shrink-0">
+                            · {SOURCE_LABELS[item.source] ?? item.source}
+                          </span>
+                        </>
+                      )}
                     </div>
 
-                    {simDraw ? (
+                    {vaultCheckDraw ? (
                       <span className="font-mono font-bold text-amber-700 dark:text-[#D8BD83] tabular-nums shrink-0">
                         {hits} / {item.numbers.length} bon{hits > 1 ? 's' : ''}
                       </span>
@@ -273,13 +460,13 @@ export const SavedGridsDrawer: React.FC = () => {
 
                   <div className="flex flex-wrap gap-1.5">
                     {item.numbers.map((n) => {
-                      const isHit = simDraw !== null && drawnSet.has(n);
+                      const isHit = vaultCheckDraw !== null && drawnSet.has(n);
                       return (
                         <KenoBall
                           key={n}
                           number={n}
                           size="sm"
-                          variant={simDraw ? (isHit ? 'gold' : 'neutral') : 'teal'}
+                          variant={vaultCheckDraw ? (isHit ? 'gold' : 'neutral') : 'teal'}
                         />
                       );
                     })}
@@ -287,7 +474,9 @@ export const SavedGridsDrawer: React.FC = () => {
 
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70 dark:border-white/[0.06] text-[11px]">
                     <span className="font-mono text-slate-500 dark:text-[#9AA8B8] tabular-nums">
-                      Somme {info.sum} · P/I {info.evenCount}/{info.oddCount}
+                      {matchRow?.oddsOneIn
+                        ? `Cote : 1 sur ${formatNumberFr(matchRow.oddsOneIn, 1)}`
+                        : `Somme ${info.sum} · P/I ${info.evenCount}/${info.oddCount}`}
                     </span>
 
                     <div className="flex items-center gap-3">

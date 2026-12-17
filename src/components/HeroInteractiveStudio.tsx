@@ -3,6 +3,7 @@ import {
   ArrowRight,
   Bookmark,
   BookmarkCheck,
+  Clock,
   Image as ImageIcon,
   Play,
   SearchCheck,
@@ -10,6 +11,7 @@ import {
   Sparkles,
   Volume2,
   VolumeX,
+  Wand2,
 } from 'lucide-react';
 import { prefetchRoute } from '@/src/App';
 import { KenoBall } from '@/src/components/KenoBall';
@@ -23,8 +25,33 @@ import {
   computeGridBalanceScore,
   formatNumberFr,
   getMatchProbabilities,
+  optimizeGridBalance,
 } from '@/src/lib/kenoMath';
 import { downloadTicketImage } from '@/src/lib/ticketImage';
+
+function getParisDrawCountdownLabel(): string {
+  try {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/Paris',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).formatToParts(new Date());
+    const h = Number(parts.find((p) => p.type === 'hour')?.value ?? 12);
+    const m = Number(parts.find((p) => p.type === 'minute')?.value ?? 0);
+    const nowMin = h * 60 + m;
+    const drawMin = 20 * 60;
+    if (nowMin >= drawMin && nowMin < drawMin + 15) {
+      return 'Tirage 20 h en cours';
+    }
+    const diffMin = nowMin < drawMin ? drawMin - nowMin : 24 * 60 - nowMin + drawMin;
+    const hrs = Math.floor(diffMin / 60);
+    const mins = diffMin % 60;
+    return `Tirage 20 h dans ${hrs}h ${String(mins).padStart(2, '0')}m`;
+  } catch {
+    return 'Tirage quotidien à 20 h';
+  }
+}
 
 const GRID_SIZES = [4, 5, 6, 7, 8, 9, 10] as const;
 
@@ -105,7 +132,15 @@ export const HeroInteractiveStudio: React.FC = () => {
   const [simDraw, setSimDraw] = useState<SimulatedDraw | null>(null);
   const [revealCount, setRevealCount] = useState<number>(0);
   const [simRunId, setSimRunId] = useState<number>(0);
+  const [countdownLabel, setCountdownLabel] = useState<string>(() => getParisDrawCountdownLabel());
   const revealTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setCountdownLabel(getParisDrawCountdownLabel());
+    }, 30_000);
+    return () => window.clearInterval(id);
+  }, []);
 
   const analysis = useMemo(() => analyzeGrid(grid), [grid]);
   const balance = useMemo(() => computeGridBalanceScore(grid), [grid]);
@@ -253,8 +288,9 @@ export const HeroInteractiveStudio: React.FC = () => {
               Studio Flash &amp; Tirage 20 h
             </h2>
           </div>
-          <p className="text-xs text-slate-600 dark:text-[#9AA8B8]">
-            Cliquez sur une boule pour la changer ou lancez le tirage boule par boule
+          <p className="inline-flex items-center gap-1.5 text-xs text-teal-700 dark:text-[#36D6D0] font-medium">
+            <Clock className="w-3 h-3 shrink-0" aria-hidden="true" />
+            <span>{countdownLabel} · Cliquez une boule pour changer</span>
           </p>
         </div>
 
@@ -360,16 +396,32 @@ export const HeroInteractiveStudio: React.FC = () => {
           })}
         </div>
 
-        {/* Structural Balance Score Bar */}
+        {/* Structural Balance Score Bar + 1-click Optimize */}
         <div className="space-y-1.5 pt-1">
-          <div className="flex items-center justify-between text-[11px]">
+          <div className="flex items-center justify-between gap-2 text-[11px]">
             <span className="text-slate-600 dark:text-[#9AA8B8]">
-              Indice d&apos;équilibre structurel :{' '}
+              Équilibre structurel :{' '}
               <strong className="text-slate-900 dark:text-[#F4F7FA]">{balance.label}</strong>
             </span>
-            <span className="font-mono font-bold text-teal-700 dark:text-[#36D6D0] tabular-nums">
-              {balance.score} / 100
-            </span>
+            <div className="flex items-center gap-2">
+              {balance.score < 90 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setGrid(optimizeGridBalance(grid));
+                    clearSimulation();
+                    if (soundEnabled) playFinishChord();
+                  }}
+                  className="inline-flex items-center gap-1 font-semibold text-amber-700 hover:text-amber-600 dark:text-[#D8BD83] dark:hover:text-[#E9D3A3] cursor-pointer"
+                >
+                  <Wand2 className="w-3 h-3" aria-hidden="true" />
+                  <span>Équilibrer</span>
+                </button>
+              )}
+              <span className="font-mono font-bold text-teal-700 dark:text-[#36D6D0] tabular-nums">
+                {balance.score} / 100
+              </span>
+            </div>
           </div>
           <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
             <div

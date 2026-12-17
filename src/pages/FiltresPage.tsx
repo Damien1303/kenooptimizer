@@ -1,14 +1,62 @@
 import React, { useDeferredValue, useMemo, useState } from 'react';
-import { AlertTriangle, ArrowRight, CheckCircle2, RotateCcw } from 'lucide-react';
+import { AlertTriangle, ArrowRight, CheckCircle2, RotateCcw, Sparkles } from 'lucide-react';
 import { AdSlot } from '@/src/components/AdSlot';
 import { NumberBoard } from '@/src/components/KenoBall';
 import { useKeno } from '@/src/context/KenoContext';
 import {
+  DEFAULT_FILTER_CONFIG,
   buildHistoricalFilterContext,
   describeActiveFilters,
   estimateFilterPassRate,
 } from '@/src/lib/kenoFilters';
 import { DECADE_RANGES, formatBigIntFr } from '@/src/lib/kenoMath';
+import type { FilterConfig } from '@/src/types/keno';
+
+const FILTER_PRESETS: {
+  id: string;
+  label: string;
+  detail: string;
+  patch: Partial<FilterConfig>;
+}[] = [
+  {
+    id: 'balanced',
+    label: 'Équilibre classique',
+    detail: 'Parité, bas/haut, 3+ zones, max 2 suites',
+    patch: {
+      minEven: 2,
+      maxEven: 6,
+      minLow: 2,
+      maxLow: 6,
+      maxConsecutive: 2,
+      minZones: 3,
+      balanceMode: 'balanced',
+    },
+  },
+  {
+    id: 'spread',
+    label: 'Haute dispersion',
+    detail: 'Écart ≥ 3, amplitude ≥ 38, aucune suite',
+    patch: {
+      minGap: 3,
+      minSpan: 38,
+      minZones: 4,
+      consecutivePresence: 'no_sequence',
+      minDistinctUnits: 5,
+    },
+  },
+  {
+    id: 'primes',
+    label: 'Premiers & unités',
+    detail: '2+ nombres premiers, 5+ terminaisons',
+    patch: {
+      minPrimes: 2,
+      maxPrimes: 5,
+      minMult3: 1,
+      minDistinctUnits: 5,
+      maxSameUnit: 2,
+    },
+  },
+];
 
 type SelectionMode = 'mandatory' | 'excluded' | 'favorite' | 'avoid';
 
@@ -46,6 +94,20 @@ export const FiltresPage: React.FC = () => {
   const handleApply = () => {
     setFilterConfig((prev) => ({ ...prev, enabled: true }));
     setAppliedVersion((v) => v + 1);
+  };
+
+  const applyPreset = (patch: Partial<FilterConfig>) => {
+    setFilterConfig({
+      ...DEFAULT_FILTER_CONFIG,
+      ...patch,
+      enabled: true,
+    });
+    setAppliedVersion((v) => v + 1);
+  };
+
+  const applyAndNavigate = (target: '/generateur' | '/reducteur') => {
+    setFilterConfig((prev) => ({ ...prev, enabled: true }));
+    navigate(target);
   };
 
   const handleToggleNumber = (num: number) => {
@@ -173,6 +235,41 @@ export const FiltresPage: React.FC = () => {
           </div>
         </div>
 
+        {/* Visual Retention Gauge */}
+        <div className="space-y-1.5">
+          <div className="h-2 w-full rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-teal-500 to-amber-400 dark:from-[#36D6D0] dark:to-[#D8BD83] transition-all duration-300"
+              style={{ width: `${Math.min(100, Math.max(2, simulation.passRatePct))}%` }}
+            />
+          </div>
+        </div>
+
+        {/* One-Click Tactical Presets */}
+        <div className="border-t border-slate-200/80 dark:border-white/[0.08] pt-4 space-y-2.5">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-teal-700 dark:text-[#36D6D0]">
+            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Profils tactiques en 1 clic</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            {FILTER_PRESETS.map((preset) => (
+              <button
+                key={preset.id}
+                type="button"
+                onClick={() => applyPreset(preset.patch)}
+                className="glass-surface glass-surface-interactive rounded-xl p-3 text-left space-y-0.5 cursor-pointer"
+              >
+                <span className="block text-xs font-semibold text-slate-900 dark:text-[#F4F7FA]">
+                  {preset.label}
+                </span>
+                <span className="block text-[11px] text-slate-600 dark:text-[#9AA8B8]">
+                  {preset.detail}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+
         {simulation.warnings.length > 0 && (
           <div
             role="alert"
@@ -213,7 +310,7 @@ export const FiltresPage: React.FC = () => {
           <div className="flex items-center gap-4 text-sm">
             <button
               type="button"
-              onClick={() => navigate('/generateur')}
+              onClick={() => applyAndNavigate('/generateur')}
               className="inline-flex items-center gap-1.5 text-teal-700 hover:text-teal-600 dark:text-[#36D6D0] dark:hover:text-[#6EE7E2] font-medium cursor-pointer"
             >
               <span>Utiliser dans le générateur</span>
@@ -221,7 +318,7 @@ export const FiltresPage: React.FC = () => {
             </button>
             <button
               type="button"
-              onClick={() => navigate('/reducteur')}
+              onClick={() => applyAndNavigate('/reducteur')}
               className="inline-flex items-center gap-1.5 text-amber-700 hover:text-amber-600 dark:text-[#D8BD83] dark:hover:text-[#E9D3A3] font-medium cursor-pointer"
             >
               <span>Utiliser dans le réducteur</span>

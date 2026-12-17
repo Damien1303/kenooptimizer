@@ -36,7 +36,7 @@ const PERIOD_OPTIONS: { key: StatsPeriod; label: string }[] = [
 ];
 
 export const StatistiquesPage: React.FC = () => {
-  const { historyDraws, setHistoryDraws } = useKeno();
+  const { historyDraws, setHistoryDraws, openVaultWithDraw } = useKeno();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [period, setPeriod] = useState<StatsPeriod>('all');
@@ -634,7 +634,8 @@ export const StatistiquesPage: React.FC = () => {
                         <th className="py-2.5 pr-4 font-medium">Date</th>
                         <th className="py-2.5 px-3 font-medium">Tirage</th>
                         <th className="py-2.5 px-3 font-medium">16 numéros tirés</th>
-                        <th className="py-2.5 pl-3 font-medium text-right">Mult.</th>
+                        <th className="py-2.5 px-3 font-medium text-right">Mult.</th>
+                        <th className="py-2.5 pl-3 font-medium text-right">Carnet</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-200/70 dark:divide-white/[0.06] font-mono tabular-nums">
@@ -649,8 +650,23 @@ export const StatistiquesPage: React.FC = () => {
                           <td className="py-2.5 px-3 text-teal-800 dark:text-[#36D6D0]/90">
                             {draw.numbers.map((n) => String(n).padStart(2, '0')).join(' · ')}
                           </td>
-                          <td className="py-2.5 pl-3 text-right text-amber-700 dark:text-[#D8BD83]">
+                          <td className="py-2.5 px-3 text-right text-amber-700 dark:text-[#D8BD83]">
                             x{draw.multiplier}
+                          </td>
+                          <td className="py-2.5 pl-3 text-right whitespace-nowrap">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                openVaultWithDraw(
+                                  draw.numbers,
+                                  draw.multiplier,
+                                  `Tirage du ${draw.date} (${draw.drawLabel})`,
+                                )
+                              }
+                              className="text-xs font-sans font-semibold text-teal-700 hover:text-teal-600 dark:text-[#36D6D0] dark:hover:text-[#6EE7E2] cursor-pointer"
+                            >
+                              Tester
+                            </button>
                           </td>
                         </tr>
                       ))}

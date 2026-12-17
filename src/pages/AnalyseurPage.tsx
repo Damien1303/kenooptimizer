@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Bookmark, BookmarkCheck, Image as ImageIcon } from 'lucide-react';
+import { Bookmark, BookmarkCheck, Image as ImageIcon, Wand2 } from 'lucide-react';
 import { AdSlot } from '@/src/components/AdSlot';
 import { AnalyzerBacktestSection } from '@/src/components/AnalyzerBacktestSection';
 import { SimpleBarChart } from '@/src/components/Charts';
@@ -10,6 +10,7 @@ import {
   computeGridBalanceScore,
   formatNumberFr,
   getMatchProbabilities,
+  optimizeGridBalance,
 } from '@/src/lib/kenoMath';
 import { downloadTicketImage } from '@/src/lib/ticketImage';
 
@@ -85,6 +86,16 @@ export const AnalyseurPage: React.FC = () => {
                   <span className="text-xs font-mono text-teal-700 dark:text-[#36D6D0] tabular-nums">
                     Équilibre : {balance.score}/100 ({balance.label})
                   </span>
+                  {balance.score < 92 && (
+                    <button
+                      type="button"
+                      onClick={() => setAnalyzerGrid(optimizeGridBalance(analyzerGrid))}
+                      className="glass-btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-amber-700 dark:text-[#D8BD83] cursor-pointer"
+                    >
+                      <Wand2 className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Équilibrer</span>
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => {

@@ -206,6 +206,35 @@ export function computeGridBalanceScore(numbers: number[]): GridBalanceScore {
   return { score, label };
 }
 
+/**
+ * Generates an improved-balance grid of the same size by sampling candidates
+ * and picking the highest structural balance score.
+ */
+export function optimizeGridBalance(currentNumbers: number[]): number[] {
+  const k = Math.max(KENO_MIN_GRID, Math.min(KENO_MAX_GRID, currentNumbers.length));
+  let best = [...new Set(currentNumbers)].filter((n) => n >= 1 && n <= KENO_MAX_NUMBER).sort((a, b) => a - b);
+  let bestScore = computeGridBalanceScore(best).score;
+
+  for (let attempt = 0; attempt < 80; attempt++) {
+    const pool = Array.from({ length: KENO_MAX_NUMBER }, (_, i) => i + 1);
+    for (let i = 0; i < k; i++) {
+      const j = i + Math.floor(Math.random() * (pool.length - i));
+      const tmp = pool[i];
+      pool[i] = pool[j];
+      pool[j] = tmp;
+    }
+    const candidate = pool.slice(0, k).sort((a, b) => a - b);
+    const candidateScore = computeGridBalanceScore(candidate).score;
+    if (candidateScore > bestScore) {
+      bestScore = candidateScore;
+      best = candidate;
+      if (bestScore >= 96) break;
+    }
+  }
+
+  return best;
+}
+
 export function downloadCsvFile(filename: string, headers: string[], rows: (string | number)[][]): void {
   const escapeCell = (val: string | number) => {
     const str = String(val);

@@ -61,11 +61,17 @@ interface KenoContextValue {
   savedGrids: SavedGrid[];
   saveGrid: (numbers: number[], source: SavedGrid['source'], label?: string) => boolean;
   saveManyGrids: (grids: number[][], source: SavedGrid['source']) => number;
+  renameSavedGrid: (id: string, label: string) => void;
   removeSavedGrid: (id: string) => void;
   clearSavedGrids: () => void;
   isGridSaved: (numbers: number[]) => boolean;
   vaultOpen: boolean;
   setVaultOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  vaultCheckDraw: { drawn: number[]; multiplier: number; title?: string } | null;
+  setVaultCheckDraw: React.Dispatch<
+    React.SetStateAction<{ drawn: number[]; multiplier: number; title?: string } | null>
+  >;
+  openVaultWithDraw: (drawn: number[], multiplier?: number, title?: string) => void;
   soundEnabled: boolean;
   setSoundEnabled: React.Dispatch<React.SetStateAction<boolean>>;
 }
@@ -132,6 +138,11 @@ export const KenoProvider: React.FC<{ children: React.ReactNode }> = ({ children
   );
 
   const [vaultOpen, setVaultOpen] = useState<boolean>(false);
+  const [vaultCheckDraw, setVaultCheckDraw] = useState<{
+    drawn: number[];
+    multiplier: number;
+    title?: string;
+  } | null>(null);
 
   const [soundEnabled, setSoundEnabled] = useState<boolean>(() => {
     try {
@@ -379,6 +390,12 @@ export const KenoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return addedCount;
   }, []);
 
+  const renameSavedGrid = useCallback((id: string, label: string) => {
+    const trimmed = label.trim().slice(0, 40);
+    if (!trimmed) return;
+    setSavedGrids((prev) => prev.map((g) => (g.id === id ? { ...g, label: trimmed } : g)));
+  }, []);
+
   const removeSavedGrid = useCallback((id: string) => {
     setSavedGrids((prev) => prev.filter((g) => g.id !== id));
   }, []);
@@ -386,6 +403,18 @@ export const KenoProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const clearSavedGrids = useCallback(() => {
     setSavedGrids([]);
   }, []);
+
+  const openVaultWithDraw = useCallback(
+    (drawn: number[], multiplier = 1, title?: string) => {
+      setVaultCheckDraw({
+        drawn: [...drawn].sort((a, b) => a - b),
+        multiplier,
+        title,
+      });
+      setVaultOpen(true);
+    },
+    [],
+  );
 
   return (
     <KenoContext.Provider
@@ -412,11 +441,15 @@ export const KenoProvider: React.FC<{ children: React.ReactNode }> = ({ children
         savedGrids,
         saveGrid,
         saveManyGrids,
+        renameSavedGrid,
         removeSavedGrid,
         clearSavedGrids,
         isGridSaved,
         vaultOpen,
         setVaultOpen,
+        vaultCheckDraw,
+        setVaultCheckDraw,
+        openVaultWithDraw,
         soundEnabled,
         setSoundEnabled,
       }}
