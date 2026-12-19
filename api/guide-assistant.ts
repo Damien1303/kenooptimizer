@@ -1,4 +1,4 @@
-import { GoogleGenAI, ThinkingLevel } from '@google/genai';
+import { GoogleGenAI } from '@google/genai';
 
 export const config = {
   runtime: 'nodejs',
@@ -142,6 +142,16 @@ function buildSystemInstruction(currentPage: string, ctx: SafeAppContext): strin
   ].join('\n');
 }
 
+function isTransientUnavailableError(err: unknown): boolean {
+  const lower = (err instanceof Error ? err.message : String(err)).toLowerCase();
+  return (
+    lower.includes('503') ||
+    lower.includes('unavailable') ||
+    lower.includes('high demand') ||
+    lower.includes('overloaded')
+  );
+}
+
 function classifyGeminiError(err: unknown): { status: number; message: string } {
   const raw = err instanceof Error ? err.message : String(err);
   const lower = raw.toLowerCase();
@@ -165,10 +175,61 @@ function classifyGeminiError(err: unknown): { status: number; message: string } 
         'Le quota de requêtes de l’assistant est temporairement atteint. Patientez quelques instants avant de réessayer.',
     };
   }
+  if (isTransientUnavailableError(err)) {
+    return {
+      status: 503,
+      message:
+        'Le service IA subit un pic de demande temporaire. Merci de réessayer dans quelques secondes.',
+    };
+  }
   return {
     status: 502,
     message: 'L’assistant n’a pas pu répondre pour le moment. Veuillez réessayer dans quelques secondes.',
   };
+}
+
+const MODEL_CANDIDATES: { model: string; thinkingLevel: 'low' | 'minimal' }[] = [
+  { model: 'gemini-helium', thinkingLevel: 'low' },
+  { model: 'gemini-3.5-flash-lite', thinkingLevel: 'minimal' },
+];
+
+async function createAssistantStream(
+  ai: GoogleGenAI,
+  messages: IncomingMessage[],
+  systemInstruction: string,
+) {
+  const input =
+    messages.length === 1
+      ? messages[0].text
+      : messages.map((msg) => ({
+          type: msg.role === 'assistant' ? ('model_output' as const) : ('user_input' as const),
+          content: [{ type: 'text' as const, text: msg.text }],
+        }));
+
+  let lastErr: unknown;
+  for (let i = 0; i < MODEL_CANDIDATES.length; i++) {
+    const candidate = MODEL_CANDIDATES[i];
+    try {
+      return await ai.interactions.create({
+        model: candidate.model,
+        input,
+        system_instruction: systemInstruction,
+        generation_config: {
+          thinking_level: candidate.thinkingLevel,
+        },
+        stream: true,
+        store: false,
+      });
+    } catch (err) {
+      lastErr = err;
+      const canRetry = i < MODEL_CANDIDATES.length - 1 && isTransientUnavailableError(err);
+      if (!canRetry) throw err;
+      console.warn(
+        `[GuideAssistant Vercel] ${candidate.model} indisponible (503), bascule vers ${MODEL_CANDIDATES[i + 1].model}`,
+      );
+    }
+  }
+  throw lastErr;
 }
 
 function jsonError(status: number, error: string): Response {
@@ -239,22 +300,8 @@ export async function POST(request: Request): Promise<Response> {
 
   const safeCtx = sanitizeContext(record.appContext);
   const systemInstruction = buildSystemInstruction(currentPage, safeCtx);
-  const contents = sanitizedMessages.map((msg) => ({
-    role: msg.role === 'assistant' ? 'model' : 'user',
-    parts: [{ text: msg.text }],
-  }));
-
   try {
-    const stream = await ai.models.generateContentStream({
-      model: 'gemini-4-hydrogen',
-      contents,
-      config: {
-        systemInstruction,
-        thinkingConfig: {
-          thinkingLevel: ThinkingLevel.LOW,
-        },
-      },
-    });
+    const stream = await createAssistantStream(ai, sanitizedMessages, systemInstruction);
 
     const encoder = new TextEncoder();
     const readable = new ReadableStream({
@@ -266,11 +313,12 @@ export async function POST(request: Request): Promise<Response> {
         request.signal.addEventListener('abort', onAbort, { once: true });
 
         try {
-          for await (const chunk of stream) {
+          for await (const event of stream) {
             if (aborted) break;
-            const delta = chunk.text;
-            if (delta) {
-              controller.enqueue(encoder.encode(`data: ${JSON.stringify({ delta })}\n\n`));
+            if (event.event_type === 'step.delta' && event.delta.type === 'text' && event.delta.text) {
+              controller.enqueue(
+                encoder.encode(`data: ${JSON.stringify({ delta: event.delta.text })}\n\n`),
+              );
             }
           }
           if (!aborted) {
