@@ -31,6 +31,7 @@ const SOURCE_LABELS: Record<string, string> = {
   generateur: 'Générateur',
   analyseur: 'Analyseur',
   reducteur: 'Réducteur',
+  arene: 'Arène',
 };
 
 function drawRandom16(): { drawn: number[]; multiplier: number; title: string } {

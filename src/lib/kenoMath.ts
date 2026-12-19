@@ -41,7 +41,7 @@ export function binomial(n: number, k: number): bigint {
   return res;
 }
 
-export const TOTAL_KENO_DRAWS = binomial(KENO_MAX_NUMBER, KENO_DRAW_SIZE); // 32,746,274,938,440
+export const TOTAL_KENO_DRAWS = binomial(KENO_MAX_NUMBER, KENO_DRAW_SIZE); // 41,648,951,840,265
 
 export function formatBigIntFr(val: bigint): string {
   return val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');

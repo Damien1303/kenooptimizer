@@ -19,6 +19,7 @@ interface RouteAction {
 const TEASER_SESSION_KEY = 'keno_guide_teaser_seen_v1';
 
 const INITIAL_SUGGESTIONS = [
+  'Comment fonctionne l’Arène de duel ?',
   'Comment fonctionne le réducteur ?',
   'Probabilités pour 8 numéros',
   'Que font les filtres avancés ?',
@@ -642,7 +643,8 @@ export const KenoGuideBot: React.FC = () => {
                 <p className="leading-relaxed">
                   Bonjour ! Je suis votre guide pour{' '}
                   <strong className="font-semibold text-white">Keno Optimizer</strong>. Posez-moi
-                  vos questions sur les grilles, les filtres, le réducteur ou les probabilités.
+                  vos questions sur l&apos;Arène de duel, les grilles, les filtres, le réducteur ou
+                  les probabilités.
                 </p>
 
                 <div className="space-y-1.5">

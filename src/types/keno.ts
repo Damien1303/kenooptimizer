@@ -5,6 +5,7 @@ export type PageSlug =
   | '/reducteur'
   | '/statistiques'
   | '/analyseur'
+  | '/arene'
   | '/probabilites'
   | '/guide-keno'
   | '/a-propos'
@@ -194,7 +195,7 @@ export interface SavedGrid {
   id: string;
   numbers: number[];
   label: string;
-  source: 'hero' | 'generateur' | 'analyseur' | 'reducteur';
+  source: 'hero' | 'generateur' | 'analyseur' | 'reducteur' | 'arene';
   createdAt: string;
 }
 

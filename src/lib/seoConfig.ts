@@ -38,15 +38,15 @@ export const HOME_FAQS: FaqEntry[] = [
     a: 'Aucune donnée fictive n’est générée. Les tableaux et graphiques statistiques reposent exclusivement sur les tirages historiques réels que vous importez manuellement via un fichier CSV conforme (format FDJ 56 numéros).',
   },
   {
-    q: 'Peut-on simuler un tirage à 20 h ou sauvegarder ses grilles ?',
-    a: 'Oui. Le Studio Flash de l’accueil permet de simuler un tirage de 16 boules avec Multiplicateur, le Carnet sauvegarde jusqu’à 30 grilles localement avec export Ticket PNG, CSV ou PDF, et l’Analyseur propose un simulateur Monte-Carlo sur 1 000 à 10 000 tirages.',
+    q: 'Peut-on simuler un tirage à 20 h ou tester sa grille sur plusieurs années ?',
+    a: 'Oui. Le Studio Flash simule un tirage quotidien de 16 boules avec Multiplicateur, l’Arène de duel confronte votre grille à un flash aléatoire et à une grille équilibrée sur 30 à 3 650 tirages (ou sur votre CSV FDJ) avec carte PNG partageable, et le Carnet sauvegarde jusqu’à 30 grilles localement.',
   },
 ];
 
 export const PROBABILITES_FAQS: FaqEntry[] = [
   {
     q: 'Combien existe-t-il de tirages possibles au nouveau Keno à 56 numéros ?',
-    a: 'Comme 16 numéros sont tirés sans remise parmi 56, il existe exactement C(56, 16) = 32 746 274 938 440 tirages possibles équiprobables.',
+    a: 'Comme 16 numéros sont tirés sans remise parmi 56, il existe exactement C(56, 16) = 41 648 951 840 265 tirages possibles équiprobables.',
   },
   {
     q: 'Quelle est la probabilité qu’un numéro sorte lors d’un tirage Keno ?',
@@ -69,12 +69,27 @@ export const GUIDE_FAQS: FaqEntry[] = [
   },
 ];
 
+export const ARENA_FAQS: FaqEntry[] = [
+  {
+    q: 'Une stratégie de grille bat-elle vraiment le hasard au Keno ?',
+    a: 'Non. Sur le long terme, votre grille, un flash aléatoire et une grille équilibrée partagent exactement la même espérance mathématique : k × 16 / 56 bons numéros par tirage. Le Laboratoire de Duel permet d’observer concrètement la variance et la convergence sur des centaines ou milliers de tirages.',
+  },
+  {
+    q: 'Comment fonctionne le duel sur mon historique CSV ?',
+    a: 'Si vous avez importé des tirages réels FDJ au format CSV depuis la page Statistiques, l’Arène peut rejouer chronologiquement chacun de ces tirages pour comparer votre grille, un flash aléatoire et une grille équilibrée sur des données historiques exactes.',
+  },
+  {
+    q: 'Les résultats du Laboratoire garantissent-ils des gains en euros ?',
+    a: 'Non. Le simulateur mesure uniquement des correspondances de numéros, des cotes hypergéométriques exactes (1 sur X) et le budget théorique engagé. Aucune prédiction ni promesse de gain n’est produite.',
+  },
+];
+
 export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
   '/': {
     slug: '/',
     title: 'Keno Optimizer – Générateur & Réducteur de Grilles Keno',
     description:
-      'Préparez vos grilles pour le nouveau Keno à 56 numéros : générateur, réducteur de combinaisons, filtres, simulateur 20 h, stats CSV et export PNG/PDF.',
+      'Préparez vos grilles Keno à 56 numéros : Arène de duel (365 à 3 650 tirages), générateur, réducteur, filtres, stats CSV et export PNG/PDF.',
     canonical: `${SITE_ORIGIN}/`,
     breadcrumbName: 'Accueil',
     isSoftwareTool: true,
@@ -130,6 +145,17 @@ export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
     breadcrumbName: 'Analyseur de grille',
     isSoftwareTool: true,
     sitemapPriority: '0.85',
+  },
+  '/arene': {
+    slug: '/arene',
+    title: 'Arène Keno – Duel de Grilles sur 365 à 3 650 Tirages',
+    description:
+      'Affrontez le hasard dans le Laboratoire de Duel Keno : comparez votre grille, un flash aléatoire et une grille équilibrée en direct ou sur vos CSV FDJ.',
+    canonical: `${SITE_ORIGIN}/arene`,
+    breadcrumbName: 'Arène de duel',
+    isSoftwareTool: true,
+    sitemapPriority: '0.9',
+    faqs: ARENA_FAQS,
   },
   '/probabilites': {
     slug: '/probabilites',
@@ -296,14 +322,15 @@ export function buildSchemaGraphJsonLd(slug: PageSlug): string {
       inLanguage: 'fr-FR',
       isAccessibleForFree: true,
       description:
-        'Suite mathématique en ligne de préparation, filtrage, réduction, simulation Monte-Carlo et analyse statistique CSV de grilles pour le nouveau Keno à 56 numéros.',
+        'Suite mathématique en ligne de préparation, filtrage, réduction, duel multi-tirages (Arène), simulation Monte-Carlo et analyse statistique CSV de grilles pour le nouveau Keno à 56 numéros.',
       featureList: [
         'Studio Flash interactif avec simulation de tirage à 20 h boule par boule',
+        'Duel Express 365 tirages et Laboratoire de Duel (30 à 3 650 tirages ou CSV FDJ)',
         'Générateur de 1 à 100 grilles Keno de 4 à 10 numéros',
         'Filtres mathématiques avancés (somme, parité, dizaines, écarts, nombres premiers)',
         'Réducteur combinatoire glouton avec mesure de couverture des paires',
         'Simulateur Monte-Carlo 10 000 tirages et backtest historique CSV',
-        'Carte thermique des 56 numéros et export Ticket PNG HD, CSV et PDF',
+        'Carnet local (30 grilles), carte thermique 1–56 et export PNG HD, CSV et PDF',
       ],
       offers: {
         '@type': 'Offer',
@@ -340,6 +367,37 @@ export function buildSchemaGraphJsonLd(slug: PageSlug): string {
           position: 3,
           name: 'Lancer la réduction et exporter vos grilles',
           text: 'Analysez la couverture des paires obtenue puis exportez vos grilles au format CSV, PDF ou Ticket PNG.',
+        },
+      ],
+    });
+  }
+
+  if (slug === '/arene') {
+    graph.push({
+      '@type': 'HowTo',
+      '@id': `${meta.canonical}#howto`,
+      name: 'Comment lancer un duel de grilles Keno sur 365 à 3 650 tirages',
+      description:
+        'Comparez votre grille à un flash aléatoire et à une grille équilibrée sur des tirages simulés ou sur votre historique CSV FDJ.',
+      inLanguage: 'fr-FR',
+      step: [
+        {
+          '@type': 'HowToStep',
+          position: 1,
+          name: 'Composer ou charger votre grille',
+          text: 'Sélectionnez entre 4 et 10 numéros parmi 56, importez une grille depuis l’Analyseur ou le Carnet, ou cliquez sur Équilibrer.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 2,
+          name: 'Choisir la source et l’horizon de simulation',
+          text: 'Lancez un duel sur 30, 90, 365, 1 825 ou 3 650 tirages simulés, ou rejouez chronologiquement votre fichier CSV officiel FDJ.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 3,
+          name: 'Analyser la variance et exporter votre carte PNG',
+          text: 'Observez les courbes d’écart à l’espérance, les cotes hypergéométriques exactes des grands moments, vos badges locaux et téléchargez la carte récapitulative PNG.',
         },
       ],
     });

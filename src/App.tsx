@@ -10,6 +10,7 @@ const ROUTE_LOADERS: Partial<Record<PageSlug, () => Promise<unknown>>> = {
   '/reducteur': () => import('@/src/pages/ReducteurPage'),
   '/statistiques': () => import('@/src/pages/StatistiquesPage'),
   '/analyseur': () => import('@/src/pages/AnalyseurPage'),
+  '/arene': () => import('@/src/pages/ArenePage'),
   '/probabilites': () => import('@/src/pages/ProbabilitesPage'),
   '/guide-keno': () => import('@/src/pages/GuideKenoPage'),
   '/a-propos': () => import('@/src/pages/EditorialPages'),
@@ -43,6 +44,9 @@ const StatistiquesPage = lazy(() =>
 );
 const AnalyseurPage = lazy(() =>
   import('@/src/pages/AnalyseurPage').then((m) => ({ default: m.AnalyseurPage })),
+);
+const ArenePage = lazy(() =>
+  import('@/src/pages/ArenePage').then((m) => ({ default: m.ArenePage })),
 );
 const ProbabilitesPage = lazy(() =>
   import('@/src/pages/ProbabilitesPage').then((m) => ({ default: m.ProbabilitesPage })),
@@ -86,6 +90,7 @@ const PageRouter: React.FC = () => {
       {currentPage === '/reducteur' && <ReducteurPage />}
       {currentPage === '/statistiques' && <StatistiquesPage />}
       {currentPage === '/analyseur' && <AnalyseurPage />}
+      {currentPage === '/arene' && <ArenePage />}
       {currentPage === '/probabilites' && <ProbabilitesPage />}
       {currentPage === '/guide-keno' && <GuideKenoPage />}
       {currentPage === '/a-propos' && <AProposPage />}

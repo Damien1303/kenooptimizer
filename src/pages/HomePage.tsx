@@ -11,6 +11,7 @@ import {
 import { prefetchRoute } from '@/src/App';
 import { AdSlot } from '@/src/components/AdSlot';
 import { HeroInteractiveStudio } from '@/src/components/HeroInteractiveStudio';
+import { HomeArenaTeaser } from '@/src/components/HomeArenaTeaser';
 import { HomeReducerShowcase } from '@/src/components/HomeReducerShowcase';
 import { useKeno } from '@/src/context/KenoContext';
 import { TOTAL_KENO_DRAWS, formatBigIntFr } from '@/src/lib/kenoMath';
@@ -123,6 +124,9 @@ export const HomePage: React.FC = () => {
 
       {/* Interactive Integral vs Reducer Budget Comparator */}
       <HomeReducerShowcase />
+
+      {/* Playable 365-draw Duel Teaser */}
+      <HomeArenaTeaser />
 
       {/* 4 Main Tools */}
       <section className="space-y-8">

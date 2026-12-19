@@ -15,6 +15,7 @@ const PRIMARY_NAV: { label: string; to: PageSlug }[] = [
   { label: 'Réducteur', to: '/reducteur' },
   { label: 'Statistiques', to: '/statistiques' },
   { label: 'Analyseur', to: '/analyseur' },
+  { label: 'Arène', to: '/arene' },
 ];
 
 const MOBILE_ALL_PAGES: { group: string; links: { label: string; to: PageSlug }[] }[] = [
@@ -27,6 +28,7 @@ const MOBILE_ALL_PAGES: { group: string; links: { label: string; to: PageSlug }[
       { label: 'Réducteur de grilles', to: '/reducteur' },
       { label: 'Statistiques et historique', to: '/statistiques' },
       { label: 'Analyseur de grille', to: '/analyseur' },
+      { label: 'Arène de duel (365 tirages)', to: '/arene' },
     ],
   },
   {
@@ -123,8 +125,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             <span>Keno Optimizer</span>
           </a>
 
-          {/* Zone 2: 5 concise single-line text links */}
-          <nav aria-label="Navigation principale" className="hidden lg:flex items-center gap-7">
+          {/* Zone 2: Concise single-line text links */}
+          <nav aria-label="Navigation principale" className="hidden lg:flex items-center gap-5 xl:gap-7">
             {PRIMARY_NAV.map((item) => {
               const isActive = currentPage === item.to;
               return (
@@ -317,6 +319,11 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 <li>
                   <a href="/analyseur" onClick={(e) => { e.preventDefault(); handleNav('/analyseur'); }} className="hover:text-teal-700 dark:hover:text-[#36D6D0] transition-colors">
                     Analyseur de grille
+                  </a>
+                </li>
+                <li>
+                  <a href="/arene" onClick={(e) => { e.preventDefault(); handleNav('/arene'); }} className="hover:text-teal-700 dark:hover:text-[#36D6D0] transition-colors">
+                    Arène de duel
                   </a>
                 </li>
               </ul>
