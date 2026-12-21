@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://kenooptimizer.online/sitemap.xml
+Sitemap: https://www.kenooptimizer.online/sitemap.xml

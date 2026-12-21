@@ -130,14 +130,17 @@ export const GenerateurPage: React.FC = () => {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => navigate('/filtres')}
+        <a
+          href="/filtres"
+          onClick={(e) => {
+            e.preventDefault();
+            navigate('/filtres');
+          }}
           className="self-start md:self-auto glass-btn-secondary inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium cursor-pointer whitespace-nowrap shrink-0"
         >
           <SlidersHorizontal className="w-4 h-4 text-teal-700 dark:text-[#36D6D0]" />
           <span>Configurer les filtres ({activeFilterSummaries.length})</span>
-        </button>
+        </a>
       </div>
 
       {/* Controls Panel */}
@@ -475,6 +478,77 @@ export const GenerateurPage: React.FC = () => {
           </p>
         </div>
       )}
+
+      <section className="glass-surface rounded-[20px] p-6 space-y-4">
+        <h2 className="text-lg sm:text-xl font-display font-semibold text-slate-900 dark:text-[#F4F7FA]">
+          Comment fonctionne le générateur de grilles Keno gratuit ?
+        </h2>
+        <p className="text-sm text-slate-700 dark:text-[#9AA8B8] leading-relaxed">
+          Ce générateur Keno en ligne produit de 1 à 100 grilles distinctes de 4 à 10 numéros parmi
+          les 56 boules du nouveau Keno. Vous pouvez imposer vos numéros fixes par sélection
+          manuelle, activer la protection anti-doublons, appliquer vos règles mathématiques puis
+          exporter vos combinaisons en fichier CSV, en ticket PNG ou les enregistrer dans votre
+          carnet local.
+        </p>
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-[#9AA8B8] leading-relaxed">
+          Le Keno reste un jeu de hasard pur : chaque tirage de 16 numéros parmi 56 est indépendant
+          des précédents. Les filtres et options de structure servent uniquement à organiser vos
+          grilles selon vos préférences et ne permettent jamais de prédire un tirage ni de garantir
+          un gain.
+        </p>
+        <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-sm">
+          <a
+            href="/filtres"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/filtres');
+            }}
+            className="font-medium text-teal-700 hover:text-teal-600 dark:text-[#36D6D0] dark:hover:text-[#6EE7E2] underline underline-offset-4"
+          >
+            Filtres Keno
+          </a>
+          <a
+            href="/reducteur"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/reducteur');
+            }}
+            className="font-medium text-amber-700 hover:text-amber-600 dark:text-[#D8BD83] dark:hover:text-[#E9D3A3] underline underline-offset-4"
+          >
+            Réducteur de combinaisons
+          </a>
+          <a
+            href="/analyseur"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/analyseur');
+            }}
+            className="font-medium text-slate-700 hover:text-slate-900 dark:text-[#F4F7FA]/85 dark:hover:text-white underline underline-offset-4"
+          >
+            Analyseur de grille
+          </a>
+          <a
+            href="/arene"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/arene');
+            }}
+            className="font-medium text-slate-700 hover:text-slate-900 dark:text-[#F4F7FA]/85 dark:hover:text-white underline underline-offset-4"
+          >
+            Arène de simulation
+          </a>
+          <a
+            href="/probabilites"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/probabilites');
+            }}
+            className="font-medium text-slate-700 hover:text-slate-900 dark:text-[#F4F7FA]/85 dark:hover:text-white underline underline-offset-4"
+          >
+            Probabilités Keno
+          </a>
+        </div>
+      </section>
 
       <AdSlot placement="tool" />
     </div>

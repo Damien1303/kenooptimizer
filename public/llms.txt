@@ -11,19 +11,19 @@ Keno Optimizer ne prédit aucun tirage, ne garantit aucun gain et n'est pas affi
 - Espérance de bons numéros par tirage pour une grille de k numéros : k × 16 / 56.
 
 ## Outils principaux
-- [Accueil](https://kenooptimizer.online/) : Studio Flash interactif (compte à rebours 20 h, 16 boules progressives), Duel Express 365 tirages et comparatif Intégral vs Réducteur.
-- [Arène de duel](https://kenooptimizer.online/arene) : Duel animé entre votre grille, un flash aléatoire et une grille équilibrée sur 30 à 3 650 tirages simulés ou sur votre historique CSV réel, avec carte PNG partageable.
-- [Générateur de grilles](https://kenooptimizer.online/generateur) : Création de 1 à 100 grilles avec filtres, sélection manuelle, sauvegarde Carnet et export CSV/PDF/PNG.
-- [Filtres avancés](https://kenooptimizer.online/filtres) : 3 préréglages tactiques, jauge de rétention et critères de somme, parité, dizaines, écarts, nombres premiers et CSV.
-- [Réducteur de grilles](https://kenooptimizer.online/reducteur) : Réduction combinatoire gloutonne (4 à 56 numéros) avec mesure de couverture des paires.
-- [Statistiques et historique](https://kenooptimizer.online/statistiques) : Import manuel CSV FDJ, carte thermique interactive 1–56, fréquences, écarts et paires.
-- [Analyseur de grille](https://kenooptimizer.online/analyseur) : Indice d'équilibre, tableau hypergéométrique exact, simulation Monte-Carlo 10 000 tirages et backtest CSV.
+- [Accueil](https://www.kenooptimizer.online/) : Studio Flash interactif (compte à rebours 20 h, 16 boules progressives), Duel Express 365 tirages et comparatif Intégral vs Réducteur.
+- [Arène de duel](https://www.kenooptimizer.online/arene) : Duel animé entre votre grille, un flash aléatoire et une grille équilibrée sur 30 à 3 650 tirages simulés ou sur votre historique CSV réel, avec carte PNG partageable.
+- [Générateur de grilles](https://www.kenooptimizer.online/generateur) : Création de 1 à 100 grilles avec filtres, sélection manuelle, sauvegarde Carnet et export CSV/PDF/PNG.
+- [Filtres avancés](https://www.kenooptimizer.online/filtres) : 3 préréglages tactiques, jauge de rétention et critères de somme, parité, dizaines, écarts, nombres premiers et CSV.
+- [Réducteur de grilles](https://www.kenooptimizer.online/reducteur) : Réduction combinatoire gloutonne (4 à 56 numéros) avec mesure de couverture des paires.
+- [Statistiques et historique](https://www.kenooptimizer.online/statistiques) : Import manuel CSV FDJ, carte thermique interactive 1–56, fréquences, écarts et paires.
+- [Analyseur de grille](https://www.kenooptimizer.online/analyseur) : Indice d'équilibre, tableau hypergéométrique exact, simulation Monte-Carlo 10 000 tirages et backtest CSV.
 
 ## Documentation et cadre légal
-- [Probabilités et mathématiques](https://kenooptimizer.online/probabilites)
-- [Guide du nouveau Keno](https://kenooptimizer.online/guide-keno)
-- [Jeu responsable (18+ · 09 74 75 13 13)](https://kenooptimizer.online/jeu-responsable)
-- [À propos](https://kenooptimizer.online/a-propos)
-- [Contact](https://kenooptimizer.online/contact)
-- [Mentions légales](https://kenooptimizer.online/mentions-legales)
-- [Politique de confidentialité](https://kenooptimizer.online/confidentialite)
+- [Probabilités et mathématiques](https://www.kenooptimizer.online/probabilites)
+- [Guide du nouveau Keno](https://www.kenooptimizer.online/guide-keno)
+- [Jeu responsable (18+ · 09 74 75 13 13)](https://www.kenooptimizer.online/jeu-responsable)
+- [À propos](https://www.kenooptimizer.online/a-propos)
+- [Contact](https://www.kenooptimizer.online/contact)
+- [Mentions légales](https://www.kenooptimizer.online/mentions-legales)
+- [Politique de confidentialité](https://www.kenooptimizer.online/confidentialite)

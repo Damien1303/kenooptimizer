@@ -311,13 +311,16 @@ export const AnalyseurPage: React.FC = () => {
                   Aucun historique CSV importé. Importez vos tirages pour observer la fréquence
                   passée de ces numéros (à titre purement descriptif, sans valeur prédictive).
                 </p>
-                <button
-                  type="button"
-                  onClick={() => navigate('/statistiques')}
+                <a
+                  href="/statistiques"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate('/statistiques');
+                  }}
                   className="glass-btn-secondary self-start sm:self-center px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0"
                 >
                   Importer des tirages
-                </button>
+                </a>
               </div>
             ) : (
               <div className="space-y-3">
@@ -370,6 +373,66 @@ export const AnalyseurPage: React.FC = () => {
           <AnalyzerBacktestSection grid={analyzerGrid} />
         </div>
       )}
+
+      <section className="glass-surface rounded-[20px] p-6 space-y-4">
+        <h2 className="text-lg sm:text-xl font-display font-semibold text-slate-900 dark:text-[#F4F7FA]">
+          Comment analyser une grille et simuler des tirages Keno ?
+        </h2>
+        <p className="text-sm text-slate-700 dark:text-[#9AA8B8] leading-relaxed">
+          L&apos;analyseur Keno examine la structure d&apos;une grille de 4 à 10 numéros : somme
+          totale, équilibre pairs/impairs, répartition petits/grands et dizaines, écarts successifs,
+          nombres premiers et multiples. Il affiche ensuite les probabilités hypergéométriques
+          exactes pour un tirage de 16 numéros parmi 56 ainsi qu&apos;une simulation Monte-Carlo sur
+          10 000 tirages aléatoires ou sur votre historique CSV.
+        </p>
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-[#9AA8B8] leading-relaxed">
+          Toutes les combinaisons de même taille ont rigoureusement les mêmes probabilités exactes
+          de correspondance. Ces indicateurs servent à documenter vos grilles à titre informatif et
+          non à prévoir le résultat d&apos;un tirage.
+        </p>
+        <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-sm">
+          <a
+            href="/arene"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/arene');
+            }}
+            className="font-medium text-teal-700 hover:text-teal-600 dark:text-[#36D6D0] dark:hover:text-[#6EE7E2] underline underline-offset-4"
+          >
+            Arène de Duel 365 tirages
+          </a>
+          <a
+            href="/statistiques"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/statistiques');
+            }}
+            className="font-medium text-amber-700 hover:text-amber-600 dark:text-[#D8BD83] dark:hover:text-[#E9D3A3] underline underline-offset-4"
+          >
+            Statistiques des tirages Keno
+          </a>
+          <a
+            href="/probabilites"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/probabilites');
+            }}
+            className="font-medium text-slate-700 hover:text-slate-900 dark:text-[#F4F7FA]/85 dark:hover:text-white underline underline-offset-4"
+          >
+            Probabilités Keno
+          </a>
+          <a
+            href="/generateur"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/generateur');
+            }}
+            className="font-medium text-slate-700 hover:text-slate-900 dark:text-[#F4F7FA]/85 dark:hover:text-white underline underline-offset-4"
+          >
+            Générateur de grilles
+          </a>
+        </div>
+      </section>
 
       <AdSlot placement="tool" />
     </div>

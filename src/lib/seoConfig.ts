@@ -1,6 +1,6 @@
 import type { PageSlug } from '../types/keno.ts';
 
-export const SITE_ORIGIN = 'https://kenooptimizer.online';
+export const SITE_ORIGIN = 'https://www.kenooptimizer.online';
 export const SITE_NAME = 'Keno Optimizer';
 export const OG_IMAGE_URL = `${SITE_ORIGIN}/og-keno-optimizer.jpg`;
 
@@ -15,7 +15,12 @@ export interface PageSeoMeta {
   description: string;
   canonical: string;
   breadcrumbName: string;
+  h1: string;
+  intro: string;
+  highlights: string[];
+  relatedLinks: PageSlug[];
   isSoftwareTool: boolean;
+  isArticle?: boolean;
   sitemapPriority: string;
   faqs?: FaqEntry[];
 }
@@ -92,6 +97,25 @@ export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
       'Préparez vos grilles Keno à 56 numéros : Arène de duel (365 à 3 650 tirages), générateur, réducteur, filtres, stats CSV et export PNG/PDF.',
     canonical: `${SITE_ORIGIN}/`,
     breadcrumbName: 'Accueil',
+    h1: 'Préparez vos grilles Keno avec méthode.',
+    intro:
+      'Outil Keno en ligne indépendant pour le nouveau format à 56 numéros : générez, filtrez, réduisez et testez vos combinaisons Keno grâce à des calculs mathématiques exacts et sans aucune promesse de gain.',
+    highlights: [
+      'Générateur de grilles Keno gratuit de 1 à 100 grilles (4 à 10 numéros parmi 56).',
+      'Réducteur de combinaisons Keno avec mesure de couverture des paires.',
+      'Studio Flash quotidien à 20 h et Duel Express 365 tirages dans l’Arène.',
+      'Analyse des tirages Keno via import manuel CSV officiel FDJ (carte thermique 1–56).',
+    ],
+    relatedLinks: [
+      '/generateur',
+      '/filtres',
+      '/reducteur',
+      '/statistiques',
+      '/analyseur',
+      '/arene',
+      '/probabilites',
+      '/guide-keno',
+    ],
     isSoftwareTool: true,
     sitemapPriority: '1.0',
     faqs: HOME_FAQS,
@@ -103,6 +127,16 @@ export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
       'Générez de 1 à 100 grilles Keno parmi 56 numéros avec sélection manuelle, filtres mathématiques, sauvegarde dans votre carnet et export CSV ou Ticket PNG.',
     canonical: `${SITE_ORIGIN}/generateur`,
     breadcrumbName: 'Générateur de grilles',
+    h1: 'Générateur de grilles Keno',
+    intro:
+      'Notre générateur Keno gratuit permet de produire de 1 à 100 grilles Keno uniques de 4 à 10 numéros parmi 56, avec sélection manuelle de numéros imposés, application optionnelle des filtres avancés et export CSV ou Ticket PNG.',
+    highlights: [
+      'Choix libre de la taille de grille (4 à 10 numéros) et de la quantité (1 à 100 grilles).',
+      'Option anti-doublons et complétion automatique autour de vos numéros choisis manuellement.',
+      'Affichage immédiat de la somme, parité pairs/impairs, répartition petits/grands et dizaines.',
+      'Chaque tirage restant indépendant et équiprobable, la génération ne prédit aucun résultat.',
+    ],
+    relatedLinks: ['/filtres', '/reducteur', '/analyseur', '/arene', '/probabilites', '/guide-keno'],
     isSoftwareTool: true,
     sitemapPriority: '0.9',
   },
@@ -113,6 +147,16 @@ export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
       'Configurez vos filtres Keno sur mesure : somme, pairs/impairs, dizaines, nombres premiers, séquences consécutives et critères issus de vos tirages CSV.',
     canonical: `${SITE_ORIGIN}/filtres`,
     breadcrumbName: 'Filtres avancés',
+    h1: 'Filtres avancés',
+    intro:
+      'Configurez vos filtres Keno sur mesure pour structurer vos combinaisons Keno selon la somme, la parité, les dizaines, les terminaisons, les écarts, les nombres premiers ou vos tirages historiques CSV importés.',
+    highlights: [
+      'Estimation en temps réel du nombre et du pourcentage de combinaisons conservées sur C(56, k).',
+      'Trois profils tactiques préconfigurés en un clic (Équilibre classique, Haute dispersion, Premiers & unités).',
+      'Numéros obligatoires, exclus, favoris et à éviter reliés directement au générateur et au réducteur.',
+      'Les filtres organisent vos préférences de jeu sans modifier la probabilité mathématique de tirage.',
+    ],
+    relatedLinks: ['/generateur', '/reducteur', '/statistiques', '/probabilites'],
     isSoftwareTool: true,
     sitemapPriority: '0.9',
   },
@@ -123,6 +167,16 @@ export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
       'Réduisez un ensemble de 4 à 56 numéros en un jeu optimisé pour couvrir un maximum de paires tout en maîtrisant votre budget. Export CSV, PDF et PNG.',
     canonical: `${SITE_ORIGIN}/reducteur`,
     breadcrumbName: 'Réducteur de grilles',
+    h1: 'Réducteur de grilles Keno',
+    intro:
+      'Transformez un large ensemble de 4 à 56 numéros en un nombre maîtrisé de combinaisons Keno grâce à un algorithme glouton maximisant la couverture des paires tout en limitant le chevauchement entre grilles.',
+    highlights: [
+      'Comparaison transparente entre jeu intégral et système réduit avec mesure réelle de couverture.',
+      'Réglage de la taille des grilles (4 à 10 numéros), de la quantité (1 à 250) et du chevauchement maximal.',
+      'Export direct de vos grilles réduites au format CSV, PDF ou Ticket PNG haute définition.',
+      'La réduction maîtrise le budget mais ne garantit aucun gain sans preuve combinatoire complète.',
+    ],
+    relatedLinks: ['/generateur', '/filtres', '/probabilites', '/analyseur'],
     isSoftwareTool: true,
     sitemapPriority: '0.9',
   },
@@ -133,6 +187,16 @@ export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
       'Importez l’historique officiel FDJ au format CSV : carte thermique des 56 numéros, fréquences, écarts, paires fréquentes et courbes chronologiques.',
     canonical: `${SITE_ORIGIN}/statistiques`,
     breadcrumbName: 'Statistiques et historique',
+    h1: 'Statistiques et historique des tirages Keno',
+    intro:
+      'Importez localement votre fichier CSV officiel FDJ (format 56 numéros) pour effectuer une analyse des tirages Keno : fréquences de sortie, écarts actuels et maximaux, carte thermique 1–56, paires fréquentes et courbes chronologiques.',
+    highlights: [
+      'Aucune donnée fictive : 100 % des statistiques Keno proviennent du fichier CSV importé dans votre navigateur.',
+      'Carte thermique interactive des 56 numéros avec raccourcis Top 16 fréquents et absents.',
+      'Bouton Tester sur chaque tirage CSV pour vérifier instantanément vos grilles sauvegardées.',
+      'Les fréquences passées sont purement descriptives et ne prédisent aucun tirage futur.',
+    ],
+    relatedLinks: ['/analyseur', '/filtres', '/arene', '/probabilites'],
     isSoftwareTool: true,
     sitemapPriority: '0.85',
   },
@@ -143,6 +207,16 @@ export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
       'Auditez une grille Keno de 4 à 10 numéros : indice d’équilibre, probabilités hypergéométriques exactes, simulation sur 10 000 tirages et backtest CSV.',
     canonical: `${SITE_ORIGIN}/analyseur`,
     breadcrumbName: 'Analyseur de grille',
+    h1: 'Analyseur de grille Keno',
+    intro:
+      'Réalisez une analyse mathématique complète d’une grille Keno de 4 à 10 numéros : somme, parité, dizaines, écarts, probabilités hypergéométriques exactes, simulation Keno Monte-Carlo jusqu’à 10 000 tirages et backtest sur votre historique CSV.',
+    highlights: [
+      'Indice d’équilibre structurel sur 100 avec fonction Équilibrer en un clic.',
+      'Tableau exact de la loi hypergéométrique et cotes 1 chance sur X pour chaque rang de correspondance.',
+      'Simulation Keno Monte-Carlo sur 1 000 ou 10 000 tirages indépendants et backtest historique CSV.',
+      'Outil informatif sans valeur prédictive : chaque combinaison reste équiprobable au tirage.',
+    ],
+    relatedLinks: ['/arene', '/statistiques', '/probabilites', '/generateur'],
     isSoftwareTool: true,
     sitemapPriority: '0.85',
   },
@@ -153,6 +227,16 @@ export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
       'Affrontez le hasard dans le Laboratoire de Duel Keno : comparez votre grille, un flash aléatoire et une grille équilibrée en direct ou sur vos CSV FDJ.',
     canonical: `${SITE_ORIGIN}/arene`,
     breadcrumbName: 'Arène de duel',
+    h1: 'Laboratoire de Duel Keno',
+    intro:
+      'Testez votre grille dans une simulation Keno interactive en direct : affrontez un flash aléatoire renouvelé à chaque tirage et une grille équilibrée de référence sur 30 à 3 650 tirages simulés ou sur votre historique CSV réel.',
+    highlights: [
+      'Courbe comparative animée de l’écart cumulé à l’espérance mathématique (k × 16 / 56 bons/tirage).',
+      'Bandeau en direct des 16 boules tirées, du Multiplicateur et des grands moments avec cotes exactes.',
+      'Palmarès personnel sauvegardé en local avec 5 badges mathématiques et export Carte PNG partageable.',
+      'Démonstration pédagogique de la variance aléatoire : aucune stratégie ne bat l’espérance théorique.',
+    ],
+    relatedLinks: ['/analyseur', '/statistiques', '/probabilites', '/generateur'],
     isSoftwareTool: true,
     sitemapPriority: '0.9',
     faqs: ARENA_FAQS,
@@ -164,7 +248,18 @@ export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
       'Explorez les probabilités exactes du nouveau Keno (16 numéros parmi 56) : loi hypergéométrique, dénombrement C(56,k) et limites des systèmes réducteurs.',
     canonical: `${SITE_ORIGIN}/probabilites`,
     breadcrumbName: 'Probabilités et mathématiques',
+    h1: 'Probabilités et mathématiques du nouveau Keno',
+    intro:
+      'Comprendre les probabilités Keno avec rigueur : loi hypergéométrique exacte P(X = j) = [C(k, j) × C(56 − k, 16 − j)] / C(56, 16), dénombrement des combinaisons Keno et C(56, 16) = 41 648 951 840 265 tirages équiprobables.',
+    highlights: [
+      'Calculateur interactif exact pour toutes les tailles de grille de 4 à 10 numéros.',
+      'Chaque numéro entre 1 et 56 possède exactement 16 chances sur 56 (28,57 %) de sortir par tirage.',
+      'Explication claire de la différence entre fréquence historique observée et probabilité théorique.',
+      'Aucun système réducteur ou filtre ne permet de prédire les tirages indépendants.',
+    ],
+    relatedLinks: ['/statistiques', '/analyseur', '/reducteur', '/arene', '/guide-keno'],
     isSoftwareTool: false,
+    isArticle: true,
     sitemapPriority: '0.85',
     faqs: PROBABILITES_FAQS,
   },
@@ -175,7 +270,18 @@ export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
       'Toutes les règles du nouveau Keno à 56 numéros : 16 boules tirées chaque soir à 20 h, grilles de 4 à 10 numéros, mises de 1 à 10 € et Multiplicateur.',
     canonical: `${SITE_ORIGIN}/guide-keno`,
     breadcrumbName: 'Guide du nouveau Keno',
+    h1: 'Guide complet du nouveau Keno (56 numéros)',
+    intro:
+      'Retrouvez toutes les règles officielles du nouveau Keno à 56 numéros : composition des grilles de 4 à 10 numéros, tirage quotidien unique à 20 h (16 numéros tirés), paliers de mises de 1 € à 10 € et fonctionnement de l’option Multiplicateur (x2, x3, x5).',
+    highlights: [
+      'Simulateur de coût de préparation selon le nombre de grilles, la mise unitaire et le Multiplicateur.',
+      'Rappel indépendant : aucune prise de jeu ni paiement sur Keno Optimizer.',
+      'Accès direct aux outils : générateur, filtres, réducteur, analyseur, statistiques et Arène de duel.',
+      'Réservé aux majeurs (18+) · Joueurs Info Service : 09 74 75 13 13.',
+    ],
+    relatedLinks: ['/generateur', '/analyseur', '/statistiques', '/reducteur', '/filtres', '/probabilites', '/arene'],
     isSoftwareTool: false,
+    isArticle: true,
     sitemapPriority: '0.8',
     faqs: GUIDE_FAQS,
   },
@@ -186,6 +292,14 @@ export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
       'Découvrez la démarche indépendante et mathématique de Keno Optimizer pour préparer et analyser vos grilles sans prédictions ni promesses irréalistes.',
     canonical: `${SITE_ORIGIN}/a-propos`,
     breadcrumbName: 'À propos',
+    h1: 'À propos de Keno Optimizer',
+    intro:
+      'Keno Optimizer est un outil Keno en ligne indépendant dédié à la préparation méthodique, au calcul combinatoire et à l’analyse statistique locale de fichiers CSV, sans prédictions ni affiliation FDJ.',
+    highlights: [
+      'Calculs exacts exécutés localement dans votre navigateur.',
+      'Transparence totale sur le hasard indépendant et la loi hypergéométrique.',
+    ],
+    relatedLinks: ['/generateur', '/probabilites', '/jeu-responsable', '/contact'],
     isSoftwareTool: false,
     sitemapPriority: '0.6',
   },
@@ -196,6 +310,14 @@ export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
       'Contactez l’équipe Keno Optimizer pour toute question technique sur le générateur, les filtres avancés, le réducteur ou l’import de fichiers CSV FDJ.',
     canonical: `${SITE_ORIGIN}/contact`,
     breadcrumbName: 'Contact',
+    h1: 'Contact',
+    intro:
+      'Une question technique sur le générateur de grilles Keno, les filtres avancés, le réducteur, l’Arène de duel ou l’import CSV ? Retrouvez nos informations de contact et d’assistance.',
+    highlights: [
+      'Signalement de bugs techniques ou de compatibilité CSV FDJ.',
+      'Aucune demande de conseil de jeu ou de prédiction de numéros.',
+    ],
+    relatedLinks: ['/a-propos', '/guide-keno', '/jeu-responsable'],
     isSoftwareTool: false,
     sitemapPriority: '0.5',
   },
@@ -206,6 +328,14 @@ export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
       'Keno Optimizer est un atelier indépendant non affilié à la FDJ. Rappels sur l’aléa des tirages et ressources d’aide Joueurs Info Service (09 74 75 13 13).',
     canonical: `${SITE_ORIGIN}/jeu-responsable`,
     breadcrumbName: 'Jeu responsable',
+    h1: 'Jeu responsable (18+)',
+    intro:
+      'Le Keno est un jeu de hasard comportant des risques : endettement, isolement, dépendance. Site réservé aux personnes majeures (18+). Pour toute aide, appelez Joueurs Info Service au 09 74 75 13 13 (appel non surtaxé).',
+    highlights: [
+      'Aucun outil mathématique ne garantit de gain ni ne prédit les tirages.',
+      'Outil indépendant non affilié à la Française des Jeux.',
+    ],
+    relatedLinks: ['/probabilites', '/guide-keno', '/mentions-legales'],
     isSoftwareTool: false,
     sitemapPriority: '0.6',
   },
@@ -216,6 +346,14 @@ export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
       'Consultez les mentions légales de Keno Optimizer : plateforme mathématique indépendante, sans validation de mise ni affiliation à la Française des Jeux.',
     canonical: `${SITE_ORIGIN}/mentions-legales`,
     breadcrumbName: 'Mentions légales',
+    h1: 'Mentions légales',
+    intro:
+      'Informations légales, cadre d’utilisation et absence d’affiliation à la Française des Jeux pour la plateforme Keno Optimizer (https://www.kenooptimizer.online/).',
+    highlights: [
+      'Service purement informatif et mathématique, sans prise de jeu ni paiement.',
+      'Site réservé aux personnes majeures (18+).',
+    ],
+    relatedLinks: ['/confidentialite', '/jeu-responsable', '/contact'],
     isSoftwareTool: false,
     sitemapPriority: '0.4',
   },
@@ -226,6 +364,14 @@ export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
       'Politique de confidentialité de Keno Optimizer : calculs et import CSV exécutés localement dans votre navigateur sans stockage serveur de vos grilles.',
     canonical: `${SITE_ORIGIN}/confidentialite`,
     breadcrumbName: 'Politique de confidentialité',
+    h1: 'Politique de confidentialité',
+    intro:
+      'Les calculs combinatoires, vos grilles sauvegardées dans le Carnet et l’import de fichiers CSV sont traités localement dans votre navigateur sans stockage serveur.',
+    highlights: [
+      'Aucune revente de données personnelles et gestion transparente des préférences cookies.',
+      'Conformité RGPD et conservation locale révocable à tout moment.',
+    ],
+    relatedLinks: ['/mentions-legales', '/jeu-responsable', '/contact'],
     isSoftwareTool: false,
     sitemapPriority: '0.4',
   },
@@ -313,12 +459,13 @@ export function buildSchemaGraphJsonLd(slug: PageSlug): string {
 
   if (meta.isSoftwareTool) {
     graph.push({
-      '@type': 'SoftwareApplication',
+      '@type': ['WebApplication', 'SoftwareApplication'],
       '@id': `${SITE_ORIGIN}/#software`,
       name: SITE_NAME,
       url: `${SITE_ORIGIN}/`,
       applicationCategory: 'UtilitiesApplication',
       operatingSystem: 'Web',
+      browserRequirements: 'JavaScript',
       inLanguage: 'fr-FR',
       isAccessibleForFree: true,
       description:
@@ -337,6 +484,26 @@ export function buildSchemaGraphJsonLd(slug: PageSlug): string {
         price: '0',
         priceCurrency: 'EUR',
       },
+      publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+    });
+  }
+
+  if (meta.isArticle) {
+    graph.push({
+      '@type': 'Article',
+      '@id': `${meta.canonical}#article`,
+      headline: meta.h1,
+      name: meta.title,
+      description: meta.description,
+      inLanguage: 'fr-FR',
+      mainEntityOfPage: { '@id': `${meta.canonical}#webpage` },
+      image: {
+        '@type': 'ImageObject',
+        url: OG_IMAGE_URL,
+        width: 1200,
+        height: 630,
+      },
+      author: { '@id': `${SITE_ORIGIN}/#organization` },
       publisher: { '@id': `${SITE_ORIGIN}/#organization` },
     });
   }
@@ -436,6 +603,55 @@ function escapeHtmlText(val: string): string {
   return val.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+// Semantic pre-rendered HTML inside #root with ZERO nested <div> elements so the
+// replacement regex stays 100% idempotent even when re-run at SSR time.
+// Replaced instantaneously on client boot via createRoot(...).render(<App />).
+function buildPrerenderedRootFallbackHtml(slug: PageSlug): string {
+  const meta = PAGE_SEO_CONFIG[slug];
+  const primaryLinks: PageSlug[] = [
+    '/',
+    '/generateur',
+    '/filtres',
+    '/reducteur',
+    '/statistiques',
+    '/analyseur',
+    '/arene',
+    '/probabilites',
+    '/guide-keno',
+  ];
+
+  const navItems = primaryLinks
+    .map((p) => `<a href="${p}">${escapeHtmlText(PAGE_SEO_CONFIG[p].breadcrumbName)}</a>`)
+    .join(' · ');
+
+  const highlightsHtml = meta.highlights
+    .map((item) => `<li>${escapeHtmlText(item)}</li>`)
+    .join('');
+
+  const relatedHtml = meta.relatedLinks
+    .map((p) => `<li><a href="${p}">${escapeHtmlText(PAGE_SEO_CONFIG[p].title)}</a></li>`)
+    .join('');
+
+  const faqsHtml =
+    meta.faqs && meta.faqs.length > 0
+      ? `<section><h2>Questions fréquentes</h2>${meta.faqs
+          .map((f) => `<article><h3>${escapeHtmlText(f.q)}</h3><p>${escapeHtmlText(f.a)}</p></article>`)
+          .join('')}</section>`
+      : '';
+
+  return [
+    `<header><nav aria-label="Navigation principale">${navItems}</nav></header>`,
+    `<main>`,
+    `<h1>${escapeHtmlText(meta.h1)}</h1>`,
+    `<p>${escapeHtmlText(meta.intro)}</p>`,
+    `<section><h2>Fonctionnalités et principes</h2><ul>${highlightsHtml}</ul></section>`,
+    faqsHtml,
+    `<section><h2>Pages liées sur Keno Optimizer</h2><ul>${relatedHtml}</ul></section>`,
+    `</main>`,
+    `<footer><p>Site réservé aux personnes majeures (18+). Jouer comporte des risques : 09 74 75 13 13 — Joueurs Info Service. Outil indépendant non affilié à la FDJ.</p><nav aria-label="Informations légales"><a href="/a-propos">À propos</a> · <a href="/contact">Contact</a> · <a href="/jeu-responsable">Jeu responsable</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="/confidentialite">Confidentialité</a></nav></footer>`,
+  ].join('');
+}
+
 export function injectRouteSeoIntoHtml(html: string, slug: PageSlug, isNotFound = false): string {
   const meta = PAGE_SEO_CONFIG[slug];
   const jsonLd = buildSchemaGraphJsonLd(slug);
@@ -494,6 +710,10 @@ export function injectRouteSeoIntoHtml(html: string, slug: PageSlug, isNotFound 
   out = out.replace(
     /<script\s+type="application\/ld\+json"\s+id="keno-seo-jsonld">[\s\S]*?<\/script>/i,
     `<script type="application/ld+json" id="keno-seo-jsonld">${jsonLd}</script>`,
+  );
+  out = out.replace(
+    /<div id="root">[\s\S]*?<\/div>/i,
+    `<div id="root">${buildPrerenderedRootFallbackHtml(slug)}</div>`,
   );
 
   return out;

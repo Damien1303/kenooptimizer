@@ -308,22 +308,28 @@ export const FiltresPage: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-4 text-sm">
-            <button
-              type="button"
-              onClick={() => applyAndNavigate('/generateur')}
+            <a
+              href="/generateur"
+              onClick={(e) => {
+                e.preventDefault();
+                applyAndNavigate('/generateur');
+              }}
               className="inline-flex items-center gap-1.5 text-teal-700 hover:text-teal-600 dark:text-[#36D6D0] dark:hover:text-[#6EE7E2] font-medium cursor-pointer"
             >
               <span>Utiliser dans le générateur</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => applyAndNavigate('/reducteur')}
+            </a>
+            <a
+              href="/reducteur"
+              onClick={(e) => {
+                e.preventDefault();
+                applyAndNavigate('/reducteur');
+              }}
               className="inline-flex items-center gap-1.5 text-amber-700 hover:text-amber-600 dark:text-[#D8BD83] dark:hover:text-[#E9D3A3] font-medium cursor-pointer"
             >
               <span>Utiliser dans le réducteur</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -797,13 +803,16 @@ export const FiltresPage: React.FC = () => {
               Aucun tirage CSV n&apos;est encore importé. Importez votre historique pour activer les
               critères sur les fréquences passées et les absences.
             </p>
-            <button
-              type="button"
-              onClick={() => navigate('/statistiques')}
+            <a
+              href="/statistiques"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/statistiques');
+              }}
               className="glass-btn-secondary self-start sm:self-center px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0"
             >
               Importer un fichier CSV
-            </button>
+            </a>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -892,6 +901,67 @@ export const FiltresPage: React.FC = () => {
             </div>
           </div>
         )}
+      </section>
+
+      <section className="glass-surface rounded-[20px] p-6 space-y-4">
+        <h2 className="text-lg sm:text-xl font-display font-semibold text-slate-900 dark:text-[#F4F7FA]">
+          Comprendre les filtres Keno et leurs limites mathématiques
+        </h2>
+        <p className="text-sm text-slate-700 dark:text-[#9AA8B8] leading-relaxed">
+          Les filtres Keno permettent de restreindre l&apos;ensemble combinatoire{' '}
+          <span className="font-mono">C(56, k)</span> selon quatre familles de critères : la
+          répartition numérique (somme, parité, petits/grands, dizaines, suites et écarts), les
+          propriétés mathématiques (nombres premiers, multiples de 3 ou 5, zones, terminaisons),
+          vos sélections personnalisées (numéros obligatoires, exclus, favoris ou à éviter) et, en
+          option, les fréquences de votre historique CSV importé.
+        </p>
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-[#9AA8B8] leading-relaxed">
+          Le taux de rétention estimé mesure uniquement la proportion de combinaisons satisfaisant
+          vos règles. Aucun filtre ne modifie l&apos;équiprobabilité des tirages futurs ni ne permet
+          de prédire les numéros gagnants.
+        </p>
+        <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-sm">
+          <a
+            href="/generateur"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/generateur');
+            }}
+            className="font-medium text-teal-700 hover:text-teal-600 dark:text-[#36D6D0] dark:hover:text-[#6EE7E2] underline underline-offset-4"
+          >
+            Générateur de grilles Keno
+          </a>
+          <a
+            href="/reducteur"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/reducteur');
+            }}
+            className="font-medium text-amber-700 hover:text-amber-600 dark:text-[#D8BD83] dark:hover:text-[#E9D3A3] underline underline-offset-4"
+          >
+            Réducteur Keno
+          </a>
+          <a
+            href="/statistiques"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/statistiques');
+            }}
+            className="font-medium text-slate-700 hover:text-slate-900 dark:text-[#F4F7FA]/85 dark:hover:text-white underline underline-offset-4"
+          >
+            Statistiques CSV
+          </a>
+          <a
+            href="/probabilites"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/probabilites');
+            }}
+            className="font-medium text-slate-700 hover:text-slate-900 dark:text-[#F4F7FA]/85 dark:hover:text-white underline underline-offset-4"
+          >
+            Probabilités Keno
+          </a>
+        </div>
       </section>
 
       <AdSlot placement="tool" />

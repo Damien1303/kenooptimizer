@@ -86,25 +86,31 @@ export const HomePage: React.FC = () => {
               avancés. Testez directement le studio express à côté avant d&apos;exporter vos grilles.
             </p>
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
-              <button
-                type="button"
+              <a
+                href="/generateur"
                 onMouseEnter={() => prefetchRoute('/generateur')}
                 onFocus={() => prefetchRoute('/generateur')}
-                onClick={() => navigate('/generateur')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/generateur');
+                }}
                 className="glass-btn-primary inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold cursor-pointer whitespace-nowrap shrink-0"
               >
                 <span>Générer mes grilles</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
+              </a>
+              <a
+                href="/reducteur"
                 onMouseEnter={() => prefetchRoute('/reducteur')}
                 onFocus={() => prefetchRoute('/reducteur')}
-                onClick={() => navigate('/reducteur')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/reducteur');
+                }}
                 className="glass-btn-secondary inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold cursor-pointer whitespace-nowrap shrink-0"
               >
                 <span>Découvrir le réducteur</span>
-              </button>
+              </a>
             </div>
             <p className="text-xs text-slate-600 dark:text-[#9AA8B8] pt-1">
               Univers mathématique :{' '}
@@ -140,16 +146,19 @@ export const HomePage: React.FC = () => {
               fluidement de l&apos;exploration statistique à l&apos;export de vos grilles.
             </p>
           </div>
-          <button
-            type="button"
+          <a
+            href="/analyseur"
             onMouseEnter={() => prefetchRoute('/analyseur')}
             onFocus={() => prefetchRoute('/analyseur')}
-            onClick={() => navigate('/analyseur')}
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/analyseur');
+            }}
             className="self-start sm:self-auto inline-flex items-center gap-2 text-sm font-medium text-teal-700 hover:text-teal-600 dark:text-[#36D6D0] dark:hover:text-[#6EE7E2] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <SearchCheck className="w-4 h-4" />
             <span>Tester l&apos;analyseur de grille</span>
-          </button>
+          </a>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -176,15 +185,18 @@ export const HomePage: React.FC = () => {
                 </div>
 
                 <div>
-                  <button
-                    type="button"
+                  <a
+                    href={tool.to}
                     onFocus={() => prefetchRoute(tool.to)}
-                    onClick={() => navigate(tool.to)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigate(tool.to);
+                    }}
                     className="inline-flex items-center gap-2 text-sm font-semibold text-amber-700 hover:text-amber-600 dark:text-[#D8BD83] dark:hover:text-[#E9D3A3] transition-colors cursor-pointer"
                   >
                     <span>{tool.cta}</span>
                     <ArrowRight className="w-4 h-4" />
-                  </button>
+                  </a>
                 </div>
               </div>
             );

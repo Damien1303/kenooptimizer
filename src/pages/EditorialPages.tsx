@@ -266,7 +266,7 @@ export const MentionsLegalesPage: React.FC = () => {
           <p>
             Keno Optimizer (accessible à l&apos;adresse{' '}
             <span className="font-mono text-slate-900 dark:text-[#F4F7FA]">
-              https://kenooptimizer.online/
+              https://www.kenooptimizer.online/
             </span>
             ) est un outil logiciel en ligne dédié au calcul combinatoire, au filtrage et à
             l&apos;analyse statistique locale de fichiers CSV. Le site ne propose aucune prise de

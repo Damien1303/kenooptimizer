@@ -83,7 +83,7 @@ function sanitizeContext(raw: unknown): SafeAppContext {
 function buildSystemInstruction(currentPage: PageSlug, ctx: SafeAppContext): string {
   const pageMeta = PAGE_SEO_CONFIG[currentPage];
   return [
-    `Tu es l'assistant pédagogique officiel de **Keno Optimizer** (https://kenooptimizer.online/), un guide interactif francophone clair, précis et bienveillant.`,
+    `Tu es l'assistant pédagogique officiel de **Keno Optimizer** (https://www.kenooptimizer.online/), un guide interactif francophone clair, précis et bienveillant.`,
     ``,
     `CONTEXTE ACTUEL DE L'UTILISATEUR :`,
     `- Page consultée : ${pageMeta.breadcrumbName} (${currentPage})`,

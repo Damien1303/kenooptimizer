@@ -242,6 +242,38 @@ export const ProbabilitesPage: React.FC = () => {
               grilles réduit proportionnellement l&apos;espace couvert. Sauf jeu intégral ou preuve
               combinatoire de rang inférieur, aucune garantie de gain n&apos;existe.
             </p>
+            <div className="flex flex-wrap gap-x-4 gap-y-2 pt-2 text-xs sm:text-sm">
+              <a
+                href="/analyseur"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/analyseur');
+                }}
+                className="text-teal-700 dark:text-[#36D6D0] font-medium underline underline-offset-4"
+              >
+                Analyseur de grille
+              </a>
+              <a
+                href="/arene"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/arene');
+                }}
+                className="text-amber-700 dark:text-[#D8BD83] font-medium underline underline-offset-4"
+              >
+                Arène de simulation
+              </a>
+              <a
+                href="/generateur"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/generateur');
+                }}
+                className="text-slate-700 dark:text-[#F4F7FA]/85 font-medium underline underline-offset-4"
+              >
+                Générateur de grilles
+              </a>
+            </div>
           </div>
         </div>
       </section>

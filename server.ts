@@ -33,7 +33,7 @@ async function startServer() {
   app.set('trust proxy', true);
   app.disable('x-powered-by');
 
-  // 1. Canonical domain & HTTPS 301 redirects for kenooptimizer.online
+  // 1. Canonical domain & HTTPS 301 redirects for www.kenooptimizer.online
   app.use((req, res, next) => {
     const rawHost = (req.headers['x-forwarded-host'] as string | undefined) ?? req.headers.host ?? '';
     const host = rawHost.split(',')[0].trim().toLowerCase().replace(/:\d+$/, '');
@@ -42,10 +42,10 @@ async function startServer() {
       .trim()
       .toLowerCase();
 
-    if (host === 'www.kenooptimizer.online') {
+    if (host === 'kenooptimizer.online') {
       return res.redirect(301, `${SITE_ORIGIN}${req.originalUrl}`);
     }
-    if (host === 'kenooptimizer.online' && proto === 'http') {
+    if (host === 'www.kenooptimizer.online' && proto === 'http') {
       return res.redirect(301, `${SITE_ORIGIN}${req.originalUrl}`);
     }
     next();

@@ -190,6 +190,39 @@ export const GuideKenoPage: React.FC = () => {
             <span>Probabilités Keno</span>
             <ArrowRight className="w-4 h-4" />
           </a>
+          <a
+            href="/analyseur"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/analyseur');
+            }}
+            className="inline-flex items-center gap-2 text-sm font-semibold text-teal-700 hover:text-teal-600 dark:text-[#36D6D0] dark:hover:text-[#6EE7E2]"
+          >
+            <span>Analyseur de grille</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
+          <a
+            href="/statistiques"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/statistiques');
+            }}
+            className="inline-flex items-center gap-2 text-sm font-semibold text-amber-700 hover:text-amber-600 dark:text-[#D8BD83] dark:hover:text-[#E9D3A3]"
+          >
+            <span>Statistiques CSV</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
+          <a
+            href="/arene"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/arene');
+            }}
+            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-slate-900 dark:text-[#F4F7FA]/85 dark:hover:text-white"
+          >
+            <span>Arène de Duel</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
         </div>
       </section>
 

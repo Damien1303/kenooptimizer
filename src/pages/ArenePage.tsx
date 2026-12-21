@@ -1318,6 +1318,53 @@ export const ArenePage: React.FC = () => {
         </section>
       </div>
 
+      {/* Internal Links */}
+      <nav aria-label="Outils associés" className="glass-surface rounded-[20px] p-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+        <span className="text-xs font-medium text-slate-600 dark:text-[#9AA8B8]">
+          Explorer aussi :
+        </span>
+        <a
+          href="/generateur"
+          onClick={(e) => {
+            e.preventDefault();
+            navigate('/generateur');
+          }}
+          className="font-medium text-teal-700 hover:text-teal-600 dark:text-[#36D6D0] dark:hover:text-[#6EE7E2] underline underline-offset-4"
+        >
+          Générateur de grilles
+        </a>
+        <a
+          href="/analyseur"
+          onClick={(e) => {
+            e.preventDefault();
+            navigate('/analyseur');
+          }}
+          className="font-medium text-amber-700 hover:text-amber-600 dark:text-[#D8BD83] dark:hover:text-[#E9D3A3] underline underline-offset-4"
+        >
+          Analyseur de grille
+        </a>
+        <a
+          href="/statistiques"
+          onClick={(e) => {
+            e.preventDefault();
+            navigate('/statistiques');
+          }}
+          className="font-medium text-slate-700 hover:text-slate-900 dark:text-[#F4F7FA]/85 dark:hover:text-white underline underline-offset-4"
+        >
+          Statistiques CSV
+        </a>
+        <a
+          href="/probabilites"
+          onClick={(e) => {
+            e.preventDefault();
+            navigate('/probabilites');
+          }}
+          className="font-medium text-slate-700 hover:text-slate-900 dark:text-[#F4F7FA]/85 dark:hover:text-white underline underline-offset-4"
+        >
+          Probabilités Keno
+        </a>
+      </nav>
+
       {/* SEO FAQ */}
       <section className="space-y-5">
         <h2 className="text-2xl font-display font-bold text-slate-900 dark:text-[#F4F7FA]">
