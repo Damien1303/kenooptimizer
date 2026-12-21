@@ -80,12 +80,20 @@ export const HomeArenaTeaser: React.FC = () => {
       return d;
     };
 
+    const playerPath = toPath((s) => s.playerCumulHits - s.expectedCumulHits);
+    const lastX = (padX + innerW).toFixed(1);
+    const midY = padY + innerH / 2;
+    const playerAreaPath = playerPath ? `${playerPath} L ${lastX} ${midY} L ${padX} ${midY} Z` : '';
+
     return {
       w,
       h,
       padX,
-      midY: padY + innerH / 2,
-      playerPath: toPath((s) => s.playerCumulHits - s.expectedCumulHits),
+      padY,
+      innerH,
+      midY,
+      playerPath,
+      playerAreaPath,
       randomPath: toPath((s) => s.randomCumulHits - s.expectedCumulHits),
       balancedPath: toPath((s) => s.balancedCumulHits - s.expectedCumulHits),
     };
@@ -168,42 +176,82 @@ export const HomeArenaTeaser: React.FC = () => {
             </span>
           </div>
 
-          <div className="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-slate-50/70 dark:bg-[#0B111C]/70 p-2">
+          <div className="studio-tray rounded-2xl p-2.5 sm:p-3">
             <svg
               viewBox={`0 0 ${chart.w} ${chart.h}`}
               className="w-full h-auto block"
               role="img"
               aria-label="Aperçu graphique du duel sur 365 tirages"
             >
+              <defs>
+                <linearGradient id="arenaTeaserArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop
+                    offset="0%"
+                    stopColor={isDark ? '#36D6D0' : '#0D9488'}
+                    stopOpacity={isDark ? '0.28' : '0.22'}
+                  />
+                  <stop
+                    offset="100%"
+                    stopColor={isDark ? '#36D6D0' : '#0D9488'}
+                    stopOpacity="0"
+                  />
+                </linearGradient>
+                <filter id="arenaPlayerGlow" x="-5%" y="-20%" width="110%" height="140%">
+                  <feGaussianBlur stdDeviation="2.5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              {/* Faint horizontal reference lines */}
+              {[0.25, 0.75].map((ratio) => (
+                <line
+                  key={ratio}
+                  x1={chart.padX}
+                  x2={chart.w - chart.padX}
+                  y1={chart.padY + chart.innerH * ratio}
+                  y2={chart.padY + chart.innerH * ratio}
+                  stroke={isDark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.06)'}
+                  strokeWidth="1"
+                />
+              ))}
               <line
                 x1={chart.padX}
                 x2={chart.w - chart.padX}
                 y1={chart.midY}
                 y2={chart.midY}
-                stroke={isDark ? 'rgba(255,255,255,0.22)' : 'rgba(15,23,42,0.26)'}
+                stroke={isDark ? 'rgba(255,255,255,0.26)' : 'rgba(15,23,42,0.28)'}
                 strokeWidth="1"
                 strokeDasharray="5 5"
               />
+              {chart.playerAreaPath && (
+                <path d={chart.playerAreaPath} fill="url(#arenaTeaserArea)" />
+              )}
               <path
                 d={chart.balancedPath}
                 fill="none"
-                stroke={isDark ? '#94A3B8' : '#64748B'}
-                strokeWidth="2"
+                stroke={isDark ? 'rgba(148,163,184,0.85)' : '#64748B'}
+                strokeWidth="1.8"
                 strokeLinejoin="round"
+                strokeLinecap="round"
               />
               <path
                 d={chart.randomPath}
                 fill="none"
-                stroke={isDark ? '#D8BD83' : '#B45309'}
+                stroke={isDark ? '#E4C98F' : '#B45309'}
                 strokeWidth="2.2"
                 strokeLinejoin="round"
+                strokeLinecap="round"
               />
               <path
                 d={chart.playerPath}
                 fill="none"
-                stroke={isDark ? '#36D6D0' : '#0D9488'}
+                stroke={isDark ? '#4AE3DD' : '#0D9488'}
                 strokeWidth="2.8"
                 strokeLinejoin="round"
+                strokeLinecap="round"
+                filter={isDark ? 'url(#arenaPlayerGlow)' : undefined}
               />
             </svg>
           </div>

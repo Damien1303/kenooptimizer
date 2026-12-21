@@ -1,10 +1,13 @@
-import React, { useState } from 'react';
-import { Bookmark, Menu, Moon, Sun, X } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Bookmark, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { prefetchRoute } from '@/src/App';
+import { CommandPalette } from '@/src/components/CommandPalette';
+import { ConstellationCanvas } from '@/src/components/ConstellationCanvas';
 import { CookieBanner } from '@/src/components/CookieBanner';
 import { KenoGuideBot } from '@/src/components/KenoGuideBot';
 import { Logo } from '@/src/components/Logo';
 import { SavedGridsDrawer } from '@/src/components/SavedGridsDrawer';
+import { ScrollProgressRail, SpotlightLayer } from '@/src/components/SpotlightLayer';
 import { useKeno } from '@/src/context/KenoContext';
 import { PAGE_SEO_CONFIG } from '@/src/lib/seoConfig';
 import type { PageSlug } from '@/src/types/keno';
@@ -61,6 +64,18 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     setVaultOpen,
   } = useKeno();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((v) => !v);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const handleNav = (to: PageSlug) => {
     setMobileMenuOpen(false);
@@ -69,13 +84,26 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
   return (
     <div className="min-h-screen flex flex-col text-slate-900 dark:text-[#F4F7FA]">
+      <ConstellationCanvas />
+      <ScrollProgressRail />
+      <SpotlightLayer />
       {/* Top 18+ Regulatory Strip + Day/Night Switch */}
-      <div className="border-b border-slate-200/80 dark:border-white/[0.06] bg-white/55 dark:bg-[#080B12]/70 backdrop-blur-md">
+      <div className="relative z-20 border-b border-slate-200/80 dark:border-white/[0.06] bg-white/55 dark:bg-[#080B12]/70 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between gap-4 text-xs">
           <p className="font-medium text-slate-700 dark:text-[#9AA8B8]">
             Site réservé aux personnes majeures (18+)
           </p>
           <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setPaletteOpen(true)}
+              aria-label="Ouvrir la recherche rapide (Ctrl+K)"
+              className="glass-btn-secondary inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap shrink-0"
+            >
+              <Search className="w-3.5 h-3.5 text-teal-700 dark:text-[#36D6D0]" aria-hidden="true" />
+              <span className="hidden sm:inline">Accès rapide</span>
+              <span className="hidden md:inline font-mono text-[10px] opacity-65">⌘K</span>
+            </button>
             <button
               type="button"
               onClick={() => setVaultOpen(true)}
@@ -119,10 +147,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             }}
             className="flex items-center gap-3 text-base sm:text-lg font-display font-bold tracking-tight text-slate-900 dark:text-[#F4F7FA] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#36D6D0] rounded-xl"
           >
-            <span className="inline-flex items-center justify-center p-1 rounded-xl bg-white/80 dark:bg-white/[0.08] border border-slate-200/80 dark:border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]">
+            <span className="inline-flex items-center justify-center p-1 rounded-xl bg-gradient-to-br from-white/95 to-slate-100/80 dark:from-white/[0.12] dark:to-white/[0.04] border border-slate-200/90 dark:border-white/20 shadow-[0_4px_12px_-6px_rgba(13,148,136,0.3),inset_0_1px_0_rgba(255,255,255,0.6)]">
               <Logo className="w-7 h-7 shrink-0" />
             </span>
-            <span>Keno Optimizer</span>
+            <span className="tracking-[-0.02em]">Keno Optimizer</span>
           </a>
 
           {/* Zone 2: Concise single-line text links */}
@@ -139,10 +167,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                     e.preventDefault();
                     handleNav(item.to);
                   }}
-                  className={`relative text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 py-1.5 border-b-2 ${
+                  className={`relative text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 py-2 ${
                     isActive
-                      ? 'text-teal-700 dark:text-[#36D6D0] border-teal-600 dark:border-[#36D6D0]'
-                      : 'text-slate-600 dark:text-[#9AA8B8] border-transparent hover:text-slate-950 dark:hover:text-[#F4F7FA] hover:border-slate-300 dark:hover:border-white/25'
+                      ? 'nav-active-bar text-teal-800 dark:text-[#4AE3DD]'
+                      : 'text-slate-600 dark:text-[#9AA8B8] hover:text-slate-950 dark:hover:text-[#F4F7FA]'
                   }`}
                 >
                   {item.label}
@@ -218,7 +246,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       </header>
 
       {/* Main Viewport */}
-      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <main className="relative z-10 flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         <div key={currentPage} className="animate-page-enter">
           {currentPage !== '/' && (
             <nav
@@ -249,7 +277,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       </main>
 
       {/* Structured Liquid Glass Footer */}
-      <footer className="border-t border-slate-200/80 dark:border-white/[0.08] bg-white/50 dark:bg-[#080B12]/75 backdrop-blur-xl mt-16">
+      <footer className="relative z-10 border-t border-slate-200/80 dark:border-white/[0.08] bg-white/50 dark:bg-[#080B12]/75 backdrop-blur-xl mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
           {/* Mandatory Responsible Gaming Notice */}
           <div className="glass-surface rounded-2xl px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs sm:text-sm">
@@ -401,6 +429,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         </div>
       </footer>
 
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
       <SavedGridsDrawer />
       <KenoGuideBot />
       <CookieBanner />

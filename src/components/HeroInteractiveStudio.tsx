@@ -275,7 +275,8 @@ export const HeroInteractiveStudio: React.FC = () => {
   };
 
   return (
-    <div className="glass-panel rounded-[24px] p-5 sm:p-6 flex flex-col justify-between space-y-5">
+    <div className="prism-frame">
+      <div className="glass-panel rounded-[25.5px] p-5 sm:p-6 flex flex-col justify-between space-y-5 overflow-hidden">
       {/* Header + Audio & Balance Mode Switch */}
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200/80 dark:border-white/[0.09] pb-4">
         <div className="space-y-0.5">
@@ -374,7 +375,7 @@ export const HeroInteractiveStudio: React.FC = () => {
       </div>
 
       {/* Interactive Spherical Keno Balls + Balance Meter */}
-      <div className="glass-surface rounded-2xl p-3.5 sm:p-4 space-y-3.5">
+      <div className="studio-tray rounded-2xl p-4 space-y-4">
         <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
           {grid.map((num) => {
             const isHit = simDraw !== null && revealedSet.has(num);
@@ -423,9 +424,9 @@ export const HeroInteractiveStudio: React.FC = () => {
               </span>
             </div>
           </div>
-          <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
+          <div className="h-2 w-full rounded-full bg-slate-200/90 dark:bg-white/[0.08] overflow-hidden p-[1px]">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-teal-500 to-amber-400 dark:from-[#36D6D0] dark:to-[#D8BD83] transition-all duration-300"
+              className="h-full rounded-full bg-gradient-to-r from-teal-500 via-teal-400 to-amber-400 dark:from-[#36D6D0] dark:via-[#6EE7E2] dark:to-[#E4C98F] shadow-[0_0_10px_rgba(54,214,208,0.45)] transition-all duration-300"
               style={{ width: `${balance.score}%` }}
             />
           </div>
@@ -482,7 +483,7 @@ export const HeroInteractiveStudio: React.FC = () => {
 
       {/* Live Simulated 16-Number Draw Results */}
       {simDraw && (
-        <div className="glass-surface rounded-2xl p-3.5 space-y-2.5 border-amber-500/25 dark:border-[#D8BD83]/25">
+        <div className="studio-tray rounded-2xl p-3.5 space-y-2.5 border-amber-500/30 dark:border-[#D8BD83]/30">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-display font-semibold text-slate-900 dark:text-[#F4F7FA]">
               {isRevealing ? 'Tirage en cours… ' : 'Résultat simulé : '}
@@ -594,6 +595,7 @@ export const HeroInteractiveStudio: React.FC = () => {
             Lois
           </button>
         </div>
+      </div>
       </div>
     </div>
   );

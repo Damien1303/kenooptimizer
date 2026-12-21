@@ -110,7 +110,7 @@ export const HomeReducerShowcase: React.FC = () => {
               max={28}
               value={poolSize}
               onChange={(e) => setPoolSize(Number(e.target.value))}
-              className="w-full accent-teal-600 dark:accent-[#36D6D0] cursor-pointer"
+              className="keno-slider"
             />
             <div className="flex justify-between text-[11px] font-mono text-slate-500 dark:text-[#9AA8B8]">
               <span>8 n°</span>
@@ -140,7 +140,7 @@ export const HomeReducerShowcase: React.FC = () => {
                 max={10}
                 value={safeGridSize}
                 onChange={(e) => setGridSize(Number(e.target.value))}
-                className="w-full accent-teal-600 dark:accent-[#36D6D0] cursor-pointer"
+                className="keno-slider"
               />
             </div>
 
@@ -164,7 +164,7 @@ export const HomeReducerShowcase: React.FC = () => {
                 step={5}
                 value={targetGrids}
                 onChange={(e) => setTargetGrids(Number(e.target.value))}
-                className="w-full accent-amber-600 dark:accent-[#D8BD83] cursor-pointer"
+                className="keno-slider keno-slider-gold"
               />
             </div>
           </div>
@@ -224,7 +224,7 @@ export const HomeReducerShowcase: React.FC = () => {
             </div>
           </div>
 
-          <div className="glass-surface rounded-2xl p-5 space-y-3 border-teal-500/35 dark:border-[#36D6D0]/35">
+          <div className="relative overflow-hidden rounded-2xl p-5 space-y-3 border border-teal-500/40 dark:border-[#36D6D0]/40 bg-gradient-to-br from-teal-500/[0.09] via-white/80 to-amber-400/[0.08] dark:from-[#36D6D0]/[0.14] dark:via-[#122033]/85 dark:to-[#D8BD83]/[0.08] shadow-[0_16px_36px_-18px_rgba(13,148,136,0.3),inset_0_1px_0_rgba(255,255,255,0.65)] dark:shadow-[0_18px_42px_-18px_rgba(54,214,208,0.28),inset_0_1px_0_rgba(255,255,255,0.18)]">
             <div className="flex items-center justify-between gap-2">
               <p className="text-xs font-semibold text-teal-700 dark:text-[#36D6D0]">
                 Avec Réducteur Keno Optimizer

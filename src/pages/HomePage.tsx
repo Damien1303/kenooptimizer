@@ -10,9 +10,12 @@ import {
 } from 'lucide-react';
 import { prefetchRoute } from '@/src/App';
 import { AdSlot } from '@/src/components/AdSlot';
+import { ChaosSimulatorWall } from '@/src/components/ChaosSimulatorWall';
 import { HeroInteractiveStudio } from '@/src/components/HeroInteractiveStudio';
+import { HeroOrbitalVisual } from '@/src/components/HeroOrbitalVisual';
 import { HomeArenaTeaser } from '@/src/components/HomeArenaTeaser';
 import { HomeReducerShowcase } from '@/src/components/HomeReducerShowcase';
+import { OpticalConstellation } from '@/src/components/OpticalConstellation';
 import { useKeno } from '@/src/context/KenoContext';
 import { TOTAL_KENO_DRAWS, formatBigIntFr } from '@/src/lib/kenoMath';
 import { HOME_FAQS } from '@/src/lib/seoConfig';
@@ -73,13 +76,15 @@ export const HomePage: React.FC = () => {
     <div className="space-y-20">
       {/* Hero Section */}
       <section className="relative pt-4 sm:pt-8 pb-6">
+        <HeroOrbitalVisual />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
             <p className="text-xs sm:text-sm font-medium text-teal-700 dark:text-[#36D6D0]">
               Outil indépendant d&apos;analyse combinatoire · Nouveau Keno 56 numéros
             </p>
-            <h1 className="text-3xl sm:text-5xl lg:text-[3.4rem] font-display font-bold tracking-tight text-slate-900 dark:text-[#F4F7FA] leading-[1.1] text-balance">
-              Préparez vos grilles Keno avec méthode.
+            <h1 className="text-3xl sm:text-5xl lg:text-[3.6rem] font-display font-bold tracking-[-0.025em] text-slate-900 dark:text-[#F4F7FA] leading-[1.07] text-balance">
+              Préparez vos grilles Keno{' '}
+              <span className="hero-accent-text">avec méthode.</span>
             </h1>
             <p className="text-base sm:text-lg text-slate-700 dark:text-[#9AA8B8] leading-relaxed max-w-2xl">
               Générez, filtrez et optimisez vos combinaisons grâce à des outils mathématiques
@@ -134,6 +139,12 @@ export const HomePage: React.FC = () => {
       {/* Playable 365-draw Duel Teaser */}
       <HomeArenaTeaser />
 
+      {/* Interactive Optical 56-Number Constellation Lab */}
+      <OpticalConstellation />
+
+      {/* Live 1,000-Draw Thermal Convergence Simulator */}
+      <ChaosSimulatorWall />
+
       {/* 4 Main Tools */}
       <section className="space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -162,22 +173,30 @@ export const HomePage: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {MAIN_TOOLS.map((tool) => {
+          {MAIN_TOOLS.map((tool, index) => {
             const Icon = tool.icon;
             return (
               <div
                 key={tool.to}
                 onMouseEnter={() => prefetchRoute(tool.to)}
-                className="glass-surface glass-surface-interactive rounded-[22px] p-6 sm:p-7 flex flex-col justify-between gap-6"
+                className="group glass-surface glass-surface-interactive rounded-[22px] p-6 sm:p-7 flex flex-col justify-between gap-6"
               >
-                <div className="space-y-3">
-                  <div className="flex items-center gap-3.5">
-                    <div className="w-11 h-11 rounded-2xl bg-teal-500/12 dark:bg-[#36D6D0]/12 border border-teal-600/25 dark:border-[#36D6D0]/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] flex items-center justify-center text-teal-700 dark:text-[#36D6D0] shrink-0">
-                      <Icon className="w-5 h-5" />
+                <div className="space-y-3.5">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex items-center gap-3.5">
+                      <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-teal-500/18 to-teal-500/5 dark:from-[#36D6D0]/20 dark:to-[#36D6D0]/5 border border-teal-600/28 dark:border-[#36D6D0]/35 shadow-[0_8px_18px_-10px_rgba(13,148,136,0.4),inset_0_1px_0_rgba(255,255,255,0.4)] flex items-center justify-center text-teal-700 dark:text-[#4AE3DD] shrink-0 transition-transform duration-200 group-hover:scale-105">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <h3 className="text-lg font-display font-semibold text-slate-900 dark:text-[#F4F7FA]">
+                        {tool.title}
+                      </h3>
                     </div>
-                    <h3 className="text-lg font-display font-semibold text-slate-900 dark:text-[#F4F7FA]">
-                      {tool.title}
-                    </h3>
+                    <span
+                      aria-hidden="true"
+                      className="font-mono text-xs font-medium text-slate-400 dark:text-[#9AA8B8]/55 tabular-nums pt-1"
+                    >
+                      0{index + 1}
+                    </span>
                   </div>
                   <p className="text-sm text-slate-700 dark:text-[#9AA8B8] leading-relaxed">
                     {tool.description}
@@ -192,10 +211,10 @@ export const HomePage: React.FC = () => {
                       e.preventDefault();
                       navigate(tool.to);
                     }}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-amber-700 hover:text-amber-600 dark:text-[#D8BD83] dark:hover:text-[#E9D3A3] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-amber-700 hover:text-amber-600 dark:text-[#E4C98F] dark:hover:text-[#F4E3BC] transition-colors cursor-pointer"
                   >
                     <span>{tool.cta}</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                   </a>
                 </div>
               </div>
@@ -216,10 +235,10 @@ export const HomePage: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="glass-panel rounded-[22px] overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80 dark:divide-white/[0.08]">
           {KENO_SPECS.map((spec) => (
-            <div key={spec.value} className="glass-surface rounded-[20px] p-5 space-y-1.5">
-              <p className="text-xl font-display font-bold text-slate-900 dark:text-[#F4F7FA] tabular-nums">
+            <div key={spec.value} className="p-5 sm:p-6 space-y-1.5">
+              <p className="text-xl font-display font-bold text-slate-900 dark:text-[#F4F7FA] tabular-nums tracking-[-0.015em]">
                 {spec.value}
               </p>
               <p className="text-sm text-slate-600 dark:text-[#9AA8B8]">{spec.detail}</p>
