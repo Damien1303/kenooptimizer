@@ -574,7 +574,15 @@ export const KenoGuideBot: React.FC = () => {
             className="w-full h-dvh sm:h-[min(78vh,620px)] flex flex-col glass-chat-window rounded-none sm:rounded-[20px] overflow-hidden animate-guide-drawer motion-reduce:animate-none"
           >
             {/* Header */}
-            <header className="px-4 pt-[max(0.875rem,env(safe-area-inset-top))] pb-3 border-b border-slate-900/10 dark:border-white/10 shrink-0">
+            <header className="relative px-4 pt-[max(0.875rem,env(safe-area-inset-top))] pb-3 border-b border-slate-900/10 dark:border-white/10 shrink-0">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#2dd4bf]/70 to-transparent"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-teal-500/30 to-transparent dark:via-[#36D6D0]/35"
+              />
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="relative shrink-0">
@@ -639,7 +647,7 @@ export const KenoGuideBot: React.FC = () => {
               className="relative flex-1 overflow-y-auto px-4 py-4 space-y-3.5"
             >
               {/* Initial welcome dark bubble + clickable suggestions */}
-              <div className="rounded-2xl rounded-bl-sm p-3.5 space-y-3 text-sm bg-slate-900/92 text-slate-100 border border-slate-700/60 dark:bg-[#0B1220]/85 dark:text-[#F4F7FA] dark:border-white/10 shadow-md">
+              <div className="rounded-2xl rounded-bl-sm p-3.5 space-y-3 text-sm bg-gradient-to-br from-slate-900/95 to-slate-800/92 text-slate-100 border border-slate-700/65 dark:from-[#0E182A]/95 dark:to-[#09111F]/92 dark:text-[#F4F7FA] dark:border-white/12 shadow-[0_12px_28px_-14px_rgba(15,23,42,0.55),inset_0_1px_0_rgba(255,255,255,0.12)]">
                 <p className="leading-relaxed">
                   Bonjour ! Je suis votre guide pour{' '}
                   <strong className="font-semibold text-white">Keno Optimizer</strong>. Posez-moi
@@ -694,7 +702,7 @@ export const KenoGuideBot: React.FC = () => {
                     }}
                     className="flex justify-start"
                   >
-                    <div className="max-w-[92%] rounded-2xl rounded-bl-sm px-3.5 py-3 text-sm bg-slate-900/92 text-slate-100 border border-slate-700/60 dark:bg-[#0B1220]/85 dark:text-[#F4F7FA] dark:border-white/10 shadow-md">
+                    <div className="max-w-[92%] rounded-2xl rounded-bl-sm px-3.5 py-3 text-sm bg-gradient-to-br from-slate-900/95 to-slate-800/92 text-slate-100 border border-slate-700/65 dark:from-[#0E182A]/95 dark:to-[#09111F]/92 dark:text-[#F4F7FA] dark:border-white/12 shadow-[0_12px_28px_-14px_rgba(15,23,42,0.55),inset_0_1px_0_rgba(255,255,255,0.12)]">
                       {isPendingEmpty ? (
                         <div className="flex items-center gap-2 py-0.5" aria-label="Saisie en cours">
                           <span className="inline-flex gap-1.5" aria-hidden="true">
@@ -741,7 +749,7 @@ export const KenoGuideBot: React.FC = () => {
                   onKeyDown={handleKeyDown}
                   placeholder="Posez votre question…"
                   maxLength={1500}
-                  className="flex-1 min-h-[44px] max-h-28 resize-none rounded-xl px-3.5 py-2.5 text-sm bg-white/85 dark:bg-white/[0.07] border border-slate-300/80 dark:border-white/15 text-slate-900 dark:text-[#F4F7FA] placeholder:text-slate-500 dark:placeholder:text-[#9AA8B8]/80 focus:outline-none focus:ring-2 focus:ring-[#2dd4bf]/60"
+                  className="flex-1 min-h-[44px] max-h-28 resize-none rounded-xl px-3.5 py-2.5 text-sm bg-white/90 dark:bg-white/[0.06] border border-slate-300/80 dark:border-white/15 text-slate-900 dark:text-[#F4F7FA] placeholder:text-slate-500 dark:placeholder:text-[#9AA8B8]/80 shadow-[inset_0_1px_3px_rgba(15,23,42,0.06)] dark:shadow-[inset_0_1px_4px_rgba(0,0,0,0.45)] focus:outline-none focus:ring-2 focus:ring-[#2dd4bf]/60 focus:border-[#2dd4bf]/60 transition-colors"
                 />
                 {isStreaming ? (
                   <button

@@ -140,12 +140,14 @@ export const AnalyseurPage: React.FC = () => {
           )}
         </div>
 
-        <NumberBoard
-          selected={analyzerGrid}
-          onToggle={toggleNumber}
-          maxSelectable={10}
-          highlightVariant="gold"
-        />
+        <div className="studio-tray rounded-[18px] p-3 sm:p-4">
+          <NumberBoard
+            selected={analyzerGrid}
+            onToggle={toggleNumber}
+            maxSelectable={10}
+            highlightVariant="gold"
+          />
+        </div>
 
         {!isValidGrid && (
           <p className="text-sm text-amber-800 dark:text-[#D8BD83]">
@@ -158,7 +160,7 @@ export const AnalyseurPage: React.FC = () => {
         <div className="space-y-8">
           {/* Primary metrics */}
           <section className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="glass-surface rounded-[20px] p-5">
+            <div className="glass-surface kpi-accent-neutral rounded-[20px] p-5">
               <p className="text-xs text-slate-600 dark:text-[#9AA8B8]">Somme totale</p>
               <p className="text-2xl font-mono font-bold text-slate-900 dark:text-[#F4F7FA] tabular-nums mt-1">
                 {analysis.sum}
@@ -167,7 +169,7 @@ export const AnalyseurPage: React.FC = () => {
                 Moyenne : {(analysis.sum / analysis.count).toFixed(1)} par n°
               </p>
             </div>
-            <div className="glass-surface rounded-[20px] p-5">
+            <div className="glass-surface kpi-accent-teal rounded-[20px] p-5">
               <p className="text-xs text-slate-600 dark:text-[#9AA8B8]">Pairs / Impairs</p>
               <p className="text-2xl font-mono font-bold text-teal-700 dark:text-[#36D6D0] tabular-nums mt-1">
                 {analysis.evenCount} / {analysis.oddCount}
@@ -176,7 +178,7 @@ export const AnalyseurPage: React.FC = () => {
                 Équilibre de parité
               </p>
             </div>
-            <div className="glass-surface rounded-[20px] p-5">
+            <div className="glass-surface kpi-accent-neutral rounded-[20px] p-5">
               <p className="text-xs text-slate-600 dark:text-[#9AA8B8]">
                 Petits (1–28) / Grands (29–56)
               </p>
@@ -187,7 +189,7 @@ export const AnalyseurPage: React.FC = () => {
                 Amplitude : {analysis.span}
               </p>
             </div>
-            <div className="glass-surface rounded-[20px] p-5">
+            <div className="glass-surface kpi-accent-gold rounded-[20px] p-5">
               <p className="text-xs text-slate-600 dark:text-[#9AA8B8]">
                 Consécutifs &amp; écart moyen
               </p>
@@ -341,7 +343,7 @@ export const AnalyseurPage: React.FC = () => {
                     </thead>
                     <tbody className="divide-y divide-slate-200/70 dark:divide-white/[0.06] font-mono tabular-nums">
                       {historicalMatches.map((s) => (
-                        <tr key={s.num}>
+                        <tr key={s.num} className="hover:bg-teal-500/[0.04] dark:hover:bg-white/[0.035] transition-colors">
                           <td className="py-2 pr-4 font-semibold text-amber-700 dark:text-[#D8BD83]">
                             {String(s.num).padStart(2, '0')}
                           </td>

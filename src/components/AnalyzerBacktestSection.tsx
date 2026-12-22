@@ -191,7 +191,7 @@ export const AnalyzerBacktestSection: React.FC<{ grid: number[] }> = ({ grid }) 
 
         {/* Summary KPIs */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-          <div className="glass-surface rounded-2xl p-4">
+          <div className="glass-surface kpi-accent-gold rounded-2xl p-4">
             <p className="text-xs text-slate-600 dark:text-[#9AA8B8]">Meilleur score simulé</p>
             <p className="text-xl font-mono font-bold text-amber-700 dark:text-[#D8BD83] tabular-nums mt-1">
               {simulation.bestMatch} / {k} numéros
@@ -201,7 +201,7 @@ export const AnalyzerBacktestSection: React.FC<{ grid: number[] }> = ({ grid }) 
             </p>
           </div>
 
-          <div className="glass-surface rounded-2xl p-4">
+          <div className="glass-surface kpi-accent-teal rounded-2xl p-4">
             <p className="text-xs text-slate-600 dark:text-[#9AA8B8]">Tirages avec 4+ numéros</p>
             <p className="text-xl font-mono font-bold text-teal-700 dark:text-[#36D6D0] tabular-nums mt-1">
               {simulation.fourPlusCount.toLocaleString('fr-FR')}{' '}
@@ -214,7 +214,7 @@ export const AnalyzerBacktestSection: React.FC<{ grid: number[] }> = ({ grid }) 
             </p>
           </div>
 
-          <div className="glass-surface rounded-2xl p-4">
+          <div className="glass-surface kpi-accent-neutral rounded-2xl p-4">
             <p className="text-xs text-slate-600 dark:text-[#9AA8B8]">Moyenne observée / attendue</p>
             <p className="text-xl font-mono font-bold text-slate-900 dark:text-[#F4F7FA] tabular-nums mt-1">
               {formatNumberFr(simulation.totalHits / simulation.iterations, 2)}{' '}
@@ -245,7 +245,7 @@ export const AnalyzerBacktestSection: React.FC<{ grid: number[] }> = ({ grid }) 
             />
           </div>
 
-          <div className="lg:col-span-6 overflow-x-auto glass-surface rounded-2xl p-4 sm:p-5">
+          <div className="lg:col-span-6 overflow-x-auto studio-tray rounded-2xl p-4 sm:p-5">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead>
                 <tr className="border-b border-slate-200/80 dark:border-white/10 text-[11px] text-slate-600 dark:text-[#9AA8B8]">
@@ -326,7 +326,7 @@ export const AnalyzerBacktestSection: React.FC<{ grid: number[] }> = ({ grid }) 
         ) : (
           <div className="space-y-5">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-              <div className="glass-panel rounded-2xl p-4">
+              <div className="glass-panel kpi-accent-gold rounded-2xl p-4">
                 <p className="text-xs text-slate-600 dark:text-[#9AA8B8]">Record historique</p>
                 <p className="text-xl font-mono font-bold text-amber-700 dark:text-[#D8BD83] tabular-nums mt-1">
                   {backtest.bestMatch} / {k} numéros
@@ -338,7 +338,7 @@ export const AnalyzerBacktestSection: React.FC<{ grid: number[] }> = ({ grid }) 
                 </p>
               </div>
 
-              <div className="glass-panel rounded-2xl p-4">
+              <div className="glass-panel kpi-accent-teal rounded-2xl p-4">
                 <p className="text-xs text-slate-600 dark:text-[#9AA8B8]">Tirages avec 4+ numéros</p>
                 <p className="text-xl font-mono font-bold text-teal-700 dark:text-[#36D6D0] tabular-nums mt-1">
                   {backtest.fourPlusCount.toLocaleString('fr-FR')}{' '}
@@ -351,7 +351,7 @@ export const AnalyzerBacktestSection: React.FC<{ grid: number[] }> = ({ grid }) 
                 </p>
               </div>
 
-              <div className="glass-panel rounded-2xl p-4">
+              <div className="glass-panel kpi-accent-neutral rounded-2xl p-4">
                 <p className="text-xs text-slate-600 dark:text-[#9AA8B8]">Moyenne historique</p>
                 <p className="text-xl font-mono font-bold text-slate-900 dark:text-[#F4F7FA] tabular-nums mt-1">
                   {formatNumberFr(backtest.avgHits, 2)} numéros

@@ -163,12 +163,16 @@ export const SavedGridsDrawer: React.FC = () => {
         role="dialog"
         aria-modal="true"
         aria-labelledby="saved-vault-title"
-        className="relative z-10 w-full sm:max-w-xl h-full bg-white/95 dark:bg-[#0D1524]/95 backdrop-blur-2xl border-l border-slate-200/80 dark:border-white/12 shadow-2xl flex flex-col animate-page-enter"
+        className="relative z-10 w-full sm:max-w-xl h-full drawer-glass border-l border-slate-200/80 dark:border-white/12 flex flex-col animate-page-enter"
       >
         {/* Header */}
-        <div className="px-5 py-4 border-b border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between gap-3">
+        <div className="relative px-5 py-4 border-b border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between gap-3">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-teal-500/35 to-transparent dark:via-[#36D6D0]/40"
+          />
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-teal-500/15 dark:bg-[#36D6D0]/15 border border-teal-600/25 dark:border-[#36D6D0]/30 flex items-center justify-center text-teal-700 dark:text-[#36D6D0]">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-500/20 to-teal-500/5 dark:from-[#36D6D0]/22 dark:to-[#36D6D0]/5 border border-teal-600/25 dark:border-[#36D6D0]/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] flex items-center justify-center text-teal-700 dark:text-[#4AE3DD]">
               <Bookmark className="w-4 h-4" aria-hidden="true" />
             </div>
             <div>
@@ -259,7 +263,7 @@ export const SavedGridsDrawer: React.FC = () => {
             </div>
 
             {manualCheckerOpen && (
-              <div className="glass-surface rounded-xl p-3 space-y-2.5">
+              <div className="studio-tray rounded-xl p-3 space-y-2.5">
                 {historyDraws.length > 0 && (
                   <div className="flex flex-col sm:flex-row sm:items-center gap-2">
                     <label
@@ -310,7 +314,7 @@ export const SavedGridsDrawer: React.FC = () => {
             )}
 
             {vaultCheckDraw && (
-              <div className="rounded-xl border border-amber-500/30 dark:border-[#D8BD83]/30 bg-amber-500/10 dark:bg-[#D8BD83]/10 p-3 space-y-2">
+              <div className="rounded-xl border border-amber-500/35 dark:border-[#E4C98F]/40 bg-gradient-to-br from-amber-500/12 to-amber-500/5 dark:from-[#D8BD83]/14 dark:to-[#D8BD83]/5 shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] p-3 space-y-2">
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="font-semibold text-slate-900 dark:text-[#F4F7FA]">
                     {vaultCheckDraw.title ?? 'Tirage vérifié'} · Meilleure :{' '}
@@ -390,7 +394,7 @@ export const SavedGridsDrawer: React.FC = () => {
                   key={item.id}
                   className={`glass-surface rounded-2xl p-4 space-y-3 ${
                     vaultCheckDraw && hits === bestScore && hits >= 3
-                      ? 'border-amber-500/50 dark:border-[#D8BD83]/50'
+                      ? 'border-amber-500/55 dark:border-[#E4C98F]/55 shadow-[0_12px_28px_-14px_rgba(217,119,6,0.35)] dark:shadow-[0_0_24px_-12px_rgba(228,201,143,0.45),inset_0_1px_0_rgba(255,248,231,0.22)]'
                       : ''
                   }`}
                 >

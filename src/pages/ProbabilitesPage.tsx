@@ -64,7 +64,7 @@ export const ProbabilitesPage: React.FC = () => {
           numéros de votre grille est :
         </p>
 
-        <div className="glass-surface rounded-2xl p-4 sm:p-5 font-mono text-sm sm:text-base text-teal-800 dark:text-[#36D6D0] overflow-x-auto">
+        <div className="formula-plaque rounded-2xl p-4 sm:p-6 font-mono text-sm sm:text-base font-semibold tracking-wide text-teal-800 dark:text-[#4AE3DD] overflow-x-auto text-center">
           P(X = j) = [ C(k, j) × C(56 − k, 16 − j) ] / C(56, 16)
         </div>
 
@@ -172,7 +172,7 @@ export const ProbabilitesPage: React.FC = () => {
               </thead>
               <tbody className="divide-y divide-slate-200/70 dark:divide-white/[0.06] font-mono tabular-nums">
                 {allGridCounts.map((item) => (
-                  <tr key={item.k}>
+                  <tr key={item.k} className="hover:bg-teal-500/[0.04] dark:hover:bg-white/[0.035] transition-colors">
                     <td className="py-2 pr-4 text-slate-900 dark:text-[#F4F7FA]">
                       {item.k} numéros
                     </td>

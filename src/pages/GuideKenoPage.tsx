@@ -28,7 +28,10 @@ export const GuideKenoPage: React.FC = () => {
 
       {/* Core Rules */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <article className="glass-surface rounded-[22px] p-6 space-y-3">
+        <article className="glass-surface kpi-accent-teal rounded-[22px] p-6 space-y-3">
+          <span aria-hidden="true" className="block font-mono text-[10px] tracking-[0.14em] text-teal-700/80 dark:text-[#4AE3DD]/80">
+            01
+          </span>
           <h2 className="text-lg font-display font-semibold text-slate-900 dark:text-[#F4F7FA]">
             1. Format de la grille et du tirage
           </h2>
@@ -40,7 +43,10 @@ export const GuideKenoPage: React.FC = () => {
           </ul>
         </article>
 
-        <article className="glass-surface rounded-[22px] p-6 space-y-3">
+        <article className="glass-surface kpi-accent-gold rounded-[22px] p-6 space-y-3">
+          <span aria-hidden="true" className="block font-mono text-[10px] tracking-[0.14em] text-amber-700/80 dark:text-[#E4C98F]/80">
+            02
+          </span>
           <h2 className="text-lg font-display font-semibold text-slate-900 dark:text-[#F4F7FA]">
             2. Mises et option Multiplicateur
           </h2>
@@ -125,9 +131,9 @@ export const GuideKenoPage: React.FC = () => {
               />
               <span>Option Multiplicateur (mise ×2)</span>
             </label>
-            <div className="glass-surface rounded-xl px-4 py-3 flex items-center justify-between">
-              <span className="text-xs text-slate-600 dark:text-[#9AA8B8]">Coût total estimé</span>
-              <span className="text-xl font-mono font-bold text-amber-700 dark:text-[#D8BD83] tabular-nums">
+            <div className="formula-plaque rounded-xl px-4 py-3 flex items-center justify-between">
+              <span className="text-xs font-medium text-slate-700 dark:text-[#DCE6F2]">Coût total estimé</span>
+              <span className="text-xl font-mono font-bold text-amber-700 dark:text-[#E4C98F] tabular-nums">
                 {totalCost.toLocaleString('fr-FR')} €
               </span>
             </div>

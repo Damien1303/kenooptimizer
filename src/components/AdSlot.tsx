@@ -26,7 +26,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({ placement }) => {
   return (
     <aside
       aria-label="Sélection partenaire Amazon autour du Keno"
-      className="glass-surface rounded-[20px] px-5 py-4 sm:py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs sm:text-sm"
+      className="glass-surface kpi-accent-gold rounded-[20px] px-5 py-4 sm:py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs sm:text-sm"
     >
       <div className="flex items-start gap-3.5 min-w-0">
         <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-amber-500/12 dark:bg-[#D8BD83]/15 border border-amber-600/25 dark:border-[#D8BD83]/30 text-amber-700 dark:text-[#D8BD83] shrink-0 mt-0.5">

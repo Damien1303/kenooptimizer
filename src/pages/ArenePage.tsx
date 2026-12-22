@@ -198,7 +198,7 @@ const ArenaRaceChart: React.FC<RaceChartProps> = ({ result, visibleCount, isDark
         </span>
       </div>
 
-      <div className="relative rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-slate-50/70 dark:bg-[#0B111C]/70 p-2 sm:p-3 overflow-hidden">
+      <div className="relative studio-tray rounded-[18px] p-2.5 sm:p-3.5 overflow-hidden">
         <svg
           ref={svgRef}
           viewBox={`0 0 ${width} ${height}`}
@@ -208,6 +208,17 @@ const ArenaRaceChart: React.FC<RaceChartProps> = ({ result, visibleCount, isDark
           onMouseMove={handlePointerMove}
           onMouseLeave={() => setHoverIdx(null)}
         >
+          {isDark && (
+            <defs>
+              <filter id="arena-player-glow" x="-15%" y="-15%" width="130%" height="130%">
+                <feGaussianBlur stdDeviation="2.8" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+          )}
           {/* Horizontal gridlines */}
           {[-chartData.yBound, -chartData.yBound / 2, chartData.yBound / 2, chartData.yBound].map(
             (tick) => {
@@ -309,6 +320,7 @@ const ArenaRaceChart: React.FC<RaceChartProps> = ({ result, visibleCount, isDark
             strokeWidth="2.9"
             strokeLinejoin="round"
             strokeLinecap="round"
+            filter={isDark ? 'url(#arena-player-glow)' : undefined}
           />
 
           {/* Live leading markers */}
@@ -317,10 +329,16 @@ const ArenaRaceChart: React.FC<RaceChartProps> = ({ result, visibleCount, isDark
           <circle
             cx={chartData.lastPoint.x}
             cy={chartData.lastPoint.pY}
+            r="11"
+            fill={isDark ? 'rgba(54,214,208,0.22)' : 'rgba(13,148,136,0.16)'}
+          />
+          <circle
+            cx={chartData.lastPoint.x}
+            cy={chartData.lastPoint.pY}
             r="5.5"
             fill={colorP}
             stroke={isDark ? '#080B12' : '#FFFFFF'}
-            strokeWidth="1.5"
+            strokeWidth="1.75"
           />
 
           {/* Hover crosshair */}
@@ -746,11 +764,13 @@ export const ArenePage: React.FC = () => {
 
             {boardOpen && (
               <div className="pt-2 border-t border-slate-200/80 dark:border-white/[0.08]">
-                <NumberBoard
-                  selected={playerGrid}
-                  onToggle={toggleGridNumber}
-                  maxSelectable={KENO_MAX_GRID}
-                />
+                <div className="studio-tray rounded-[16px] p-2.5">
+                  <NumberBoard
+                    selected={playerGrid}
+                    onToggle={toggleGridNumber}
+                    maxSelectable={KENO_MAX_GRID}
+                  />
+                </div>
               </div>
             )}
           </div>
@@ -946,10 +966,11 @@ export const ArenePage: React.FC = () => {
         {/* Live Animated Stage */}
         <section className="lg:col-span-8 space-y-6">
           {!result ? (
-            <div className="glass-panel rounded-[24px] p-8 sm:p-12 text-center space-y-5">
-              <div className="w-14 h-14 mx-auto rounded-2xl bg-teal-500/12 dark:bg-[#36D6D0]/12 border border-teal-600/25 dark:border-[#36D6D0]/30 flex items-center justify-center text-teal-700 dark:text-[#36D6D0]">
-                <Swords className="w-7 h-7" />
-              </div>
+            <div className="prism-frame">
+              <div className="glass-panel rounded-[25.5px] p-8 sm:p-12 text-center space-y-5">
+                <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-teal-500/20 to-amber-500/10 dark:from-[#36D6D0]/22 dark:to-[#D8BD83]/10 border border-teal-600/30 dark:border-[#36D6D0]/40 shadow-[0_12px_28px_-10px_rgba(13,148,136,0.35),inset_0_1px_0_rgba(255,255,255,0.45)] flex items-center justify-center text-teal-700 dark:text-[#4AE3DD]">
+                  <Swords className="w-7 h-7" />
+                </div>
               <div className="space-y-2 max-w-xl mx-auto">
                 <h2 className="text-xl sm:text-2xl font-display font-bold text-slate-900 dark:text-[#F4F7FA]">
                   Prêt à affronter le hasard sur {horizon.toLocaleString('fr-FR')} tirages ?
@@ -983,6 +1004,7 @@ export const ArenePage: React.FC = () => {
                   <span>Résultat instantané</span>
                 </button>
               </div>
+              </div>
             </div>
           ) : (
             <>
@@ -1013,7 +1035,7 @@ export const ArenePage: React.FC = () => {
                 {/* Slim Progress Bar */}
                 <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-white/[0.08] overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-teal-500 to-cyan-400 dark:from-[#36D6D0] dark:to-[#6EE7E2] transition-all duration-100"
+                    className="h-full rounded-full bg-gradient-to-r from-teal-600 via-teal-400 to-amber-400 dark:from-[#27C8C2] dark:via-[#5EEAE4] dark:to-[#E4C98F] shadow-[0_0_12px_rgba(54,214,208,0.55)] transition-all duration-100 motion-reduce:transition-none"
                     style={{ width: `${progressPct}%` }}
                   />
                 </div>
@@ -1036,7 +1058,7 @@ export const ArenePage: React.FC = () => {
                         </span>
                       </div>
                     </div>
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="studio-tray rounded-2xl p-2.5 sm:p-3 flex flex-wrap gap-1.5">
                       {currentStep.drawn.map((num) => (
                         <KenoBall
                           key={num}
@@ -1061,8 +1083,16 @@ export const ArenePage: React.FC = () => {
                     return (
                       <article
                         key={key}
-                        className={`glass-surface rounded-[20px] p-5 space-y-3 border transition-colors ${
-                          isLeader ? meta.borderWinnerClass : 'border-transparent'
+                        className={`glass-surface rounded-[20px] p-5 space-y-3 border transition-all ${
+                          key === 'player'
+                            ? 'kpi-accent-teal'
+                            : key === 'random'
+                              ? 'kpi-accent-gold'
+                              : 'kpi-accent-neutral'
+                        } ${
+                          isLeader
+                            ? `${meta.borderWinnerClass} shadow-[0_14px_30px_-16px_rgba(13,148,136,0.3)] dark:shadow-[0_14px_34px_-16px_rgba(54,214,208,0.3)]`
+                            : 'border-transparent'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
@@ -1209,7 +1239,10 @@ export const ArenePage: React.FC = () => {
                 </thead>
                 <tbody className="divide-y divide-slate-200/70 dark:divide-white/[0.06] font-mono tabular-nums">
                   {result.topMoments.map((m, idx) => (
-                    <tr key={`${m.strategy}-${m.step}-${idx}`}>
+                    <tr
+                      key={`${m.strategy}-${m.step}-${idx}`}
+                      className="hover:bg-teal-500/[0.04] dark:hover:bg-white/[0.035] transition-colors"
+                    >
                       <td className="py-2.5 pr-3 text-slate-700 dark:text-[#F4F7FA]/90">
                         {m.dateLabel}
                       </td>
@@ -1253,19 +1286,19 @@ export const ArenePage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-2 gap-3 font-mono tabular-nums">
-            <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-white/50 dark:bg-white/[0.02] p-3">
+            <div className="studio-tray rounded-xl p-3">
               <p className="text-[11px] font-sans text-slate-500 dark:text-[#9AA8B8]">Duels terminés</p>
               <p className="text-lg font-bold text-slate-900 dark:text-[#F4F7FA]">
                 {lifetimeStats.totalRuns.toLocaleString('fr-FR')}
               </p>
             </div>
-            <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-white/50 dark:bg-white/[0.02] p-3">
+            <div className="studio-tray rounded-xl p-3">
               <p className="text-[11px] font-sans text-slate-500 dark:text-[#9AA8B8]">Tirages simulés</p>
               <p className="text-lg font-bold text-slate-900 dark:text-[#F4F7FA]">
                 {lifetimeStats.totalDrawsSimulated.toLocaleString('fr-FR')}
               </p>
             </div>
-            <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-white/50 dark:bg-white/[0.02] p-3">
+            <div className="studio-tray rounded-xl p-3">
               <p className="text-[11px] font-sans text-slate-500 dark:text-[#9AA8B8]">Meilleur score</p>
               <p className="text-lg font-bold text-teal-700 dark:text-[#36D6D0]">
                 {lifetimeStats.bestMatchSize > 0
@@ -1273,7 +1306,7 @@ export const ArenePage: React.FC = () => {
                   : '—'}
               </p>
             </div>
-            <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-white/50 dark:bg-white/[0.02] p-3">
+            <div className="studio-tray rounded-xl p-3">
               <p className="text-[11px] font-sans text-slate-500 dark:text-[#9AA8B8]">Cote la plus rare</p>
               <p className="text-lg font-bold text-amber-700 dark:text-[#D8BD83]">
                 {lifetimeStats.bestOddsOneIn > 0

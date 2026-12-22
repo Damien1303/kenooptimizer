@@ -249,12 +249,14 @@ export const GenerateurPage: React.FC = () => {
             )}
           </div>
 
-          <NumberBoard
-            selected={manualNumbers}
-            onToggle={toggleManualNumber}
-            maxSelectable={gridSize}
-            disabledNumbers={applyFilters ? filterConfig.excludedNumbers : []}
-          />
+          <div className="studio-tray rounded-[18px] p-3 sm:p-4">
+            <NumberBoard
+              selected={manualNumbers}
+              onToggle={toggleManualNumber}
+              maxSelectable={gridSize}
+              disabledNumbers={applyFilters ? filterConfig.excludedNumbers : []}
+            />
+          </div>
         </div>
 
         {/* Action Buttons */}
@@ -356,13 +358,13 @@ export const GenerateurPage: React.FC = () => {
       {generatedGrids.length > 0 ? (
         <section className="space-y-6">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div className="glass-surface rounded-[20px] p-4">
+            <div className="glass-surface kpi-accent-neutral rounded-[20px] p-4">
               <p className="text-xs text-slate-600 dark:text-[#9AA8B8]">Grilles générées</p>
               <p className="text-2xl font-mono font-bold text-slate-900 dark:text-[#F4F7FA] tabular-nums mt-1">
                 {generatedGrids.length}
               </p>
             </div>
-            <div className="glass-surface rounded-[20px] p-4">
+            <div className="glass-surface kpi-accent-teal rounded-[20px] p-4">
               <p className="text-xs text-slate-600 dark:text-[#9AA8B8]">
                 Total numéros sélectionnés
               </p>
@@ -370,13 +372,13 @@ export const GenerateurPage: React.FC = () => {
                 {totalSelectedCount}
               </p>
             </div>
-            <div className="glass-surface rounded-[20px] p-4">
+            <div className="glass-surface kpi-accent-neutral rounded-[20px] p-4">
               <p className="text-xs text-slate-600 dark:text-[#9AA8B8]">Taille de chaque grille</p>
               <p className="text-2xl font-mono font-bold text-slate-900 dark:text-[#F4F7FA] tabular-nums mt-1">
                 {gridSize} n°
               </p>
             </div>
-            <div className="glass-surface rounded-[20px] p-4">
+            <div className="glass-surface kpi-accent-gold rounded-[20px] p-4">
               <p className="text-xs text-slate-600 dark:text-[#9AA8B8]">Filtrage avancé</p>
               <p className="text-base font-semibold text-amber-700 dark:text-[#D8BD83] mt-2">
                 {applyFilters ? 'Actif' : 'Désactivé'}

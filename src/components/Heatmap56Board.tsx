@@ -95,52 +95,54 @@ export const Heatmap56Board: React.FC<{ numberStats: NumberStat[] }> = ({ number
       </div>
 
       {/* 56-number Heatmap Grid */}
-      <div className="grid grid-cols-7 sm:grid-cols-8 md:grid-cols-14 gap-1.5 sm:gap-2">
-        {Array.from({ length: 56 }, (_, idx) => {
-          const num = idx + 1;
-          const stat = byNum.get(num);
-          const ratio = stat ? (stat.count - minCount) / span : 0;
-          const isSelected = selectedSet.has(num);
+      <div className="studio-tray rounded-[18px] p-2.5 sm:p-3.5">
+        <div className="grid grid-cols-7 sm:grid-cols-8 md:grid-cols-14 gap-1.5 sm:gap-2">
+          {Array.from({ length: 56 }, (_, idx) => {
+            const num = idx + 1;
+            const stat = byNum.get(num);
+            const ratio = stat ? (stat.count - minCount) / span : 0;
+            const isSelected = selectedSet.has(num);
 
-          let heatClass =
-            'bg-slate-100/90 border-slate-300/70 text-slate-700 dark:bg-[#17263A]/45 dark:border-white/10 dark:text-[#9AA8B8]';
-          if (ratio >= 0.78) {
-            heatClass =
-              'bg-amber-400/25 border-amber-500/60 text-amber-950 dark:bg-[#D8BD83]/28 dark:border-[#D8BD83]/60 dark:text-[#FAF0D7]';
-          } else if (ratio >= 0.5) {
-            heatClass =
-              'bg-teal-500/20 border-teal-500/50 text-teal-950 dark:bg-[#36D6D0]/22 dark:border-[#36D6D0]/50 dark:text-[#EEFFFE]';
-          } else if (ratio >= 0.25) {
-            heatClass =
-              'bg-sky-500/12 border-sky-400/40 text-slate-800 dark:bg-sky-400/12 dark:border-sky-400/25 dark:text-[#DCE6F2]';
-          }
+            let heatClass =
+              'bg-white/80 border-slate-300/65 text-slate-700 dark:bg-[#17263A]/45 dark:border-white/10 dark:text-[#9AA8B8]';
+            if (ratio >= 0.78) {
+              heatClass =
+                'bg-amber-400/28 border-amber-500/65 text-amber-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] dark:bg-[#D8BD83]/28 dark:border-[#E4C98F]/65 dark:text-[#FAF0D7] dark:shadow-[inset_0_1px_0_rgba(255,248,231,0.28),0_0_16px_-8px_rgba(228,201,143,0.45)]';
+            } else if (ratio >= 0.5) {
+              heatClass =
+                'bg-teal-500/20 border-teal-500/50 text-teal-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.55)] dark:bg-[#36D6D0]/22 dark:border-[#4AE3DD]/55 dark:text-[#EEFFFE] dark:shadow-[inset_0_1px_0_rgba(224,252,250,0.24)]';
+            } else if (ratio >= 0.25) {
+              heatClass =
+                'bg-sky-500/12 border-sky-400/40 text-slate-800 dark:bg-sky-400/12 dark:border-sky-400/25 dark:text-[#DCE6F2]';
+            }
 
-          return (
-            <button
-              key={num}
-              type="button"
-              onClick={() => toggleNum(num)}
-              aria-pressed={isSelected}
-              title={
-                stat
-                  ? `N° ${num} : ${stat.count} sorties (${stat.percentage.toFixed(1)} %) · rang #${stat.rank}`
-                  : `N° ${num}`
-              }
-              className={`rounded-xl py-2 px-1 border text-center transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer ${heatClass} ${
-                isSelected
-                  ? 'ring-2 ring-teal-600 dark:ring-[#36D6D0] ring-offset-1 ring-offset-transparent scale-[1.03]'
-                  : ''
-              }`}
-            >
-              <span className="block font-mono text-xs sm:text-sm font-bold tabular-nums leading-none">
-                {String(num).padStart(2, '0')}
-              </span>
-              <span className="block font-mono text-[10px] opacity-80 tabular-nums mt-1 leading-none">
-                {stat ? `${stat.percentage.toFixed(0)}%` : '—'}
-              </span>
-            </button>
-          );
-        })}
+            return (
+              <button
+                key={num}
+                type="button"
+                onClick={() => toggleNum(num)}
+                aria-pressed={isSelected}
+                title={
+                  stat
+                    ? `N° ${num} : ${stat.count} sorties (${stat.percentage.toFixed(1)} %) · rang #${stat.rank}`
+                    : `N° ${num}`
+                }
+                className={`rounded-xl py-2 px-1 border text-center transition-all duration-150 hover:-translate-y-0.5 cursor-pointer motion-reduce:transition-none ${heatClass} ${
+                  isSelected
+                    ? 'ring-2 ring-teal-600 dark:ring-[#4AE3DD] ring-offset-1 ring-offset-transparent scale-[1.04] shadow-[0_6px_16px_-6px_rgba(13,148,136,0.45)] dark:shadow-[0_0_18px_-4px_rgba(54,214,208,0.55)]'
+                    : ''
+                }`}
+              >
+                <span className="block font-mono text-xs sm:text-sm font-bold tabular-nums leading-none">
+                  {String(num).padStart(2, '0')}
+                </span>
+                <span className="block font-mono text-[10px] opacity-80 tabular-nums mt-1 leading-none">
+                  {stat ? `${stat.percentage.toFixed(0)}%` : '—'}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Legend + Action Bridge */}

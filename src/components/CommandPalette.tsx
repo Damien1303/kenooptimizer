@@ -227,9 +227,13 @@ export const CommandPalette: React.FC<{ open: boolean; onClose: () => void }> = 
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl glass-chat-window rounded-[24px] overflow-hidden animate-page-enter"
+        className="relative w-full max-w-xl glass-chat-window rounded-[24px] overflow-hidden animate-page-enter"
         onClick={(e) => e.stopPropagation()}
       >
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-teal-500/60 to-transparent dark:via-[#4AE3DD]/70"
+        />
         <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-200/80 dark:border-white/[0.09]">
           <Search className="w-4 h-4 text-teal-700 dark:text-[#4AE3DD] shrink-0" aria-hidden="true" />
           <input
@@ -268,10 +272,10 @@ export const CommandPalette: React.FC<{ open: boolean; onClose: () => void }> = 
                       item.run();
                       onClose();
                     }}
-                    className={`w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-left text-sm transition-colors cursor-pointer ${
+                    className={`w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-left text-sm border transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-teal-500/14 text-teal-950 dark:bg-[#36D6D0]/18 dark:text-[#EEFFFE]'
-                        : 'text-slate-700 hover:bg-slate-900/[0.04] dark:text-[#F4F7FA]/85 dark:hover:bg-white/[0.05]'
+                        ? 'bg-teal-500/14 border-teal-500/30 text-teal-950 dark:bg-[#36D6D0]/18 dark:border-[#36D6D0]/35 dark:text-[#EEFFFE]'
+                        : 'border-transparent text-slate-700 hover:bg-slate-900/[0.04] dark:text-[#F4F7FA]/85 dark:hover:bg-white/[0.05]'
                     }`}
                   >
                     <span className="flex items-center gap-3 min-w-0">
@@ -296,7 +300,7 @@ export const CommandPalette: React.FC<{ open: boolean; onClose: () => void }> = 
 
         <div className="px-4 py-2.5 border-t border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between text-[11px] text-slate-500 dark:text-[#9AA8B8]">
           <span>↑↓ Naviguer · Entrée Ouvrir · Échap Fermer</span>
-          <span className="font-mono">⌘K / Ctrl+K</span>
+          <span className="font-mono studio-tray px-2 py-0.5 rounded-md text-[10px]">⌘K / Ctrl+K</span>
         </div>
       </div>
     </div>

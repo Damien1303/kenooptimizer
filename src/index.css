@@ -442,6 +442,75 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
+
+/* Precision hairline top accents for instrument KPI cards */
+.kpi-accent-teal,
+.kpi-accent-gold,
+.kpi-accent-neutral {
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi-accent-teal::before,
+.kpi-accent-gold::before,
+.kpi-accent-neutral::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14%;
+  right: 14%;
+  height: 1.5px;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.kpi-accent-teal::before {
+  background: linear-gradient(90deg, transparent 0%, rgba(13, 148, 136, 0.65) 50%, transparent 100%);
+}
+.dark .kpi-accent-teal::before {
+  background: linear-gradient(90deg, transparent 0%, rgba(54, 214, 208, 0.78) 50%, transparent 100%);
+}
+
+.kpi-accent-gold::before {
+  background: linear-gradient(90deg, transparent 0%, rgba(217, 119, 6, 0.62) 50%, transparent 100%);
+}
+.dark .kpi-accent-gold::before {
+  background: linear-gradient(90deg, transparent 0%, rgba(228, 201, 143, 0.78) 50%, transparent 100%);
+}
+
+.kpi-accent-neutral::before {
+  background: linear-gradient(90deg, transparent 0%, rgba(15, 23, 42, 0.18) 50%, transparent 100%);
+}
+.dark .kpi-accent-neutral::before {
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
+}
+
+/* Engraved optical plaque for mathematical formulas */
+.formula-plaque {
+  position: relative;
+  background: linear-gradient(180deg, rgba(13, 148, 136, 0.06) 0%, rgba(15, 23, 42, 0.025) 100%);
+  border: 1px solid rgba(13, 148, 136, 0.24);
+  box-shadow: inset 0 2px 12px rgba(15, 23, 42, 0.05), 0 8px 24px -18px rgba(13, 148, 136, 0.35);
+}
+
+.dark .formula-plaque {
+  background: linear-gradient(180deg, rgba(54, 214, 208, 0.08) 0%, rgba(4, 7, 13, 0.72) 100%);
+  border: 1px solid rgba(54, 214, 208, 0.28);
+  box-shadow: inset 0 2px 18px rgba(0, 0, 0, 0.65), 0 0 32px -18px rgba(54, 214, 208, 0.45);
+}
+
+/* Frosted optical drawer panel */
+.drawer-glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(242, 247, 253, 0.93) 100%);
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  box-shadow: -20px 0 60px -18px rgba(15, 23, 42, 0.24), inset 1px 0 0 rgba(255, 255, 255, 0.9);
+}
+
+.dark .drawer-glass {
+  background: linear-gradient(180deg, rgba(16, 25, 41, 0.94) 0%, rgba(8, 12, 21, 0.97) 100%);
+  box-shadow: -24px 0 72px -18px rgba(0, 0, 0, 0.85), inset 1px 0 0 rgba(54, 214, 208, 0.22);
+}
 }
 
 /* Mobile & Fallback Performance Optimizations */

@@ -374,7 +374,7 @@ export const StatistiquesPage: React.FC = () => {
         <div className="space-y-8">
           {/* Period Selector */}
           <section className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap gap-1.5 p-1 rounded-xl bg-slate-100/90 dark:bg-[#080B12]/70 border border-slate-200/80 dark:border-white/[0.08]">
+            <div className="studio-tray flex flex-wrap gap-1.5 p-1 rounded-xl">
               {PERIOD_OPTIONS.map((opt) => (
                 <button
                   key={opt.key}
@@ -400,7 +400,7 @@ export const StatistiquesPage: React.FC = () => {
             <>
               {/* KPI Summary */}
               <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="glass-surface rounded-[20px] p-4 sm:p-5">
+                <div className="glass-surface kpi-accent-neutral rounded-[20px] p-4 sm:p-5">
                   <p className="text-xs text-slate-600 dark:text-[#9AA8B8]">
                     Somme moyenne des 16 n°
                   </p>
@@ -411,7 +411,7 @@ export const StatistiquesPage: React.FC = () => {
                     Min {stats.minSum} · Max {stats.maxSum}
                   </p>
                 </div>
-                <div className="glass-surface rounded-[20px] p-4 sm:p-5">
+                <div className="glass-surface kpi-accent-teal rounded-[20px] p-4 sm:p-5">
                   <p className="text-xs text-slate-600 dark:text-[#9AA8B8]">Parité observée</p>
                   <p className="text-2xl font-mono font-bold text-teal-700 dark:text-[#36D6D0] tabular-nums mt-1">
                     {((stats.evenTotal / (stats.evenTotal + stats.oddTotal)) * 100).toFixed(1)} %
@@ -420,7 +420,7 @@ export const StatistiquesPage: React.FC = () => {
                     {stats.evenTotal} pairs / {stats.oddTotal} impairs
                   </p>
                 </div>
-                <div className="glass-surface rounded-[20px] p-4 sm:p-5">
+                <div className="glass-surface kpi-accent-gold rounded-[20px] p-4 sm:p-5">
                   <p className="text-xs text-slate-600 dark:text-[#9AA8B8]">
                     Consécutifs par tirage
                   </p>
@@ -431,7 +431,7 @@ export const StatistiquesPage: React.FC = () => {
                     Paires adjacentes en moyenne
                   </p>
                 </div>
-                <div className="glass-surface rounded-[20px] p-4 sm:p-5">
+                <div className="glass-surface kpi-accent-neutral rounded-[20px] p-4 sm:p-5">
                   <p className="text-xs text-slate-600 dark:text-[#9AA8B8]">
                     Paire la plus fréquente
                   </p>
@@ -470,7 +470,7 @@ export const StatistiquesPage: React.FC = () => {
                     <h2 className="text-lg font-display font-semibold text-slate-900 dark:text-[#F4F7FA]">
                       Évolution chronologique
                     </h2>
-                    <div className="flex gap-1 p-1 rounded-lg bg-slate-100/90 dark:bg-[#080B12]/70 border border-slate-200/80 dark:border-white/[0.08]">
+                    <div className="studio-tray flex gap-1 p-1 rounded-lg">
                       {(
                         [
                           { key: 'sum', label: 'Somme' },
@@ -590,7 +590,7 @@ export const StatistiquesPage: React.FC = () => {
                   {stats.topPairs.map((pair) => (
                     <div
                       key={`${pair.a}-${pair.b}`}
-                      className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-white/75 dark:bg-[#17263A]/45 px-4 py-3 flex items-center justify-between"
+                      className="studio-tray rounded-xl px-4 py-3 flex items-center justify-between transition-colors hover:border-amber-500/40 dark:hover:border-[#E4C98F]/40"
                     >
                       <div className="flex items-center gap-2">
                         <KenoBall number={pair.a} size="sm" variant="gold" />

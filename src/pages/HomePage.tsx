@@ -235,9 +235,22 @@ export const HomePage: React.FC = () => {
           </p>
         </div>
 
-        <div className="glass-panel rounded-[22px] overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80 dark:divide-white/[0.08]">
-          {KENO_SPECS.map((spec) => (
-            <div key={spec.value} className="p-5 sm:p-6 space-y-1.5">
+        <div className="glass-panel rounded-[22px] overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 divide-slate-200/80 dark:divide-white/[0.08]">
+          {KENO_SPECS.map((spec, idx) => (
+            <div
+              key={spec.value}
+              className={`p-5 sm:p-6 space-y-1.5 border-slate-200/80 dark:border-white/[0.08] ${
+                idx < 2 ? 'sm:border-b lg:border-b-0' : ''
+              } ${idx % 2 === 1 ? 'sm:border-l' : ''} ${
+                idx > 0 ? 'lg:border-l' : ''
+              }`}
+            >
+              <span
+                aria-hidden="true"
+                className="block font-mono text-[10px] font-medium tracking-[0.12em] text-teal-700/75 dark:text-[#36D6D0]/75 tabular-nums"
+              >
+                0{idx + 1}
+              </span>
               <p className="text-xl font-display font-bold text-slate-900 dark:text-[#F4F7FA] tabular-nums tracking-[-0.015em]">
                 {spec.value}
               </p>

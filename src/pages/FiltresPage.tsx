@@ -239,7 +239,7 @@ export const FiltresPage: React.FC = () => {
         <div className="space-y-1.5">
           <div className="h-2 w-full rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-teal-500 to-amber-400 dark:from-[#36D6D0] dark:to-[#D8BD83] transition-all duration-300"
+              className="h-full rounded-full bg-gradient-to-r from-teal-600 via-teal-400 to-amber-400 dark:from-[#27C8C2] dark:via-[#5EEAE4] dark:to-[#E4C98F] shadow-[0_0_12px_rgba(54,214,208,0.45)] transition-all duration-300 motion-reduce:transition-none"
               style={{ width: `${Math.min(100, Math.max(2, simulation.passRatePct))}%` }}
             />
           </div>
@@ -500,7 +500,7 @@ export const FiltresPage: React.FC = () => {
                 return (
                   <div
                     key={d.key}
-                    className="rounded-xl bg-white/75 dark:bg-[#17263A]/45 border border-slate-200/80 dark:border-white/[0.08] p-2.5 space-y-1.5"
+                    className="studio-tray rounded-xl p-2.5 space-y-1.5"
                   >
                     <span className="block text-[11px] font-mono text-slate-600 dark:text-[#9AA8B8]">
                       {d.label}
@@ -698,7 +698,7 @@ export const FiltresPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-1.5 p-1 rounded-xl bg-slate-100/90 dark:bg-[#080B12]/70 border border-slate-200/80 dark:border-white/[0.08]">
+          <div className="studio-tray flex flex-wrap gap-1.5 p-1 rounded-xl">
             {(
               [
                 { key: 'mandatory', label: `Obligatoires (${filterConfig.mandatoryNumbers.length})` },
@@ -723,17 +723,19 @@ export const FiltresPage: React.FC = () => {
           </div>
         </div>
 
-        <NumberBoard
-          selected={currentBoardSelected}
-          onToggle={handleToggleNumber}
-          highlightVariant={
-            selectionMode === 'excluded' || selectionMode === 'avoid'
-              ? 'danger'
-              : selectionMode === 'favorite'
-                ? 'gold'
-                : 'teal'
-          }
-        />
+        <div className="studio-tray rounded-[18px] p-3 sm:p-4">
+          <NumberBoard
+            selected={currentBoardSelected}
+            onToggle={handleToggleNumber}
+            highlightVariant={
+              selectionMode === 'excluded' || selectionMode === 'avoid'
+                ? 'danger'
+                : selectionMode === 'favorite'
+                  ? 'gold'
+                  : 'teal'
+            }
+          />
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
           <div>
@@ -798,7 +800,7 @@ export const FiltresPage: React.FC = () => {
         </div>
 
         {!allTimeStats ? (
-          <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.07] bg-white/60 dark:bg-[#080B12]/50 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="studio-tray rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <p className="text-sm text-slate-600 dark:text-[#9AA8B8]">
               Aucun tirage CSV n&apos;est encore importé. Importez votre historique pour activer les
               critères sur les fréquences passées et les absences.

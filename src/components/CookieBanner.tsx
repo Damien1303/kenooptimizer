@@ -67,7 +67,7 @@ export const CookieBanner: React.FC = () => {
 
         {customizeOpen && (
           <div className="mt-4 pt-4 border-t border-slate-200/80 dark:border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <div className="glass-surface rounded-xl p-3 space-y-1">
+            <div className="studio-tray rounded-xl p-3 space-y-1">
               <div className="flex items-center justify-between">
                 <span className="font-semibold text-slate-900 dark:text-[#F4F7FA]">
                   Stockage essentiel
@@ -79,7 +79,7 @@ export const CookieBanner: React.FC = () => {
               </p>
             </div>
 
-            <label className="glass-surface rounded-xl p-3 space-y-1 cursor-pointer">
+            <label className="studio-tray rounded-xl p-3 space-y-1 cursor-pointer transition-colors hover:border-teal-500/40 dark:hover:border-[#36D6D0]/35">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-semibold text-slate-900 dark:text-[#F4F7FA]">
                   Mesure d&apos;audience
@@ -96,7 +96,7 @@ export const CookieBanner: React.FC = () => {
               </p>
             </label>
 
-            <label className="glass-surface rounded-xl p-3 space-y-1 cursor-pointer">
+            <label className="studio-tray rounded-xl p-3 space-y-1 cursor-pointer transition-colors hover:border-teal-500/40 dark:hover:border-[#36D6D0]/35">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-semibold text-slate-900 dark:text-[#F4F7FA]">
                   Emplacements partenaires

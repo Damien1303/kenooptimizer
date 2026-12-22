@@ -165,7 +165,9 @@ export const ReducteurPage: React.FC = () => {
           </div>
         </div>
 
-        <NumberBoard selected={reducerPool} onToggle={togglePoolNumber} />
+        <div className="studio-tray rounded-[18px] p-3 sm:p-4">
+          <NumberBoard selected={reducerPool} onToggle={togglePoolNumber} />
+        </div>
 
         {/* Parameters row */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 border-t border-slate-200/80 dark:border-white/[0.08] pt-6">
@@ -319,25 +321,25 @@ export const ReducteurPage: React.FC = () => {
         <div className="space-y-8">
           {/* KPI Grid */}
           <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="glass-surface rounded-[20px] p-4 sm:p-5">
+            <div className="glass-surface kpi-accent-neutral rounded-[20px] p-4 sm:p-5">
               <p className="text-xs text-slate-600 dark:text-[#9AA8B8]">Combinaisons initiales</p>
               <p className="text-xl sm:text-2xl font-mono font-bold text-slate-900 dark:text-[#F4F7FA] tabular-nums mt-1">
                 {activeRun.initialCombinationsStr}
               </p>
             </div>
-            <div className="glass-surface rounded-[20px] p-4 sm:p-5">
+            <div className="glass-surface kpi-accent-teal rounded-[20px] p-4 sm:p-5">
               <p className="text-xs text-slate-600 dark:text-[#9AA8B8]">Grilles retenues</p>
               <p className="text-xl sm:text-2xl font-mono font-bold text-teal-700 dark:text-[#36D6D0] tabular-nums mt-1">
                 {activeRun.grids.length}
               </p>
             </div>
-            <div className="glass-surface rounded-[20px] p-4 sm:p-5">
+            <div className="glass-surface kpi-accent-gold rounded-[20px] p-4 sm:p-5">
               <p className="text-xs text-slate-600 dark:text-[#9AA8B8]">Taux de réduction</p>
               <p className="text-xl sm:text-2xl font-mono font-bold text-amber-700 dark:text-[#D8BD83] tabular-nums mt-1">
                 {activeRun.reductionRatePct.toFixed(2)} %
               </p>
             </div>
-            <div className="glass-surface rounded-[20px] p-4 sm:p-5">
+            <div className="glass-surface kpi-accent-teal rounded-[20px] p-4 sm:p-5">
               <p className="text-xs text-slate-600 dark:text-[#9AA8B8]">Couverture des paires</p>
               <p className="text-xl sm:text-2xl font-mono font-bold text-slate-900 dark:text-[#F4F7FA] tabular-nums mt-1">
                 {activeRun.pairCoveragePct.toFixed(1)} %
