@@ -77,6 +77,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [currentPage]);
+
   const handleNav = (to: PageSlug) => {
     setMobileMenuOpen(false);
     navigate(to);
@@ -137,7 +141,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
       {/* Floating Apple Liquid Glass Header (3-Zone Top Bar Contract) */}
       <header className="sticky top-2.5 sm:top-3.5 z-40 px-3 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto glass-header rounded-[20px] sm:rounded-[22px] px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
+        <div className="relative z-10 max-w-7xl mx-auto glass-header rounded-[20px] sm:rounded-[22px] px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
           {/* Zone 1: Brand Wordmark with frosted glass pastille */}
           <a
             href="/"
@@ -206,42 +210,52 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           </div>
         </div>
 
-        {/* Floating Liquid Glass Mobile Drawer */}
+        {/* Floating Liquid Glass Mobile Drawer (out-of-flow overlay to prevent scroll jump) */}
         {mobileMenuOpen && (
-          <div className="lg:hidden max-w-7xl mx-auto mt-2.5 glass-panel rounded-[22px] max-h-[78vh] overflow-y-auto animate-page-enter">
-            <div className="px-5 py-5 grid grid-cols-1 sm:grid-cols-3 gap-6">
-              {MOBILE_ALL_PAGES.map((section) => (
-                <div key={section.group} className="space-y-2">
-                  <p className="text-xs font-semibold text-slate-500 dark:text-[#9AA8B8]">
-                    {section.group}
-                  </p>
-                  <ul className="space-y-1">
-                    {section.links.map((link) => {
-                      const isActive = currentPage === link.to;
-                      return (
-                        <li key={link.to}>
-                          <a
-                            href={link.to}
-                            onClick={(e) => {
-                              e.preventDefault();
-                              handleNav(link.to);
-                            }}
-                            className={`flex items-center min-h-[44px] px-3.5 rounded-xl text-sm font-medium transition-all ${
-                              isActive
-                                ? 'bg-teal-500/15 dark:bg-[#36D6D0]/15 text-teal-800 dark:text-[#36D6D0] border border-teal-500/30 dark:border-[#36D6D0]/35'
-                                : 'text-slate-700 dark:text-[#F4F7FA]/85 hover:bg-slate-900/[0.04] dark:hover:bg-white/[0.06] hover:text-slate-950 dark:hover:text-white'
-                            }`}
-                          >
-                            {link.label}
-                          </a>
-                        </li>
-                      );
-                    })}
-                  </ul>
+          <>
+            <button
+              type="button"
+              aria-label="Fermer le menu"
+              onClick={() => setMobileMenuOpen(false)}
+              className="lg:hidden fixed inset-0 z-0 bg-slate-950/20 dark:bg-black/40 backdrop-blur-[2px] cursor-default"
+            />
+            <div className="lg:hidden absolute left-3 right-3 sm:left-6 sm:right-6 top-full mt-2.5 z-20 max-w-7xl mx-auto">
+              <div className="glass-panel rounded-[22px] max-h-[75dvh] overflow-y-auto overscroll-contain animate-page-enter">
+                <div className="px-5 py-5 grid grid-cols-1 sm:grid-cols-3 gap-6">
+                  {MOBILE_ALL_PAGES.map((section) => (
+                    <div key={section.group} className="space-y-2">
+                      <p className="text-xs font-semibold text-slate-500 dark:text-[#9AA8B8]">
+                        {section.group}
+                      </p>
+                      <ul className="space-y-1">
+                        {section.links.map((link) => {
+                          const isActive = currentPage === link.to;
+                          return (
+                            <li key={link.to}>
+                              <a
+                                href={link.to}
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  handleNav(link.to);
+                                }}
+                                className={`flex items-center min-h-[44px] px-3.5 rounded-xl text-sm font-medium transition-all ${
+                                  isActive
+                                    ? 'bg-teal-500/15 dark:bg-[#36D6D0]/15 text-teal-800 dark:text-[#36D6D0] border border-teal-500/30 dark:border-[#36D6D0]/35'
+                                    : 'text-slate-700 dark:text-[#F4F7FA]/85 hover:bg-slate-900/[0.04] dark:hover:bg-white/[0.06] hover:text-slate-950 dark:hover:text-white'
+                                }`}
+                              >
+                                {link.label}
+                              </a>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              </div>
             </div>
-          </div>
+          </>
         )}
       </header>
 

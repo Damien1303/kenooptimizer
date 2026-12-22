@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { computePeriodStats } from '@/src/lib/kenoCsv';
 import { DEFAULT_FILTER_CONFIG } from '@/src/lib/kenoFilters';
 import {
@@ -91,6 +91,16 @@ function loadStorage<T>(key: string, fallback: T): T {
 function setMetaContent(selector: string, content: string): void {
   const el = document.querySelector(selector);
   if (el) el.setAttribute('content', content);
+}
+
+function scrollToTopInstant(): void {
+  try {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+  } catch {
+    window.scrollTo(0, 0);
+  }
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
 }
 
 export const KenoProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -308,12 +318,25 @@ export const KenoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
+  const isFirstPageRenderRef = useRef(true);
+  useLayoutEffect(() => {
+    if (isFirstPageRenderRef.current) {
+      isFirstPageRenderRef.current = false;
+      return;
+    }
+    scrollToTopInstant();
+    const rafId = window.requestAnimationFrame(() => {
+      scrollToTopInstant();
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [currentPage]);
+
   const navigate = useCallback((to: PageSlug) => {
     if (window.location.pathname !== to) {
       window.history.pushState({}, '', to);
     }
     setCurrentPage(to);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToTopInstant();
   }, []);
 
   const resetFilters = useCallback(() => {
