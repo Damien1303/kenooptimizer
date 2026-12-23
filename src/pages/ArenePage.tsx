@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Download,
   FastForward,
+  Layers,
   Lock,
   Pause,
   Play,
@@ -23,6 +24,7 @@ import { KenoBall, NumberBoard } from '@/src/components/KenoBall';
 import { useKeno } from '@/src/context/KenoContext';
 import {
   ARENA_BADGES,
+  ARENA_MAX_POOL,
   type ArenaLifetimeStats,
   type ArenaSimulationResult,
   type ArenaStrategyKey,
@@ -34,6 +36,7 @@ import {
 import { downloadArenaCardImage } from '@/src/lib/arenaImage';
 import { playFinishChord, playMatchChime } from '@/src/lib/kenoAudio';
 import {
+  KENO_DRAW_SIZE,
   KENO_MAX_GRID,
   KENO_MIN_GRID,
   KENO_STAKES,
@@ -389,6 +392,7 @@ export const ArenePage: React.FC = () => {
     saveGrid,
     isGridSaved,
     sendGridToAnalyzer,
+    setReducerPool,
     navigate,
     setVaultOpen,
   } = useKeno();
@@ -418,7 +422,8 @@ export const ArenePage: React.FC = () => {
   const activeMode: 'simulated' | 'csv' =
     sourceMode === 'csv' && historyDraws.length > 0 ? 'csv' : 'simulated';
 
-  const canStart = playerGrid.length >= KENO_MIN_GRID && playerGrid.length <= KENO_MAX_GRID;
+  const isExpandedPool = playerGrid.length > KENO_MAX_GRID;
+  const canStart = playerGrid.length >= KENO_MIN_GRID && playerGrid.length <= ARENA_MAX_POOL;
 
   const probLookup = useMemo(() => {
     const map = new Map<number, number | null>();
@@ -431,7 +436,7 @@ export const ArenePage: React.FC = () => {
   const startDuel = useCallback(
     (gridOverride?: number[]) => {
       const targetGrid = gridOverride ?? playerGrid;
-      if (targetGrid.length < KENO_MIN_GRID || targetGrid.length > KENO_MAX_GRID) return;
+      if (targetGrid.length < KENO_MIN_GRID || targetGrid.length > ARENA_MAX_POOL) return;
 
       const sim = runArenaSimulation({
         playerGrid: targetGrid,
@@ -505,7 +510,7 @@ export const ArenePage: React.FC = () => {
   const toggleGridNumber = useCallback((num: number) => {
     setPlayerGrid((prev) => {
       if (prev.includes(num)) return prev.filter((n) => n !== num);
-      if (prev.length >= KENO_MAX_GRID) return prev;
+      if (prev.length >= ARENA_MAX_POOL) return prev;
       return [...prev, num].sort((a, b) => a - b);
     });
   }, []);
@@ -518,16 +523,30 @@ export const ArenePage: React.FC = () => {
 
   const handleFlashGrid = () => {
     const size =
-      playerGrid.length >= KENO_MIN_GRID && playerGrid.length <= KENO_MAX_GRID
+      playerGrid.length >= KENO_MIN_GRID && playerGrid.length <= ARENA_MAX_POOL
         ? playerGrid.length
         : 7;
     setPlayerGrid(generateBalancedReferenceGrid(size));
   };
 
+  const handleQuickPoolSize = (size: number) => {
+    const clamped = Math.max(KENO_MIN_GRID, Math.min(ARENA_MAX_POOL, size));
+    setPlayerGrid(generateBalancedReferenceGrid(clamped));
+  };
+
   const handleBalanceGrid = () => {
-    if (playerGrid.length >= KENO_MIN_GRID) {
-      setPlayerGrid(optimizeGridBalance(playerGrid));
+    if (playerGrid.length < KENO_MIN_GRID) return;
+    if (playerGrid.length > KENO_MAX_GRID) {
+      setPlayerGrid(generateBalancedReferenceGrid(playerGrid.length));
+      return;
     }
+    setPlayerGrid(optimizeGridBalance(playerGrid));
+  };
+
+  const handleSendToReducer = () => {
+    if (playerGrid.length < KENO_MIN_GRID) return;
+    setReducerPool([...playerGrid].sort((a, b) => a - b));
+    navigate('/reducteur');
   };
 
   const handleTogglePlay = () => {
@@ -677,7 +696,9 @@ export const ArenePage: React.FC = () => {
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-base font-display font-semibold text-slate-900 dark:text-[#F4F7FA]">
-                Votre grille ({playerGrid.length} numéros)
+                {isExpandedPool
+                  ? `Combinaison élargie (${playerGrid.length}/${ARENA_MAX_POOL})`
+                  : `Votre grille (${playerGrid.length} numéros)`}
               </h2>
               <button
                 type="button"
@@ -688,16 +709,45 @@ export const ArenePage: React.FC = () => {
               </button>
             </div>
 
-            <div className="flex flex-wrap gap-2">
-              {playerGrid.map((n) => (
-                <KenoBall key={n} number={n} variant="teal" size="sm" />
-              ))}
-              {playerGrid.length === 0 && (
-                <p className="text-xs text-slate-500 dark:text-[#9AA8B8]">
-                  Sélectionnez entre 4 et 10 numéros.
+            {playerGrid.length <= KENO_MAX_GRID ? (
+              <div className="flex flex-wrap gap-2">
+                {playerGrid.map((n) => (
+                  <KenoBall key={n} number={n} variant="teal" size="sm" />
+                ))}
+                {playerGrid.length === 0 && (
+                  <p className="text-xs text-slate-500 dark:text-[#9AA8B8]">
+                    Sélectionnez entre 4 et {ARENA_MAX_POOL} numéros.
+                  </p>
+                )}
+              </div>
+            ) : (
+              <div className="studio-tray rounded-2xl p-2.5 space-y-2">
+                <div className="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto overscroll-contain">
+                  {playerGrid.map((n) => (
+                    <button
+                      key={n}
+                      type="button"
+                      onClick={() => toggleGridNumber(n)}
+                      title={`Retirer le numéro ${n}`}
+                      className="min-w-[28px] h-7 px-1 rounded-lg border font-mono text-[11px] font-bold tabular-nums bg-teal-500/15 dark:bg-[#36D6D0]/18 border-teal-600/45 dark:border-[#36D6D0]/45 text-teal-900 dark:text-[#7CF0EB] hover:bg-rose-500/15 hover:border-rose-500/50 hover:text-rose-700 dark:hover:text-rose-200 transition-colors cursor-pointer"
+                    >
+                      {String(n).padStart(2, '0')}
+                    </button>
+                  ))}
+                </div>
+                <p className="text-[11px] text-slate-600 dark:text-[#9AA8B8] leading-snug">
+                  Mode duel élargi ({playerGrid.length} n° face à 16 boules tirées). Envoyez ensuite cet ensemble au{' '}
+                  <button
+                    type="button"
+                    onClick={handleSendToReducer}
+                    className="font-semibold text-teal-700 dark:text-[#36D6D0] underline underline-offset-2 cursor-pointer"
+                  >
+                    Réducteur
+                  </button>{' '}
+                  pour générer vos grilles de 4 à 10 numéros.
                 </p>
-              )}
-            </div>
+              </div>
+            )}
 
             {playerGrid.length > 0 && playerGrid.length < KENO_MIN_GRID && (
               <p className="text-xs text-rose-700 dark:text-rose-300">
@@ -731,6 +781,19 @@ export const ArenePage: React.FC = () => {
                 <SlidersHorizontal className="w-3.5 h-3.5 text-slate-600 dark:text-[#9AA8B8]" />
                 <span>Analyseur</span>
               </button>
+              <button
+                type="button"
+                onClick={handleSendToReducer}
+                disabled={!canStart}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer disabled:opacity-50 ${
+                  isExpandedPool
+                    ? 'bg-teal-500/18 dark:bg-[#36D6D0]/18 border-teal-600/55 dark:border-[#36D6D0]/55 text-teal-900 dark:text-[#4AE3DD]'
+                    : 'glass-btn-secondary text-slate-700 dark:text-[#F4F7FA]/85'
+                }`}
+              >
+                <Layers className="w-3.5 h-3.5 text-teal-700 dark:text-[#36D6D0]" />
+                <span>Réduire</span>
+              </button>
             </div>
 
             {savedGrids.length > 0 && (
@@ -763,14 +826,43 @@ export const ArenePage: React.FC = () => {
             )}
 
             {boardOpen && (
-              <div className="pt-2 border-t border-slate-200/80 dark:border-white/[0.08]">
-                <div className="studio-tray rounded-[16px] p-2.5">
+              <div className="pt-2 border-t border-slate-200/80 dark:border-white/[0.08] space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <div className="flex flex-wrap gap-1">
+                    {[10, 15, 20, 30, 40].map((sz) => (
+                      <button
+                        key={sz}
+                        type="button"
+                        onClick={() => handleQuickPoolSize(sz)}
+                        className={`px-2 py-1 rounded-lg border font-mono text-[11px] font-semibold cursor-pointer transition-colors ${
+                          playerGrid.length === sz
+                            ? 'bg-teal-500/18 dark:bg-[#36D6D0]/20 border-teal-600/55 dark:border-[#36D6D0]/55 text-teal-900 dark:text-[#4AE3DD]'
+                            : 'border-slate-200/90 dark:border-white/10 bg-white/60 dark:bg-white/[0.03] text-slate-600 dark:text-[#9AA8B8] hover:border-teal-500/45'
+                        }`}
+                      >
+                        {sz}
+                      </button>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setPlayerGrid([])}
+                    className="text-[11px] font-medium text-slate-500 hover:text-slate-900 dark:text-[#9AA8B8] dark:hover:text-white underline underline-offset-2 cursor-pointer"
+                  >
+                    Vider
+                  </button>
+                </div>
+                <div className="studio-tray rounded-[16px] p-2">
                   <NumberBoard
                     selected={playerGrid}
                     onToggle={toggleGridNumber}
-                    maxSelectable={KENO_MAX_GRID}
+                    maxSelectable={ARENA_MAX_POOL}
+                    compact
                   />
                 </div>
+                <p className="text-[11px] text-slate-500 dark:text-[#9AA8B8]">
+                  Sélection libre de {KENO_MIN_GRID} à {ARENA_MAX_POOL} numéros ({playerGrid.length}/{ARENA_MAX_POOL}).
+                </p>
               </div>
             )}
           </div>
@@ -1054,7 +1146,7 @@ export const ArenePage: React.FC = () => {
                           Multiplicateur ×{currentStep.multiplier}
                         </span>
                         <span className="text-teal-700 dark:text-[#36D6D0] font-semibold">
-                          Vous : {currentStep.playerHits}/{result.gridSize}
+                          Vous : {currentStep.playerHits}/{Math.min(result.gridSize, KENO_DRAW_SIZE)}
                         </span>
                       </div>
                     </div>
@@ -1129,7 +1221,7 @@ export const ArenePage: React.FC = () => {
                           <div className="flex justify-between">
                             <dt className="font-sans">Record</dt>
                             <dd className="text-slate-900 dark:text-[#F4F7FA]">
-                              {summary.bestMatch}/{result.gridSize}
+                              {summary.bestMatch}/{Math.min(result.gridSize, KENO_DRAW_SIZE)}
                               {odds ? ` (1/${formatNumberFr(odds, 0)})` : ''}
                             </dd>
                           </div>
@@ -1148,7 +1240,7 @@ export const ArenePage: React.FC = () => {
                         </dl>
 
                         {key === 'balanced' && (
-                          <p className="pt-2 border-t border-slate-200/70 dark:border-white/[0.06] text-[11px] font-mono text-slate-500 dark:text-[#9AA8B8]">
+                          <p className="pt-2 border-t border-slate-200/70 dark:border-white/[0.06] text-[11px] font-mono text-slate-500 dark:text-[#9AA8B8] max-h-16 overflow-y-auto leading-relaxed">
                             {result.balancedGrid.map((n) => String(n).padStart(2, '0')).join(' · ')}
                           </p>
                         )}
@@ -1181,25 +1273,37 @@ export const ArenePage: React.FC = () => {
                   </button>
                   <button
                     type="button"
-                    onClick={() => saveGrid(playerGrid, 'arene', `Duel ${playerGrid.length} num.`)}
-                    disabled={savedAlready}
-                    className="glass-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer disabled:opacity-60"
+                    onClick={handleSendToReducer}
+                    className="glass-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer border-teal-600/40 dark:border-[#36D6D0]/45 text-teal-900 dark:text-[#4AE3DD]"
                   >
-                    {savedAlready ? (
-                      <CheckCircle2 className="w-3.5 h-3.5 text-teal-600 dark:text-[#36D6D0]" />
-                    ) : (
-                      <Bookmark className="w-3.5 h-3.5" />
-                    )}
-                    <span>{savedAlready ? 'Dans le Carnet' : 'Sauvegarder'}</span>
+                    <Layers className="w-3.5 h-3.5" />
+                    <span>Envoyer au Réducteur ({playerGrid.length} n°)</span>
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => sendGridToAnalyzer(playerGrid)}
-                    className="glass-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer"
-                  >
-                    <SearchCheck className="w-3.5 h-3.5" />
-                    <span>Analyseur</span>
-                  </button>
+                  {!isExpandedPool && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => saveGrid(playerGrid, 'arene', `Duel ${playerGrid.length} num.`)}
+                        disabled={savedAlready}
+                        className="glass-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer disabled:opacity-60"
+                      >
+                        {savedAlready ? (
+                          <CheckCircle2 className="w-3.5 h-3.5 text-teal-600 dark:text-[#36D6D0]" />
+                        ) : (
+                          <Bookmark className="w-3.5 h-3.5" />
+                        )}
+                        <span>{savedAlready ? 'Dans le Carnet' : 'Sauvegarder'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => sendGridToAnalyzer(playerGrid)}
+                        className="glass-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer"
+                      >
+                        <SearchCheck className="w-3.5 h-3.5" />
+                        <span>Analyseur</span>
+                      </button>
+                    </>
+                  )}
                 </div>
               </div>
             </>
@@ -1250,7 +1354,7 @@ export const ArenePage: React.FC = () => {
                         {STRATEGY_META[m.strategy].label}
                       </td>
                       <td className="py-2.5 pr-3 font-bold text-slate-900 dark:text-[#F4F7FA]">
-                        {m.hits}/{m.gridSize}
+                        {m.hits}/{Math.min(m.gridSize, KENO_DRAW_SIZE)}
                       </td>
                       <td className="py-2.5 pr-3 text-slate-600 dark:text-[#9AA8B8]">
                         {m.oddsOneIn ? `1 sur ${formatNumberFr(m.oddsOneIn, 0)}` : '—'}
@@ -1357,12 +1461,22 @@ export const ArenePage: React.FC = () => {
           Explorer aussi :
         </span>
         <a
+          href="/reducteur"
+          onClick={(e) => {
+            e.preventDefault();
+            navigate('/reducteur');
+          }}
+          className="font-medium text-teal-700 hover:text-teal-600 dark:text-[#36D6D0] dark:hover:text-[#6EE7E2] underline underline-offset-4"
+        >
+          Réducteur de grilles
+        </a>
+        <a
           href="/generateur"
           onClick={(e) => {
             e.preventDefault();
             navigate('/generateur');
           }}
-          className="font-medium text-teal-700 hover:text-teal-600 dark:text-[#36D6D0] dark:hover:text-[#6EE7E2] underline underline-offset-4"
+          className="font-medium text-slate-700 hover:text-slate-900 dark:text-[#F4F7FA]/85 dark:hover:text-white underline underline-offset-4"
         >
           Générateur de grilles
         </a>

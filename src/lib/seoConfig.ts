@@ -224,19 +224,20 @@ export const PAGE_SEO_CONFIG: Record<PageSlug, PageSeoMeta> = {
     slug: '/arene',
     title: 'Arène Keno – Duel de Grilles sur 365 à 3 650 Tirages',
     description:
-      'Affrontez le hasard dans le Laboratoire de Duel Keno : comparez votre grille, un flash aléatoire et une grille équilibrée en direct ou sur vos CSV FDJ.',
+      'Affrontez le hasard dans le Laboratoire de Duel Keno : testez une grille ou combinaison élargie (4 à 40 numéros) face à un flash aléatoire et envoyez-la au réducteur.',
     canonical: `${SITE_ORIGIN}/arene`,
     breadcrumbName: 'Arène de duel',
     h1: 'Laboratoire de Duel Keno',
     intro:
-      'Testez votre grille dans une simulation Keno interactive en direct : affrontez un flash aléatoire renouvelé à chaque tirage et une grille équilibrée de référence sur 30 à 3 650 tirages simulés ou sur votre historique CSV réel.',
+      'Testez votre grille ou une combinaison élargie de 4 à 40 numéros dans une simulation Keno interactive en direct : affrontez un flash aléatoire renouvelé à chaque tirage et une grille équilibrée de référence sur 30 à 3 650 tirages simulés ou sur votre historique CSV réel, puis envoyez votre sélection vers le réducteur.',
     highlights: [
+      'Sélection souple de 4 à 40 numéros (raccourcis 10, 15, 20, 30, 40) avec transfert direct vers le Réducteur de grilles.',
       'Courbe comparative animée de l’écart cumulé à l’espérance mathématique (k × 16 / 56 bons/tirage).',
       'Bandeau en direct des 16 boules tirées, du Multiplicateur et des grands moments avec cotes exactes.',
       'Palmarès personnel sauvegardé en local avec 5 badges mathématiques et export Carte PNG partageable.',
       'Démonstration pédagogique de la variance aléatoire : aucune stratégie ne bat l’espérance théorique.',
     ],
-    relatedLinks: ['/analyseur', '/statistiques', '/probabilites', '/generateur'],
+    relatedLinks: ['/reducteur', '/analyseur', '/statistiques', '/probabilites', '/generateur'],
     isSoftwareTool: true,
     sitemapPriority: '0.9',
     faqs: ARENA_FAQS,

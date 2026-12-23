@@ -72,29 +72,56 @@ export function downloadArenaCardImage(result: ArenaSimulationResult): void {
       : `Duel sur ${result.totalDraws.toLocaleString('fr-FR')} tirages simulés`;
   ctx.fillText(modeLabel, 58, 122);
 
-  // Player balls
+  // Player balls (classic 4..10) or compact wrapped list (expanded 11..40)
   const startX = 58;
   const ballY = 178;
-  result.playerGrid.forEach((num, idx) => {
-    const cx = startX + 24 + idx * 58;
-    const grad = ctx.createRadialGradient(cx - 6, ballY - 7, 2, cx, ballY, 22);
-    grad.addColorStop(0, '#D4FFFD');
-    grad.addColorStop(0.45, '#36D6D0');
-    grad.addColorStop(1, '#115E63');
-    ctx.beginPath();
-    ctx.arc(cx, ballY, 22, 0, Math.PI * 2);
-    ctx.fillStyle = grad;
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(212,255,253,0.45)';
-    ctx.lineWidth = 1.2;
-    ctx.stroke();
+  if (result.playerGrid.length <= 10) {
+    result.playerGrid.forEach((num, idx) => {
+      const cx = startX + 24 + idx * 58;
+      const grad = ctx.createRadialGradient(cx - 6, ballY - 7, 2, cx, ballY, 22);
+      grad.addColorStop(0, '#D4FFFD');
+      grad.addColorStop(0.45, '#36D6D0');
+      grad.addColorStop(1, '#115E63');
+      ctx.beginPath();
+      ctx.arc(cx, ballY, 22, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(212,255,253,0.45)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
 
-    ctx.fillStyle = '#080B12';
-    ctx.font = '700 17px ui-monospace, SFMono-Regular, monospace';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(String(num).padStart(2, '0'), cx, ballY + 1);
-  });
+      ctx.fillStyle = '#080B12';
+      ctx.font = '700 17px ui-monospace, SFMono-Regular, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(num).padStart(2, '0'), cx, ballY + 1);
+    });
+  } else {
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#36D6D0';
+    ctx.font = '700 14px "Plus Jakarta Sans", system-ui, sans-serif';
+    ctx.fillText(`Combinaison élargie (${result.gridSize} numéros)`, startX, 160);
+
+    ctx.fillStyle = '#F4F7FA';
+    ctx.font = '600 13px ui-monospace, SFMono-Regular, monospace';
+    const maxLineW = 640;
+    const tokens = result.playerGrid.map((n) => String(n).padStart(2, '0'));
+    let line = '';
+    let ly = 182;
+    for (let i = 0; i < tokens.length; i++) {
+      const sep = line ? ' · ' : '';
+      const test = line + sep + tokens[i];
+      if (ctx.measureText(test).width > maxLineW && line) {
+        ctx.fillText(line, startX, ly);
+        line = tokens[i];
+        ly += 19;
+      } else {
+        line = test;
+      }
+    }
+    if (line) ctx.fillText(line, startX, ly);
+  }
 
   ctx.textAlign = 'right';
   ctx.textBaseline = 'alphabetic';
@@ -103,8 +130,9 @@ export function downloadArenaCardImage(result: ArenaSimulationResult): void {
   const bestProb = getMatchProbabilities(result.gridSize).find(
     (r) => r.matches === result.summaries.player.bestMatch,
   );
+  const maxHitsPossible = Math.min(result.gridSize, 16);
   ctx.fillText(
-    `Record : ${result.summaries.player.bestMatch}/${result.gridSize}${
+    `Record : ${result.summaries.player.bestMatch}/${maxHitsPossible}${
       bestProb?.oddsOneIn ? ` (1/${formatNumberFr(bestProb.oddsOneIn, 0)})` : ''
     }`,
     width - 58,
@@ -145,7 +173,7 @@ export function downloadArenaCardImage(result: ArenaSimulationResult): void {
     ctx.font = '500 15px ui-monospace, SFMono-Regular, monospace';
     ctx.fillText(`Moy. ${formatNumberFr(item.data.avgHits, 2)} / tirage`, x + 22, cardTop + 114);
     ctx.fillText(
-      `Record ${item.data.bestMatch}/${result.gridSize} · ${item.data.highHitsCount} fois ${result.highThreshold}+`,
+      `Record ${item.data.bestMatch}/${maxHitsPossible} · ${item.data.highHitsCount} fois ${result.highThreshold}+`,
       x + 22,
       cardTop + 142,
     );

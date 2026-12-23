@@ -58,6 +58,7 @@ interface NumberBoardProps {
   disabledNumbers?: number[];
   maxSelectable?: number;
   highlightVariant?: 'teal' | 'gold' | 'danger';
+  compact?: boolean;
 }
 
 export const NumberBoard: React.FC<NumberBoardProps> = memo(({
@@ -67,6 +68,7 @@ export const NumberBoard: React.FC<NumberBoardProps> = memo(({
   disabledNumbers = [],
   maxSelectable,
   highlightVariant = 'teal',
+  compact = false,
 }) => {
   const selectedSet = useMemo(() => new Set(selected), [selected]);
   const secondarySet = useMemo(() => new Set(secondarySelected), [secondarySelected]);
@@ -79,8 +81,16 @@ export const NumberBoard: React.FC<NumberBoardProps> = memo(({
         ? 'animate-ball-pop bg-gradient-to-br from-rose-100 to-rose-200/80 dark:from-rose-500/40 dark:to-[#241320]/90 border-rose-500/75 dark:border-rose-400/70 text-rose-950 dark:text-rose-100 shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.65)] dark:shadow-[0_8px_20px_-6px_rgba(244,63,94,0.38),inset_0_1.5px_2px_rgba(255,255,255,0.32)]'
         : 'animate-ball-pop bg-[radial-gradient(circle_at_30%_24%,#f0fdfa_0%,#99f6e4_40%,#0f766e_130%)] dark:bg-[radial-gradient(circle_at_30%_24%,#e6fffe_0%,#36d6d0_38%,#0d3d46_118%)] border-teal-600/75 dark:border-[#5eeae4]/80 text-teal-950 dark:text-[#042426] shadow-[0_8px_20px_-6px_rgba(13,148,136,0.45),inset_0_2px_3px_rgba(255,255,255,0.88)] dark:shadow-[0_10px_24px_-6px_rgba(54,214,208,0.52),inset_0_1.5px_3px_rgba(255,255,255,0.5)]';
 
+  const gridClasses = compact
+    ? 'grid grid-cols-7 sm:grid-cols-8 lg:grid-cols-7 gap-1.5 lg:gap-1'
+    : 'grid grid-cols-7 sm:grid-cols-8 md:grid-cols-14 gap-2 sm:gap-2.5';
+
+  const sizeClasses = compact
+    ? 'min-h-[38px] lg:min-h-[34px] rounded-xl text-xs leading-none px-0'
+    : 'min-h-[44px] sm:min-h-[42px] rounded-2xl text-sm';
+
   return (
-    <div className="grid grid-cols-7 sm:grid-cols-8 md:grid-cols-14 gap-2 sm:gap-2.5">
+    <div className={gridClasses}>
       {ALL_KENO_NUMBERS.map((num) => {
         const isSelected = selectedSet.has(num);
         const isSecondary = secondarySet.has(num);
@@ -96,7 +106,7 @@ export const NumberBoard: React.FC<NumberBoardProps> = memo(({
             disabled={isDisabled && !isSelected}
             aria-pressed={isSelected}
             aria-label={`Numéro ${num}`}
-            className={`relative overflow-hidden min-h-[44px] sm:min-h-[42px] rounded-2xl border font-mono text-sm font-bold tabular-nums transition-[transform,border-color,background-color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#36D6D0] ${
+            className={`relative overflow-hidden min-w-0 flex items-center justify-center border font-mono font-bold tabular-nums transition-[transform,border-color,background-color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#36D6D0] ${sizeClasses} ${
               isSelected
                 ? `${activeStyle} cursor-pointer active:scale-95`
                 : isSecondary

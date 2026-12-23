@@ -225,10 +225,16 @@ export function generateBalancedReferenceGrid(size: number, avoidKey?: string): 
   return best;
 }
 
+export const ARENA_MAX_POOL = 40;
+
 export function getHighHitThreshold(gridSize: number): number {
   if (gridSize <= 5) return 3;
   if (gridSize <= 7) return 4;
-  return 5;
+  if (gridSize <= 10) return 5;
+  return Math.min(
+    KENO_DRAW_SIZE,
+    Math.max(6, Math.ceil((gridSize * KENO_DRAW_SIZE) / KENO_MAX_NUMBER) + 2),
+  );
 }
 
 export function runArenaSimulation(options: {
